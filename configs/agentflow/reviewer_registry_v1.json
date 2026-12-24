@@ -1,6 +1,6 @@
 {
   "schema_version": "reviewer_registry_v1",
-  "registry_version": "1.0.0",
+  "registry_version": "1.1.0",
   "task_request_schema_version": "reviewer_task_request_v1",
   "observation_schema_version": "reviewer_observation_v1",
   "ledger_record_schema_version": "reviewer_ledger_record_v1",
@@ -75,16 +75,25 @@
       "task_profiles": [
         {
           "task_profile": "overview_evaluability",
-          "allowed_primary_magnifications": [2.5, 5],
+          "allowed_primary_magnifications": [
+            2.5,
+            5
+          ],
           "allowed_context_views": [
             {
               "view_role": "adjacent_mucosa",
-              "allowed_magnifications": [2.5, 5],
+              "allowed_magnifications": [
+                2.5,
+                5
+              ],
               "max_count": 1
             },
             {
               "view_role": "quality_context",
-              "allowed_magnifications": [2.5, 5],
+              "allowed_magnifications": [
+                2.5,
+                5
+              ],
               "max_count": 1
             }
           ],
@@ -102,11 +111,15 @@
         },
         {
           "task_profile": "crypt_evaluability",
-          "allowed_primary_magnifications": [10],
+          "allowed_primary_magnifications": [
+            10
+          ],
           "allowed_context_views": [
             {
               "view_role": "parent_architecture",
-              "allowed_magnifications": [5],
+              "allowed_magnifications": [
+                5
+              ],
               "max_count": 1
             }
           ],
@@ -126,11 +139,15 @@
         },
         {
           "task_profile": "cytology_evaluability",
-          "allowed_primary_magnifications": [20],
+          "allowed_primary_magnifications": [
+            20
+          ],
           "allowed_context_views": [
             {
               "view_role": "parent_architecture",
-              "allowed_magnifications": [10],
+              "allowed_magnifications": [
+                10
+              ],
               "max_count": 1
             }
           ],
@@ -174,16 +191,24 @@
       "task_profiles": [
         {
           "task_profile": "serrated_overview",
-          "allowed_primary_magnifications": [2.5, 5],
+          "allowed_primary_magnifications": [
+            2.5,
+            5
+          ],
           "allowed_context_views": [
             {
               "view_role": "adjacent_mucosa",
-              "allowed_magnifications": [2.5, 5],
+              "allowed_magnifications": [
+                2.5,
+                5
+              ],
               "max_count": 1
             },
             {
               "view_role": "quality_context",
-              "allowed_magnifications": [5],
+              "allowed_magnifications": [
+                5
+              ],
               "max_count": 1
             }
           ],
@@ -200,16 +225,25 @@
         },
         {
           "task_profile": "ssl_hp_discrimination",
-          "allowed_primary_magnifications": [5, 10],
+          "allowed_primary_magnifications": [
+            5,
+            10
+          ],
           "allowed_context_views": [
             {
               "view_role": "parent_architecture",
-              "allowed_magnifications": [2.5, 5],
+              "allowed_magnifications": [
+                2.5,
+                5
+              ],
               "max_count": 1
             },
             {
               "view_role": "adjacent_mucosa",
-              "allowed_magnifications": [5, 10],
+              "allowed_magnifications": [
+                5,
+                10
+              ],
               "max_count": 1
             }
           ],
@@ -226,7 +260,10 @@
             "serration_present"
           ]
         }
-      ]
+      ],
+      "supports_dynamic_observation": true,
+      "requires_actual_image": true,
+      "observation_mode": "registered_feature"
     },
     {
       "reviewer": "TSAReviewer",
@@ -253,11 +290,17 @@
       "task_profiles": [
         {
           "task_profile": "tsa_overview",
-          "allowed_primary_magnifications": [2.5, 5],
+          "allowed_primary_magnifications": [
+            2.5,
+            5
+          ],
           "allowed_context_views": [
             {
               "view_role": "adjacent_mucosa",
-              "allowed_magnifications": [2.5, 5],
+              "allowed_magnifications": [
+                2.5,
+                5
+              ],
               "max_count": 1
             }
           ],
@@ -271,11 +314,17 @@
         },
         {
           "task_profile": "tsa_architecture",
-          "allowed_primary_magnifications": [5, 10],
+          "allowed_primary_magnifications": [
+            5,
+            10
+          ],
           "allowed_context_views": [
             {
               "view_role": "parent_architecture",
-              "allowed_magnifications": [2.5, 5],
+              "allowed_magnifications": [
+                2.5,
+                5
+              ],
               "max_count": 1
             }
           ],
@@ -291,11 +340,17 @@
         },
         {
           "task_profile": "tsa_signature_cytology",
-          "allowed_primary_magnifications": [10, 20],
+          "allowed_primary_magnifications": [
+            10,
+            20
+          ],
           "allowed_context_views": [
             {
               "view_role": "parent_architecture",
-              "allowed_magnifications": [5, 10],
+              "allowed_magnifications": [
+                5,
+                10
+              ],
               "max_count": 1
             }
           ],
@@ -305,7 +360,10 @@
           ],
           "incidental_feature_allowlist": []
         }
-      ]
+      ],
+      "supports_dynamic_observation": true,
+      "requires_actual_image": true,
+      "observation_mode": "registered_feature"
     },
     {
       "reviewer": "ConventionalArchitectureReviewer",
@@ -333,11 +391,17 @@
       "task_profiles": [
         {
           "task_profile": "conventional_overview",
-          "allowed_primary_magnifications": [2.5, 5],
+          "allowed_primary_magnifications": [
+            2.5,
+            5
+          ],
           "allowed_context_views": [
             {
               "view_role": "adjacent_mucosa",
-              "allowed_magnifications": [2.5, 5],
+              "allowed_magnifications": [
+                2.5,
+                5
+              ],
               "max_count": 1
             }
           ],
@@ -355,11 +419,17 @@
         },
         {
           "task_profile": "tubular_villous_resolution",
-          "allowed_primary_magnifications": [5, 10],
+          "allowed_primary_magnifications": [
+            5,
+            10
+          ],
           "allowed_context_views": [
             {
               "view_role": "parent_architecture",
-              "allowed_magnifications": [2.5, 5],
+              "allowed_magnifications": [
+                2.5,
+                5
+              ],
               "max_count": 1
             }
           ],
@@ -377,11 +447,17 @@
         },
         {
           "task_profile": "villous_extent_estimation",
-          "allowed_primary_magnifications": [5, 10],
+          "allowed_primary_magnifications": [
+            5,
+            10
+          ],
           "allowed_context_views": [
             {
               "view_role": "parent_architecture",
-              "allowed_magnifications": [2.5, 5],
+              "allowed_magnifications": [
+                2.5,
+                5
+              ],
               "max_count": 1
             }
           ],
@@ -398,7 +474,10 @@
             "conventional_adenoma_like_epithelium"
           ]
         }
-      ]
+      ],
+      "supports_dynamic_observation": true,
+      "requires_actual_image": true,
+      "observation_mode": "registered_feature"
     },
     {
       "reviewer": "DysplasiaReviewer",
@@ -415,7 +494,11 @@
         "high_grade_focus",
         "necrosis_or_dirty_necrosis",
         "surface_maturation_loss",
-        "high_grade_or_definite_dysplasia"
+        "high_grade_or_definite_dysplasia",
+        "dysplastic_epithelial_morphology",
+        "low_grade_dysplastic_morphology",
+        "reactive_regenerative_change",
+        "dysplasia_presence"
       ],
       "prohibited_outputs": [
         "hypothesis_ranking",
@@ -429,11 +512,15 @@
       "task_profiles": [
         {
           "task_profile": "high_grade_dysplasia_assessment",
-          "allowed_primary_magnifications": [20],
+          "allowed_primary_magnifications": [
+            20
+          ],
           "allowed_context_views": [
             {
               "view_role": "parent_architecture",
-              "allowed_magnifications": [10],
+              "allowed_magnifications": [
+                10
+              ],
               "max_count": 1
             }
           ],
@@ -450,8 +537,78 @@
             "high_grade_or_definite_dysplasia"
           ],
           "incidental_feature_allowlist": []
+        },
+        {
+          "task_profile": "mandatory_dysplasia_screening",
+          "allowed_primary_magnifications": [
+            20
+          ],
+          "allowed_context_views": [
+            {
+              "view_role": "parent_architecture",
+              "allowed_magnifications": [
+                10
+              ],
+              "max_count": 1
+            }
+          ],
+          "target_feature_allowlist": [
+            "dysplastic_epithelial_morphology",
+            "low_grade_dysplastic_morphology",
+            "high_grade_focus",
+            "reactive_regenerative_change"
+          ],
+          "incidental_feature_allowlist": []
+        },
+        {
+          "task_profile": "subtype_cytology_differential",
+          "allowed_primary_magnifications": [
+            20
+          ],
+          "allowed_context_views": [
+            {
+              "view_role": "parent_architecture",
+              "allowed_magnifications": [
+                10
+              ],
+              "max_count": 1
+            }
+          ],
+          "target_feature_allowlist": [
+            "nuclear_stratification",
+            "hyperchromasia",
+            "loss_of_polarity",
+            "marked_cytologic_atypia",
+            "mitotic_activity",
+            "cribriform_or_complex_crowding",
+            "necrosis_or_dirty_necrosis",
+            "surface_maturation_loss"
+          ],
+          "incidental_feature_allowlist": []
+        },
+        {
+          "task_profile": "dysplasia_presence_screening",
+          "allowed_primary_magnifications": [
+            20
+          ],
+          "allowed_context_views": [
+            {
+              "view_role": "parent_architecture",
+              "allowed_magnifications": [
+                10
+              ],
+              "max_count": 1
+            }
+          ],
+          "target_feature_allowlist": [
+            "dysplasia_presence"
+          ],
+          "incidental_feature_allowlist": []
         }
-      ]
+      ],
+      "supports_dynamic_observation": true,
+      "requires_actual_image": true,
+      "observation_mode": "registered_feature"
     },
     {
       "reviewer": "InflammatoryReactiveReviewer",
@@ -481,11 +638,17 @@
       "task_profiles": [
         {
           "task_profile": "inflammatory_overview",
-          "allowed_primary_magnifications": [2.5, 5],
+          "allowed_primary_magnifications": [
+            2.5,
+            5
+          ],
           "allowed_context_views": [
             {
               "view_role": "adjacent_mucosa",
-              "allowed_magnifications": [2.5, 5],
+              "allowed_magnifications": [
+                2.5,
+                5
+              ],
               "max_count": 1
             }
           ],
@@ -503,16 +666,25 @@
         },
         {
           "task_profile": "reactive_mimic_resolution",
-          "allowed_primary_magnifications": [5, 10],
+          "allowed_primary_magnifications": [
+            5,
+            10
+          ],
           "allowed_context_views": [
             {
               "view_role": "parent_architecture",
-              "allowed_magnifications": [2.5, 5],
+              "allowed_magnifications": [
+                2.5,
+                5
+              ],
               "max_count": 1
             },
             {
               "view_role": "adjacent_mucosa",
-              "allowed_magnifications": [5, 10],
+              "allowed_magnifications": [
+                5,
+                10
+              ],
               "max_count": 1
             }
           ],
@@ -529,6 +701,99 @@
             "ulceration",
             "granulation_tissue",
             "lymphoid_or_stromal_dominance"
+          ]
+        }
+      ],
+      "supports_dynamic_observation": true,
+      "requires_actual_image": true,
+      "observation_mode": "registered_feature"
+    },
+    {
+      "reviewer": "MorphologyReviewer",
+      "prompt_id": "morphology_reviewer",
+      "prompt_version": "morphology_reviewer_v1",
+      "supports_dynamic_observation": true,
+      "requires_actual_image": true,
+      "observation_schema_version": "reviewer_observation_v1",
+      "feature_allowlist": [],
+      "prohibited_outputs": [
+        "final_diagnosis",
+        "roi_selection",
+        "next_action",
+        "hypothesis_ranking"
+      ],
+      "task_profiles": [
+        {
+          "task_profile": "free_morphology_observation",
+          "allowed_primary_magnifications": [
+            2.5,
+            5,
+            10,
+            20
+          ],
+          "target_feature_allowlist": [],
+          "incidental_feature_allowlist": [],
+          "allowed_context_views": [
+            {
+              "view_role": "parent_architecture",
+              "allowed_magnifications": [
+                2.5,
+                5,
+                10,
+                20
+              ],
+              "max_count": 1
+            },
+            {
+              "view_role": "adjacent_mucosa",
+              "allowed_magnifications": [
+                2.5,
+                5,
+                10,
+                20
+              ],
+              "max_count": 1
+            },
+            {
+              "view_role": "quality_context",
+              "allowed_magnifications": [
+                2.5,
+                5,
+                10,
+                20
+              ],
+              "max_count": 1
+            },
+            {
+              "view_role": "overview",
+              "allowed_magnifications": [
+                2.5,
+                5,
+                10,
+                20
+              ],
+              "max_count": 1
+            },
+            {
+              "view_role": "parent",
+              "allowed_magnifications": [
+                2.5,
+                5,
+                10,
+                20
+              ],
+              "max_count": 1
+            },
+            {
+              "view_role": "peer",
+              "allowed_magnifications": [
+                2.5,
+                5,
+                10,
+                20
+              ],
+              "max_count": 1
+            }
           ]
         }
       ]

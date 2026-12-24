@@ -1,0 +1,59 @@
+.....                                                                    [100%]
+=============================== warnings summary ===============================
+../../.conda/envs/patho-r1/lib/python3.10/site-packages/anyio/pytest_plugin.py:14
+  /data1/yuexin/.conda/envs/patho-r1/lib/python3.10/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+src/adenoma_agent/agentflow/runtime/service.py:89
+  /data1/yuexin/tmp/adenoma-agentflow-release-20261224/src/adenoma_agent/agentflow/runtime/service.py:89: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    @validator("case_id")
+
+src/adenoma_agent/agentflow/runtime/service.py:96
+  /data1/yuexin/tmp/adenoma-agentflow-release-20261224/src/adenoma_agent/agentflow/runtime/service.py:96: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    @validator("five_x_manifest", "mucosa_output_dir")
+
+src/adenoma_agent/agentflow/runtime/service.py:103
+  /data1/yuexin/tmp/adenoma-agentflow-release-20261224/src/adenoma_agent/agentflow/runtime/service.py:103: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    @validator("dsmil_feature_magnification")
+
+src/adenoma_agent/agentflow/runtime/service.py:109
+  /data1/yuexin/tmp/adenoma-agentflow-release-20261224/src/adenoma_agent/agentflow/runtime/service.py:109: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    @validator("reviewer_backend")
+
+src/adenoma_agent/agentflow/runtime/service.py:115
+  /data1/yuexin/tmp/adenoma-agentflow-release-20261224/src/adenoma_agent/agentflow/runtime/service.py:115: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    @validator("planning_backend")
+
+src/adenoma_agent/agentflow/runtime/service.py:121
+  /data1/yuexin/tmp/adenoma-agentflow-release-20261224/src/adenoma_agent/agentflow/runtime/service.py:121: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    @validator("planning_thinking_type")
+
+src/adenoma_agent/agentflow/runtime/service.py:127
+  /data1/yuexin/tmp/adenoma-agentflow-release-20261224/src/adenoma_agent/agentflow/runtime/service.py:127: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    @validator("planning_reasoning_effort")
+
+src/adenoma_agent/agentflow/runtime/service.py:133
+  /data1/yuexin/tmp/adenoma-agentflow-release-20261224/src/adenoma_agent/agentflow/runtime/service.py:133: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    @validator("max_actions")
+
+src/adenoma_agent/agentflow/runtime/service.py:139
+  /data1/yuexin/tmp/adenoma-agentflow-release-20261224/src/adenoma_agent/agentflow/runtime/service.py:139: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    @validator("mpp_x", "mpp_y")
+
+src/adenoma_agent/agentflow/runtime/service.py:172
+  /data1/yuexin/tmp/adenoma-agentflow-release-20261224/src/adenoma_agent/agentflow/runtime/service.py:172: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    @validator("request_id")
+
+src/adenoma_agent/agentflow/runtime/service.py:179
+  /data1/yuexin/tmp/adenoma-agentflow-release-20261224/src/adenoma_agent/agentflow/runtime/service.py:179: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    @validator("messages")
+
+src/adenoma_agent/agentflow/runtime/service.py:188
+  /data1/yuexin/tmp/adenoma-agentflow-release-20261224/src/adenoma_agent/agentflow/runtime/service.py:188: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    @validator("max_new_tokens")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 13 warnings in 1.20s

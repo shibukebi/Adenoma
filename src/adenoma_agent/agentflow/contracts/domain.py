@@ -1,4 +1,5 @@
-from dataclasses import asdict, dataclass, field
+from dataclasses import InitVar, asdict, dataclass, field
+import math
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 
@@ -17,10 +18,15 @@ STOP_REASONS = (
     "no_useful_action",
     "budget_exhausted",
     "non_diagnostic_or_quality_limited",
+    "top3_unavailable",
+    "top3_coverage_insufficient",
+    "no_qc_eligible_roi",
+    "focal_retrieval_failed",
 )
 TERMINATION_STATUSES = (
     "continue",
     "sufficient_evidence_stop",
+    "single_pass_completed",
     "budget_stop",
     "unresolved_stop",
     "failure_stop",
@@ -41,7 +47,7 @@ EVIDENCE_RELATION_TYPES = (
 
 def _bounded(value, name):
     value = float(value)
-    if value < 0.0 or value > 1.0:
+    if not math.isfinite(value) or value < 0.0 or value > 1.0:
         raise ValueError("{0} must be in [0, 1]".format(name))
     return value
 
@@ -62,6 +68,38 @@ def _bbox(value):
 class DictMixin(object):
     def to_dict(self):
         return asdict(self)
+
+
+@dataclass(frozen=True)
+class SpecimenInput(DictMixin):
+    """Stable Stage 1 input reference.
+
+    Large images and feature arrays remain external artifacts.  The contract
+    carries their references and model configuration instead of copying their
+    contents into a Stage I/O object.
+    """
+
+    case_id: str
+    manifest_path: Optional[str] = None
+    feature_ref: Optional[str] = None
+    model_config: Mapping[str, Any] = field(default_factory=dict)
+    metadata: Mapping[str, Any] = field(default_factory=dict)
+
+    def __post_init__(self):
+        case_id = str(self.case_id).strip()
+        if not case_id:
+            raise ValueError("SpecimenInput.case_id is required")
+        object.__setattr__(self, "case_id", case_id)
+        if self.manifest_path is not None:
+            object.__setattr__(self, "manifest_path", str(self.manifest_path))
+        if self.feature_ref is not None:
+            object.__setattr__(self, "feature_ref", str(self.feature_ref))
+        object.__setattr__(self, "model_config", dict(self.model_config or {}))
+        object.__setattr__(self, "metadata", dict(self.metadata or {}))
+
+    @classmethod
+    def from_dict(cls, payload):
+        return cls(**dict(payload))
 
 
 @dataclass(frozen=True)
@@ -207,7 +245,9 @@ class EvidenceRecord(DictMixin):
     correction_of_evidence_id: Optional[str] = None
     supersedes_evidence_ids: Tuple[str, ...] = field(default_factory=tuple)
 
-    def __post_init__(self):
+    validation_mode: InitVar[str] = 'strict'
+
+    def __post_init__(self,validation_mode):
         if not self.evidence_id or not self.case_id or not self.feature or not self.source:
             raise ValueError("evidence_id, case_id, feature, and source are required")
         if self.status not in EVIDENCE_STATUSES:
@@ -216,15 +256,15 @@ class EvidenceRecord(DictMixin):
         object.__setattr__(self, "quality", _bounded(self.quality, "quality"))
         if self.feature_evaluability not in FEATURE_EVALUABILITY:
             raise ValueError("Unsupported feature_evaluability: {0}".format(self.feature_evaluability))
-        if self.status == "absent" and self.feature_evaluability != "adequate":
+        if (validation_mode != "research" and not self.metadata.get("auxiliary_fields_optional")) and self.status == "absent" and self.feature_evaluability != "adequate":
             raise ValueError("absent evidence requires adequate feature evaluability")
-        if self.status == "not_evaluable" and self.feature_evaluability != "not_evaluable":
+        if (validation_mode != "research" and not self.metadata.get("auxiliary_fields_optional")) and self.status == "not_evaluable" and self.feature_evaluability != "not_evaluable":
             raise ValueError("not_evaluable status requires not_evaluable feature evaluability")
-        if self.status == "measurement" and self.value is None:
+        if (validation_mode != "research" and not self.metadata.get("auxiliary_fields_optional")) and self.status == "measurement" and self.value is None:
             raise ValueError("measurement evidence requires value")
         object.__setattr__(self, "level0_bbox", _bbox(self.level0_bbox))
         object.__setattr__(self, "limitations", tuple(self.limitations))
-        object.__setattr__(self, "metadata", dict(self.metadata or {}))
+        object.__setattr__(self, "metadata", dict(self.metadata or {},**({"auxiliary_fields_optional":True} if validation_mode=="research" else {})))
         object.__setattr__(self, "supersedes_evidence_ids", tuple(self.supersedes_evidence_ids or ()))
         if self.correction_of_evidence_id == self.evidence_id:
             raise ValueError("Evidence cannot correct itself")
@@ -232,13 +272,17 @@ class EvidenceRecord(DictMixin):
             raise ValueError("Evidence cannot supersede itself")
 
     @classmethod
-    def from_dict(cls, payload):
-        return cls(**payload)
+    def from_dict(cls, payload, validation_mode='strict'):
+        return cls(**dict(payload,validation_mode=validation_mode))
 
 
 @dataclass(frozen=True)
 class EvidenceEffect(DictMixin):
-    """Hypothesis-relative use of one active feature-level evidence record."""
+    """One hypothesis contribution from a raw legacy record or an assessment group.
+
+    In assessment mode evidence_id names the AssessmentResult; metadata keeps
+    its source_evidence_ids and witness_evidence_ids from the immutable Ledger.
+    """
 
     effect_id: str
     evidence_id: str
@@ -256,6 +300,13 @@ class EvidenceEffect(DictMixin):
     active: bool = True
     suppressed_by_effect_id: Optional[str] = None
     metadata: Mapping[str, Any] = field(default_factory=dict)
+    assessment_id: Optional[str] = None
+    source: Optional[str] = None
+    mapping_rule_version: Optional[str] = None
+    scope: Optional[str] = None
+    validity: Mapping[str, Any] = field(default_factory=dict)
+    rationale: Optional[str] = None
+    source_evidence_ids: Tuple[str, ...] = field(default_factory=tuple)
 
     def __post_init__(self):
         if not self.effect_id or not self.evidence_id or not self.hypothesis_id or not self.feature_id:
@@ -268,7 +319,7 @@ class EvidenceEffect(DictMixin):
         if int(self.sign) != expected_sign:
             raise ValueError("Evidence effect direction/sign mismatch")
         weight = float(self.diagnostic_weight)
-        if weight < 0.0:
+        if not math.isfinite(weight) or weight < 0.0:
             raise ValueError("diagnostic_weight must be non-negative")
         confidence = _bounded(self.confidence, "confidence")
         quality = _bounded(self.quality, "quality")
@@ -276,7 +327,7 @@ class EvidenceEffect(DictMixin):
         expected = float(self.sign) * weight * confidence * quality * independence
         if not self.active:
             expected = 0.0
-        if self.contribution is not None and abs(float(self.contribution) - expected) > 1e-9:
+        if self.contribution is not None and (not math.isfinite(float(self.contribution)) or abs(float(self.contribution) - expected) > 1e-9):
             raise ValueError("Evidence contribution must equal sign*diagnostic_weight*confidence*quality*independence")
         object.__setattr__(self, "diagnostic_weight", weight)
         object.__setattr__(self, "confidence", confidence)
@@ -284,6 +335,11 @@ class EvidenceEffect(DictMixin):
         object.__setattr__(self, "independence", independence)
         object.__setattr__(self, "contribution", expected)
         object.__setattr__(self, "metadata", dict(self.metadata or {}))
+        for name in ('assessment_id', 'source', 'mapping_rule_version', 'scope', 'rationale'):
+            if getattr(self, name) is None:
+                object.__setattr__(self, name, self.metadata.get(name))
+        object.__setattr__(self, 'validity', dict(self.validity or self.metadata.get('validity', {})))
+        object.__setattr__(self, 'source_evidence_ids', tuple(self.source_evidence_ids or self.metadata.get('source_evidence_ids', ())))
 
     @classmethod
     def from_dict(cls, payload):
@@ -366,6 +422,54 @@ class EvidenceView(DictMixin):
 
 
 @dataclass(frozen=True)
+class AssessmentResult(DictMixin):
+    """One assessment-level interpretation of one evidence group.
+
+    Raw ROI/patch observations remain in ``EvidenceRecord``.  Stage 5 uses
+    this contract as the unit that is mapped to a hypothesis, so a multi-ROI
+    focal assessment or a patch-distribution ratio contributes once.
+    """
+
+    assessment_id: str
+    assessment_type: str
+    feature: Optional[str] = None
+    observation_count: int = 0
+    positive_observations: int = 0
+    negative_observations: int = 0
+    uncertain_observations: int = 0
+    aggregated_finding: Optional[str] = None
+    assessment_status: str = "unresolved"
+    scope: str = "sampled_regions"
+    quality: float = 0.0
+    coverage: float = 0.0
+    measurement: Mapping[str, float] = field(default_factory=dict)
+    components: Mapping[str, Any] = field(default_factory=dict)
+    evidence_ids: Tuple[str, ...] = field(default_factory=tuple)
+    provenance: Mapping[str, Any] = field(default_factory=dict)
+    metadata: Mapping[str, Any] = field(default_factory=dict)
+
+    def __post_init__(self):
+        if not self.assessment_id or not self.assessment_type:
+            raise ValueError("AssessmentResult identity is required")
+        if int(self.observation_count) < 0:
+            raise ValueError("AssessmentResult.observation_count must be non-negative")
+        for name in ("positive_observations", "negative_observations", "uncertain_observations"):
+            if int(getattr(self, name)) < 0:
+                raise ValueError("AssessmentResult.{0} must be non-negative".format(name))
+        object.__setattr__(self, "observation_count", int(self.observation_count))
+        object.__setattr__(self, "positive_observations", int(self.positive_observations))
+        object.__setattr__(self, "negative_observations", int(self.negative_observations))
+        object.__setattr__(self, "uncertain_observations", int(self.uncertain_observations))
+        object.__setattr__(self, "quality", _bounded(self.quality, "quality"))
+        object.__setattr__(self, "coverage", _bounded(self.coverage, "coverage"))
+        object.__setattr__(self, "measurement", {str(key): float(value) for key, value in dict(self.measurement or {}).items()})
+        object.__setattr__(self, "components", dict(self.components or {}))
+        object.__setattr__(self, "evidence_ids", tuple(str(value) for value in self.evidence_ids))
+        object.__setattr__(self, "provenance", dict(self.provenance or {}))
+        object.__setattr__(self, "metadata", dict(self.metadata or {}))
+
+
+@dataclass(frozen=True)
 class HypothesisAssessment(DictMixin):
     hypothesis_id: str
     pathway: str
@@ -425,6 +529,9 @@ class PlanDecision(DictMixin):
     priority_trace: Mapping[str, Any] = field(default_factory=dict)
     caused_by_evidence_ids: Tuple[str, ...] = field(default_factory=tuple)
     active_relation_ids: Tuple[str, ...] = field(default_factory=tuple)
+    # A non-stop plan may carry a batch of independently validated actions.
+    # ``selected_action`` remains the first-action compatibility projection.
+    selected_actions: Tuple[ReviewerAction, ...] = field(default_factory=tuple)
 
     def __post_init__(self):
         if self.decision not in ("invoke_reviewer", "stop"):
@@ -433,8 +540,23 @@ class PlanDecision(DictMixin):
             raise ValueError("Unsupported stop_reason: {0}".format(self.stop_reason))
         if self.stop and self.decision != "stop":
             raise ValueError("stop=True requires decision=stop")
-        if not self.stop and self.selected_action is None:
-            raise ValueError("non-stop PlanDecision requires selected_action")
+        actions = tuple(
+            action if isinstance(action, ReviewerAction) else ReviewerAction(**action)
+            for action in (self.selected_actions or ())
+        )
+        if self.selected_action is not None and not isinstance(self.selected_action, ReviewerAction):
+            object.__setattr__(self, "selected_action", ReviewerAction(**self.selected_action))
+        if self.selected_action is not None and not actions:
+            actions = (self.selected_action,)
+        elif self.selected_action is None and actions:
+            object.__setattr__(self, "selected_action", actions[0])
+        if not self.stop and not actions:
+            raise ValueError("non-stop PlanDecision requires at least one selected action")
+        if self.stop and actions:
+            raise ValueError("stop PlanDecision cannot carry selected actions")
+        if len({action.action_id for action in actions}) != len(actions):
+            raise ValueError("PlanDecision selected action ids must be unique")
+        object.__setattr__(self, "selected_actions", actions)
         termination_status = self.termination_status
         if self.stop and termination_status == "continue":
             termination_status = {
@@ -442,6 +564,7 @@ class PlanDecision(DictMixin):
                 "budget_exhausted": "budget_stop",
                 "no_useful_action": "unresolved_stop",
                 "non_diagnostic_or_quality_limited": "unresolved_stop",
+                "no_qc_eligible_roi": "unresolved_stop",
             }.get(self.stop_reason, "unresolved_stop")
             object.__setattr__(self, "termination_status", termination_status)
         if termination_status not in TERMINATION_STATUSES:
@@ -468,10 +591,15 @@ class ReviewerTaskRequest(DictMixin):
     registry_version: str
     prompt_id: str
     prompt_version: str
+    pipeline_id: str = "MORPHOLOGY"
+    assessment_id: Optional[str] = None
+    task_id: Optional[str] = None
 
     def __post_init__(self):
         object.__setattr__(self, "model_input", dict(self.model_input or {}))
         object.__setattr__(self, "context_views", tuple(self.context_views))
+        if self.pipeline_id not in ("MORPHOLOGY", "DYSPLASIA"):
+            raise ValueError("Unsupported ReviewerTaskRequest pipeline_id")
 
     @property
     def planner_action_id(self):
@@ -505,6 +633,9 @@ class ReviewerTaskRequest(DictMixin):
             "snapshot_id": self.snapshot_id,
             "reviewer": self.reviewer,
             "model_input": dict(self.model_input),
+            "pipeline_id": self.pipeline_id,
+            "assessment_id": self.assessment_id,
+            "task_id": self.task_id,
         }
 
 
@@ -512,18 +643,21 @@ class ReviewerTaskRequest(DictMixin):
 class ReviewerFinding(DictMixin):
     feature_id: str
     status: str
-    status_confidence: float
-    feature_evaluability: str
-    scope: str
+    status_confidence: Optional[float]
+    feature_evaluability: Optional[str]
+    scope: Optional[str]
     evidence_text: str
     limitations: Tuple[str, ...] = field(default_factory=tuple)
     quantitation: Optional[Mapping[str, Any]] = None
 
     def __post_init__(self):
+        if not str(self.feature_id or '').strip():
+            raise ValueError('Reviewer finding feature_id is required')
         if self.status not in ("present", "absent", "uncertain", "not_evaluable"):
             raise ValueError("Unsupported reviewer finding status: {0}".format(self.status))
-        object.__setattr__(self, "status_confidence", _bounded(self.status_confidence, "status_confidence"))
-        if self.feature_evaluability not in FEATURE_EVALUABILITY:
+        if self.status_confidence is not None:
+            object.__setattr__(self, "status_confidence", _bounded(self.status_confidence, "status_confidence"))
+        if self.feature_evaluability is not None and self.feature_evaluability not in FEATURE_EVALUABILITY:
             raise ValueError("Unsupported feature_evaluability")
         if self.status == "absent" and self.feature_evaluability != "adequate":
             raise ValueError("absent finding requires adequate evaluability")
@@ -531,7 +665,7 @@ class ReviewerFinding(DictMixin):
             raise ValueError("not_evaluable finding requires not_evaluable evaluability")
         if self.feature_evaluability == "not_evaluable" and self.status != "not_evaluable":
             raise ValueError("not_evaluable feature evaluability requires not_evaluable status")
-        if self.scope not in ("roi_overview", "roi_local"):
+        if self.scope not in (None, "roi_overview", "roi_local"):
             raise ValueError("scope must be roi_overview or roi_local")
         object.__setattr__(self, "limitations", tuple(self.limitations))
         if self.feature_id == "villous_component_extent_estimate" and self.quantitation is None:
@@ -584,12 +718,18 @@ class ReviewerObservation(DictMixin):
     does_not_decide_final_diagnosis: bool
     model_version: str = ""
     prompt_version: str = ""
+    target_coverage: Tuple[Mapping[str, Any], ...] = field(default_factory=tuple)
+    source_description: Mapping[str, Any] = field(default_factory=dict)
 
     def __post_init__(self):
         strength = dict(self.overall_evidence_strength or {})
-        if strength.get("level") not in ("none", "weak", "moderate", "strong"):
+        if self.schema_version == "reviewer_observation_v2":
+            if strength != {"level": "unavailable", "score": None}:
+                raise ValueError("Narrative observation strength must be unavailable")
+        elif strength.get("level") not in ("none", "weak", "moderate", "strong"):
             raise ValueError("overall_evidence_strength.level is invalid")
-        strength["score"] = _bounded(strength.get("score", -1.0), "overall_evidence_strength.score")
+        if self.schema_version != "reviewer_observation_v2":
+            strength["score"] = _bounded(strength.get("score", -1.0), "overall_evidence_strength.score")
         object.__setattr__(self, "overall_evidence_strength", strength)
         if not self.does_not_decide_final_diagnosis:
             raise ValueError("Reviewer must not decide final diagnosis")
@@ -610,7 +750,7 @@ class ReviewerObservation(DictMixin):
         ledger provenance, where the public contract places them.
         """
 
-        return {
+        payload = {
             "schema_version": self.schema_version,
             "observation_id": self.observation_id,
             "request_id": self.request_id,
@@ -626,6 +766,9 @@ class ReviewerObservation(DictMixin):
             "limitations": list(self.limitations),
             "does_not_decide_final_diagnosis": self.does_not_decide_final_diagnosis,
         }
+        if self.schema_version == "reviewer_observation_v2":
+            payload.update(target_coverage=list(self.target_coverage), source_description=dict(self.source_description))
+        return payload
 
 
 @dataclass(frozen=True)
@@ -646,7 +789,7 @@ class ChiefDecision(DictMixin):
     status: str
     final_label: Optional[str]
     final_diagnosis: Optional[str]
-    diagnostic_confidence: float
+    diagnostic_confidence: Optional[float]
     morphology_hypothesis_id: Optional[str]
     dysplasia_state: str
     supporting_evidence_ids: Tuple[str, ...]
@@ -656,6 +799,20 @@ class ChiefDecision(DictMixin):
     management_recommendation: Optional[Mapping[str, Any]]
     knowledge_version: str
     non_clinical: bool = True
+    dysplasia_assessment: Optional[Mapping[str, Any]] = None
+    subtype_interpretation: Optional[Mapping[str, Any]] = None
+    label_projection_status: str = "legacy"
+    label_projection_version: Optional[str] = None
+    morphology_result: Optional[Mapping[str, Any]] = None
+    morphology_decision: Optional[Mapping[str, Any]] = None
+    dysplasia_decision: Optional[Mapping[str, Any]] = None
+    overall_case_status: str = "incomplete"
+    chief_explanation: Optional[Mapping[str, Any]] = None
+    output_policy: str = "legacy_validated_v1"
+    final_label_status: str = "legacy_validated"
+    research_prediction: Optional[Mapping[str, Any]] = None
+    validated_decision: Optional[Mapping[str, Any]] = None
+    limitations: Tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)

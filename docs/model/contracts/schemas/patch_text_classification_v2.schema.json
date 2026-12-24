@@ -1,0 +1,48 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "patch_text_classification_v2"
+    },
+    "fragments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "enum": [
+              "morphology_observation",
+              "quality_or_limitation",
+              "diagnostic_interpretation",
+              "recommendation",
+              "unverifiable_or_ambiguous",
+              "unclassified",
+              "other",
+              "supplied_background"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "evidence_origin": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "quote",
+          "category"
+        ],
+        "additionalProperties": true
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "fragments"
+  ],
+  "additionalProperties": true
+}

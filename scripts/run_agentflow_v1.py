@@ -31,7 +31,7 @@ from adenoma_agent.agentflow.reviewer import (  # noqa: E402
     UnavailableReviewerBackend,
     default_reviewer_registry,
 )
-from adenoma_agent.agentflow.planner import PlanningAgent  # noqa: E402
+from adenoma_agent.agentflow.planner import LegacyPlanningAgent as PlanningAgent  # noqa: E402
 
 
 def parse_args():

@@ -272,6 +272,9 @@ class AgentFlowV1Test(unittest.TestCase):
                 "snapshot_id",
                 "reviewer",
                 "model_input",
+                "pipeline_id",
+                "assessment_id",
+                "task_id",
             },
         )
         self.assertEqual(

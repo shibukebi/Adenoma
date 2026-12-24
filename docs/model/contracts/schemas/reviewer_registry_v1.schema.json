@@ -48,7 +48,7 @@
     "reviewers": {
       "type": "array",
       "minItems": 6,
-      "maxItems": 6,
+      "maxItems": 7,
       "items": { "$ref": "#/$defs/ReviewerSpec" }
     }
   },
@@ -88,7 +88,7 @@
             "parent_architecture",
             "same_roi_alternate_scale",
             "adjacent_mucosa",
-            "quality_context"
+            "quality_context", "overview", "parent", "peer"
           ]
         },
         "allowed_magnifications": {
@@ -103,6 +103,8 @@
       }
     },
     "TaskProfileSpec": {
+      "allOf": [{"if": {"properties": {"task_profile": {"const": "free_morphology_observation"}}, "required": ["task_profile"]},
+        "then": {}, "else": {"properties": {"target_feature_allowlist": {"minItems": 1}}}}],
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -133,7 +135,6 @@
           "items": {
             "$ref": "reviewer_common_v1.schema.json#/$defs/FeatureId"
           },
-          "minItems": 1,
           "uniqueItems": true
         },
         "incidental_feature_allowlist": {
@@ -146,6 +147,9 @@
       }
     },
     "ReviewerSpec": {
+      "allOf": [{"if": {"properties": {"reviewer": {"const": "MorphologyReviewer"}}, "required": ["reviewer"]},
+        "then": {"properties": {"supports_dynamic_observation": {"const": true}}, "required": ["supports_dynamic_observation"]},
+        "else": {"properties": {"feature_allowlist": {"minItems": 1}, "prohibited_outputs": {"minItems": 6}}}}],
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -164,12 +168,14 @@
         "prompt_id": { "type": "string", "minLength": 1 },
         "prompt_version": { "type": "string", "minLength": 1 },
         "observation_schema_version": { "const": "reviewer_observation_v1" },
+        "supports_dynamic_observation": { "type": "boolean" },
+        "requires_actual_image": { "type": "boolean" },
+        "observation_mode": { "type": "string", "enum": ["registered_feature", "morphology_description"] },
         "feature_allowlist": {
           "type": "array",
           "items": {
             "$ref": "reviewer_common_v1.schema.json#/$defs/FeatureId"
           },
-          "minItems": 1,
           "uniqueItems": true
         },
         "prohibited_outputs": {
@@ -187,7 +193,7 @@
               "D_suffix_label"
             ]
           },
-          "minItems": 6,
+          "minItems": 4,
           "uniqueItems": true
         },
         "task_profiles": {

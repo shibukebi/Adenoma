@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "workflow_mode",
+    "hypotheses"
+  ],
+  "properties": {
+    "workflow_mode": {
+      "const": "direct_11class"
+    },
+    "hypotheses": {
+      "type": "array",
+      "minItems": 11,
+      "maxItems": 11,
+      "items": {
+        "type": "object",
+        "required": [
+          "hypothesis_id",
+          "diagnosis"
+        ],
+        "properties": {
+          "hypothesis_id": {
+            "enum": [
+              "H_SSL",
+              "H_SSLD",
+              "H_HP",
+              "H_TSA",
+              "H_TSAD",
+              "H_USA",
+              "H_TA",
+              "H_TAD",
+              "H_TVA",
+              "H_TVAD",
+              "H_INFLAMMATORY"
+            ]
+          },
+          "diagnosis": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

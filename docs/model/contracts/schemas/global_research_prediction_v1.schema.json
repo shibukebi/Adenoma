@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Single pass global research prediction v1",
+  "type": "object",
+  "required": [
+    "decision_policy",
+    "prediction_status",
+    "morphology_label",
+    "scores",
+    "score_type",
+    "prediction_source",
+    "calibration_status",
+    "tied_labels",
+    "active_candidate_coverage",
+    "execution_status",
+    "termination_status",
+    "limitations",
+    "source_snapshot",
+    "source_fingerprint",
+    "policy_fingerprint",
+    "dataset_prediction"
+  ],
+  "properties": {
+    "decision_policy": {
+      "const": "single_pass_global_argmax_v1"
+    },
+    "prediction_status": {
+      "enum": [
+        "available",
+        "unavailable"
+      ]
+    },
+    "morphology_label": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "scores": {},
+    "score_type": {
+      "enum": [
+        "ranking_score",
+        "uncalibrated_probability",
+        "calibrated_probability"
+      ]
+    },
+    "prediction_source": {},
+    "calibration_status": {},
+    "tied_labels": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "active_candidate_coverage": {},
+    "execution_status": {},
+    "termination_status": {},
+    "limitations": {
+      "type": "array"
+    },
+    "source_snapshot": {},
+    "source_fingerprint": {},
+    "policy_fingerprint": {},
+    "dataset_prediction": {}
+  }
+}

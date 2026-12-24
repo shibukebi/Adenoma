@@ -1,0 +1,10 @@
+{
+  "schema_version": "morphology_synonym_map_v1",
+  "H_SSL": ["SSL", "SSLD", "SSA/P", "sessile serrated lesion", "sessile serrated adenoma", "sessile serrated polyp"],
+  "H_HP": ["HP", "hyperplastic polyp", "hyperplastic polyps"],
+  "H_TSA": ["TSA", "TSAD", "traditional serrated adenoma"],
+  "H_TA": ["TA", "TAD", "tubular adenoma"],
+  "H_TVA": ["TVA", "TVAD", "tubulovillous adenoma", "villous adenoma"],
+  "H_USA": ["USA", "unclassified serrated adenoma", "mixed serrated-villous lesion"],
+  "H_INFLAMMATORY": ["inflammatory polyp", "reactive polyp"]
+}

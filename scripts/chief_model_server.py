@@ -8,7 +8,7 @@ import time
 import traceback
 import uuid
 from pathlib import Path
-from threading import Thread
+from threading import Lock, Thread
 from typing import Any, Dict, List, Optional
 
 SCRIPT_PATH = Path(__file__).resolve()
@@ -50,6 +50,10 @@ from fastapi import FastAPI, Request  # noqa: E402
 from fastapi.responses import JSONResponse  # noqa: E402
 from pydantic import BaseModel, Field  # noqa: E402
 from transformers import AutoModelForCausalLM, AutoTokenizer, TextIteratorStreamer  # noqa: E402
+from adenoma_agent.agentflow.planning_generation import generate_planning_raw  # noqa: E402
+
+
+MODEL_GENERATION_LOCK = Lock()
 
 
 REQUIRED_RESPONSE_KEYS = {
@@ -328,6 +332,18 @@ class ChiefReviewRequest(BaseModel):
     pending_steps: List[Dict[str, Any]] = Field(default_factory=list)
 
 
+class PlanningGenerationRequest(BaseModel):
+    request_id: str
+    messages: List[Dict[str, str]]
+    max_new_tokens: int = Field(default=4096, gt=0)
+
+
+class RetrievalCompilerRequest(BaseModel):
+    request_id: str
+    messages: List[Dict[str, str]]
+    max_new_tokens: int = Field(default=4096, gt=0)
+
+
 class ChiefReviewResponse(BaseModel):
     review_id: str
     source_step_id: str
@@ -380,6 +396,9 @@ def parse_args():
     parser.add_argument("--fallback-model-path", default="")
     parser.add_argument("--max-new-tokens", type=int, default=4096)
     parser.add_argument("--max-model-len", type=int, default=16384)
+    parser.add_argument("--planning-artifact-root", default=str(REPO_ROOT / "artifacts" / "planning_model_server"))
+    parser.add_argument("--retrieval-artifact-root", default=str(REPO_ROOT / "artifacts" / "retrieval_compiler_model_server"))
+    parser.add_argument("--planning-model-version", default=None, help="Verified checkpoint/revision identifier, otherwise unknown.")
     parser.add_argument("--error-log-path", default=os.environ.get("CHIEF_ERROR_LOG_PATH", str(REPO_ROOT / "artifacts" / "chief_model_server_errors.log")))
     return parser.parse_args()
 
@@ -596,6 +615,11 @@ def _fallback_json(request: ChiefReviewRequest):
 
 
 def _generate_json(tokenizer, model, system_prompt: str, user_prompt: str, max_new_tokens: int, max_model_len: int):
+    with MODEL_GENERATION_LOCK:
+        return _generate_json_unlocked(tokenizer, model, system_prompt, user_prompt, max_new_tokens, max_model_len)
+
+
+def _generate_json_unlocked(tokenizer, model, system_prompt: str, user_prompt: str, max_new_tokens: int, max_model_len: int):
     messages = [
         {"role": "system", "content": system_prompt},
         {"role": "user", "content": user_prompt},
@@ -683,6 +707,87 @@ def create_app(args):
     )
 
     app = FastAPI(title="chief_pathologist_server")
+
+    @app.post("/planning")
+    def planning(request: PlanningGenerationRequest):
+        try:
+            artifact_id = uuid.UUID(request.request_id).hex
+        except ValueError:
+            return JSONResponse(status_code=422, content={"error": "Planning request_id must be a UUID"})
+        if (
+            len(request.messages) != 2
+            or [item.get("role") for item in request.messages] != ["system", "user"]
+            or any(set(item) != {"role", "content"} for item in request.messages)
+            or request.max_new_tokens > int(args.max_new_tokens)
+        ):
+            return JSONResponse(status_code=422, content={"error": "Invalid Planning messages or generation limit"})
+        artifact_dir = Path(args.planning_artifact_root) / artifact_id
+        try:
+            with MODEL_GENERATION_LOCK:
+                if artifact_dir.exists():
+                    return JSONResponse(status_code=409, content={"error": "Planning request_id was already used"})
+                payload = generate_planning_raw(
+                    tokenizer, model, request.messages, request.max_new_tokens,
+                    int(args.max_model_len), artifact_dir, TextIteratorStreamer,
+                )
+            payload.update(model_id=loaded_model_name, model_version=getattr(args, "planning_model_version", None),
+                           server_artifact_id=artifact_id)
+            with (artifact_dir / "response.json").open("x", encoding="utf-8") as handle:
+                json.dump(payload, handle, ensure_ascii=False, indent=2)
+            # No Chief normalizer, JSON extraction/repair or rule fallback.
+            return JSONResponse(status_code=502 if payload.get("generation_error") else 200, content=payload)
+        except Exception as exc:
+            payload = {
+                "service_contract": "planning_raw_v1", "generation_error": str(exc),
+                "normalization_applied": False, "fallback_used": False,
+                "server_artifact_id": artifact_id,
+            }
+            raw_path = artifact_dir / "model_output.txt"
+            if raw_path.exists():
+                payload["raw_text"] = raw_path.read_bytes().decode("utf-8")
+            return JSONResponse(status_code=502, content=payload)
+
+    @app.post("/retrieval_compile")
+    def retrieval_compile(request: RetrievalCompilerRequest):
+        try:
+            artifact_id = uuid.UUID(request.request_id).hex
+        except ValueError:
+            return JSONResponse(status_code=422, content={"error": "Retrieval request_id must be a UUID"})
+        if (
+            len(request.messages) != 2
+            or [item.get("role") for item in request.messages] != ["system", "user"]
+            or any(set(item) != {"role", "content"} for item in request.messages)
+            or request.max_new_tokens > int(args.max_new_tokens)
+        ):
+            return JSONResponse(status_code=422, content={"error": "Invalid Retrieval Compiler messages or generation limit"})
+        artifact_dir = Path(args.retrieval_artifact_root) / artifact_id
+        try:
+            with MODEL_GENERATION_LOCK:
+                if artifact_dir.exists():
+                    return JSONResponse(status_code=409, content={"error": "Retrieval request_id was already used"})
+                payload = generate_planning_raw(
+                    tokenizer, model, request.messages, request.max_new_tokens,
+                    int(args.max_model_len), artifact_dir, TextIteratorStreamer,
+                )
+            payload.update(
+                service_contract="retrieval_compiler_raw_v1",
+                model_id=loaded_model_name,
+                model_version=getattr(args, "planning_model_version", None),
+                server_artifact_id=artifact_id,
+            )
+            with (artifact_dir / "response.json").open("x", encoding="utf-8") as handle:
+                json.dump(payload, handle, ensure_ascii=False, indent=2)
+            return JSONResponse(status_code=502 if payload.get("generation_error") else 200, content=payload)
+        except Exception as exc:
+            payload = {
+                "service_contract": "retrieval_compiler_raw_v1", "generation_error": str(exc),
+                "normalization_applied": False, "fallback_used": False,
+                "server_artifact_id": artifact_id,
+            }
+            raw_path = artifact_dir / "model_output.txt"
+            if raw_path.exists():
+                payload["raw_text"] = raw_path.read_bytes().decode("utf-8")
+            return JSONResponse(status_code=502, content=payload)
 
     @app.middleware("http")
     async def log_unhandled_500(request: Request, call_next):

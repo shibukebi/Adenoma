@@ -1,0 +1,169 @@
+{
+  "test_id": "A001",
+  "status": "contract_failed",
+  "validation": {
+    "valid": false,
+    "errors": [
+      "clue[0] has invalid recommended magnifications",
+      "clue[1] has invalid recommended magnifications",
+      "clue[2] has invalid recommended magnifications",
+      "clue[3] has invalid recommended magnifications",
+      "Both supporting and counterevidence clues for H1 are required"
+    ],
+    "warnings": [],
+    "supporting_clue_ids": [],
+    "counterevidence_clue_ids": [
+      "C01"
+    ],
+    "clinical_semantics": "requires_evidence_and_review_not_automatically_verified"
+  },
+  "plan": {
+    "planning_summary": {
+      "leading_hypothesis": "Hyperplastic polyp",
+      "main_differential_challenge": "Distinguishing hyperplastic polyp from sessile serrated lesion and traditional serrated adenoma, particularly in terms of serrated architecture and epithelial atypia.",
+      "planning_rationale": "Hyperplastic polyps are typically benign with simple architecture and no dysplasia, while sessile serrated lesions and traditional serrated adenomas exhibit distinct serrated glandular patterns and may show dysplasia. The key differentiating features lie in the presence and extent of serration, crypt distortion, and epithelial atypia. Since the leading hypothesis is hyperplastic polyp, it is critical to identify morphological features that could challenge this diagnosis—such as basal crypt dilation, horizontal crypt growth, or serration extending to the crypt base—commonly seen in serrated lesions. Additionally, the presence of epithelial atypia must be evaluated to rule out neoplastic potential."
+    },
+    "differential_pairs": [
+      {
+        "hypothesis_a": "Hyperplastic polyp",
+        "hypothesis_b": "Sessile serrated lesion",
+        "key_diagnostic_difference": "Presence of serrated glandular architecture with basal crypt dilation and horizontal crypt growth, which are absent in hyperplastic polyps."
+      },
+      {
+        "hypothesis_a": "Hyperplastic polyp",
+        "hypothesis_b": "Traditional serrated adenoma",
+        "key_diagnostic_difference": "Traditional serrated adenomas show a mix of tubular and villous glands with serrated architecture and epithelial atypia, whereas hyperplastic polyps lack such architectural complexity and atypia."
+      },
+      {
+        "hypothesis_a": "Sessile serrated lesion",
+        "hypothesis_b": "Traditional serrated adenoma",
+        "key_diagnostic_difference": "Sessile serrated lesions have uniform, broad-based serrations with crypt distortion and may show low-grade dysplasia, while traditional serrated adenomas exhibit a more complex glandular pattern with villous components and prominent epithelial atypia."
+      }
+    ],
+    "morphology_clues": [
+      {
+        "clue_id": "C01",
+        "feature_name": "Basal crypt dilation",
+        "morphological_definition": "Widening of the crypt base, resulting in a dilated, flask-shaped appearance of the gland, often with a horizontal or slanted orientation of the crypt base.",
+        "discriminates": [
+          "Sessile serrated lesion",
+          "Traditional serrated adenoma"
+        ],
+        "supports_if_present": [
+          "Sessile serrated lesion",
+          "Traditional serrated adenoma"
+        ],
+        "opposes_if_present": [
+          "Hyperplastic polyp"
+        ],
+        "retrieval_description": "Glands with a broad, dilated base that appears to widen at the crypt base, forming a flask-like or horizontal orientation, with the crypt opening extending beyond the normal glandular base. This is observed in the lower portion of the crypts, particularly in the mid to distal regions of the epithelial layer.",
+        "observation_requirements": {
+          "recommended_magnification": [
+            "10x"
+          ],
+          "required_anatomical_context": "Intact crypt architecture in the mid to distal portion of the glandular epithelium",
+          "requires_intact_architecture": true,
+          "local_roi_assessability": "assessable"
+        },
+        "priority": "P1",
+        "planning_rationale": "Basal crypt dilation is a hallmark of serrated lesions and is absent in hyperplastic polyps. Its presence directly challenges the leading hypothesis and is a key differentiator between hyperplastic and serrated lesions."
+      },
+      {
+        "clue_id": "C02",
+        "feature_name": "Horizontal crypt growth",
+        "morphological_definition": "Crypts that grow horizontally rather than vertically, forming a flat or ribbon-like extension of the glandular epithelium, often seen in serrated architecture.",
+        "discriminates": [
+          "Hyperplastic polyp"
+        ],
+        "supports_if_present": [
+          "Sessile serrated lesion",
+          "Traditional serrated adenoma"
+        ],
+        "opposes_if_present": [],
+        "retrieval_description": "Crypts that extend horizontally across the tissue surface, forming a flat, ribbon-like structure with a loss of vertical orientation. These are typically seen in the mid to distal regions of the glandular epithelium and may be associated with serrated glandular patterns.",
+        "observation_requirements": {
+          "recommended_magnification": [
+            "10x"
+          ],
+          "required_anatomical_context": "Mid to distal glandular epithelium with intact crypt architecture",
+          "requires_intact_architecture": true,
+          "local_roi_assessability": "assessable"
+        },
+        "priority": "P1",
+        "planning_rationale": "Horizontal crypt growth is a key feature distinguishing serrated lesions from hyperplastic polyps, which typically show vertical, upright crypts. This feature is highly discriminative and directly supports a serrated diagnosis."
+      },
+      {
+        "clue_id": "C03",
+        "feature_name": "Serration extending to the crypt base",
+        "morphological_definition": "A serrated or saw-toothed appearance of the glandular epithelium that extends from the lumen to the crypt base, forming a sharp, jagged edge at the base of the gland.",
+        "discriminates": [
+          "Hyperplastic polyp"
+        ],
+        "supports_if_present": [
+          "Sessile serrated lesion",
+          "Traditional serrated adenoma"
+        ],
+        "opposes_if_present": [],
+        "retrieval_description": "Glands with a serrated, jagged edge at the base of the crypt, forming a saw-toothed or scalloped appearance that extends from the lumen to the crypt base. This is typically observed in the mid to distal regions of the glandular epithelium.",
+        "observation_requirements": {
+          "recommended_magnification": [
+            "10x"
+          ],
+          "required_anatomical_context": "Mid to distal glandular epithelium with intact crypt architecture",
+          "requires_intact_architecture": true,
+          "local_roi_assessability": "assessable"
+        },
+        "priority": "P1",
+        "planning_rationale": "Serration extending to the crypt base is a defining feature of serrated lesions and is absent in hyperplastic polyps. This feature is highly specific and directly supports a serrated diagnosis over a benign hyperplastic lesion."
+      },
+      {
+        "clue_id": "C04",
+        "feature_name": "Epithelial atypia with nuclear stratification",
+        "morphological_definition": "Presence of nuclear pleomorphism, increased nuclear-to-cytoplasmic ratio, and nuclear stratification in the epithelial cells, particularly in the basal and mid layers of the gland.",
+        "discriminates": [
+          "Hyperplastic polyp"
+        ],
+        "supports_if_present": [
+          "Traditional serrated adenoma"
+        ],
+        "opposes_if_present": [
+          "Sessile serrated lesion"
+        ],
+        "retrieval_description": "Epithelial cells showing nuclear pleomorphism, increased nuclear size, and nuclear stratification with multiple layers of nuclei arranged in a stacked pattern, particularly in the basal and mid portions of the glandular epithelium.",
+        "observation_requirements": {
+          "recommended_magnification": [
+            "20x"
+          ],
+          "required_anatomical_context": "Basal and mid layers of the glandular epithelium",
+          "requires_intact_architecture": true,
+          "local_roi_assessability": "limited"
+        },
+        "priority": "P2",
+        "planning_rationale": "Epithelial atypia is a key feature of traditional serrated adenoma and may be present in sessile serrated lesions, but its presence with nuclear stratification is more characteristic of TSA. This helps differentiate TSA from SSL and challenges the benign nature of hyperplastic polyp."
+      }
+    ],
+    "dysplasia_assessment": {
+      "required": true,
+      "assessment_targets": [
+        "Epithelial atypia",
+        "Nuclear stratification",
+        "Basal crypt dilation",
+        "Horizontal crypt growth"
+      ],
+      "retrieval_descriptions": [
+        "Epithelial cells showing nuclear pleomorphism, increased nuclear-to-cytoplasmic ratio, and nuclear stratification in the basal and mid layers of the glandular epithelium.",
+        "Glands with a broad, dilated base that appears to widen at the crypt base, forming a flask-like or horizontal orientation.",
+        "Crypts that extend horizontally across the tissue surface, forming a flat, ribbon-like structure with a loss of vertical orientation.",
+        "Glands with a serrated, jagged edge at the base of the crypt, forming a saw-toothed or scalloped appearance that extends from the lumen to the crypt base."
+      ],
+      "important_differential": "Neoplastic dysplasia versus reactive/regenerative atypia"
+    },
+    "additional_differentials": [],
+    "planning_limitations": [
+      "Basal crypt dilation and serration may be difficult to assess in fragmented or poorly oriented tissue sections.",
+      "Epithelial atypia at 20x magnification may be limited in small or poorly preserved ROIs.",
+      "The absence of a feature does not rule out its presence due to spatial or architectural limitations."
+    ],
+    "plan_status": "ready_for_retrieval"
+  }
+}

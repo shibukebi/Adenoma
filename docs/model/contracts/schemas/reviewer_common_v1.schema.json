@@ -12,7 +12,8 @@
         "TSAReviewer",
         "ConventionalArchitectureReviewer",
         "DysplasiaReviewer",
-        "InflammatoryReactiveReviewer"
+        "InflammatoryReactiveReviewer",
+        "MorphologyReviewer"
       ]
     },
     "TaskProfile": {
@@ -30,77 +31,46 @@
         "tubular_villous_resolution",
         "villous_extent_estimation",
         "high_grade_dysplasia_assessment",
+        "subtype_cytology_differential",
+        "mandatory_dysplasia_screening",
         "inflammatory_overview",
-        "reactive_mimic_resolution"
+        "reactive_mimic_resolution",
+        "free_morphology_observation",
+        "dysplasia_presence_screening"
       ]
     },
     "FeatureId": {
       "type": "string",
-      "enum": [
-        "reviewable_mucosa",
-        "epithelium_present",
-        "crypts_visible",
-        "crypt_base_visible",
-        "cytology_resolvable",
-        "artifact_limited",
-        "necrosis_limited",
-        "fold_or_blur_limited",
-        "truncation_limited",
-        "background_or_stroma_dominant",
-        "serration_present",
-        "serration_to_crypt_base",
-        "basal_crypt_dilation",
-        "horizontal_or_boot_shaped_crypt",
-        "crypt_branching",
-        "abnormal_maturation",
-        "surface_limited_serration",
-        "straight_crypt_bases",
-        "ectopic_crypt_formation",
-        "slit_like_serration",
-        "villiform_or_filiform_serrated_architecture",
-        "cytoplasmic_eosinophilia",
-        "pencillate_nuclei",
-        "tubular_architecture",
-        "villous_component_present",
-        "villous_component_extent_estimate",
-        "high_villous_component",
-        "tubular_villous_mixing",
-        "crowded_adenomatous_glands",
-        "adenomatous_gland_complexity",
-        "conventional_adenoma_like_epithelium",
-        "nuclear_stratification",
-        "hyperchromasia",
-        "loss_of_polarity",
-        "marked_cytologic_atypia",
-        "mitotic_activity",
-        "cribriform_or_complex_crowding",
-        "high_grade_focus",
-        "necrosis_or_dirty_necrosis",
-        "surface_maturation_loss",
-        "high_grade_or_definite_dysplasia",
-        "erosion",
-        "ulceration",
-        "granulation_tissue",
-        "mixed_inflammation",
-        "lymphoid_or_stromal_dominance",
-        "reactive_regenerative_change",
-        "architectural_distortion_from_injury",
-        "adenomatous_architecture_absent",
-        "serrated_architecture_absent",
-        "dysplasia_not_evaluable_due_to_reactive_change"
-      ]
+      "minLength": 1
     },
     "Magnification": {
       "type": "number",
-      "enum": [2.5, 5, 10, 20]
+      "enum": [
+        2.5,
+        5,
+        10,
+        20
+      ]
     },
     "Level0Bbox": {
       "type": "array",
       "prefixItems": [
-        { "type": "integer", "minimum": 0 },
-        { "type": "integer", "minimum": 0 },
-        { "type": "integer", "minimum": 1 },
-        { "type": "integer", "minimum": 1 }
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "integer",
+          "minimum": 1
+        }
       ],
       "items": false,
       "minItems": 4,
@@ -109,8 +79,14 @@
     "PixelDimensions": {
       "type": "array",
       "prefixItems": [
-        { "type": "integer", "minimum": 1 },
-        { "type": "integer", "minimum": 1 }
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "integer",
+          "minimum": 1
+        }
       ],
       "items": false,
       "minItems": 2,
@@ -129,9 +105,18 @@
         "pixel_dimensions"
       ],
       "properties": {
-        "roi_id": { "type": "string", "minLength": 1 },
-        "parent_roi_id": { "type": "string", "minLength": 1 },
-        "image_id": { "type": "string", "minLength": 1 },
+        "roi_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parent_roi_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "image_id": {
+          "type": "string",
+          "minLength": 1
+        },
         "image_ref": {
           "type": "string",
           "minLength": 1,
@@ -141,16 +126,28 @@
           "type": "string",
           "pattern": "^[A-Fa-f0-9]{64}$"
         },
-        "level0_bbox": { "$ref": "#/$defs/Level0Bbox" },
-        "magnification": { "$ref": "#/$defs/Magnification" },
-        "pixel_dimensions": { "$ref": "#/$defs/PixelDimensions" },
-        "mpp": { "type": "number", "exclusiveMinimum": 0 }
+        "level0_bbox": {
+          "$ref": "#/$defs/Level0Bbox"
+        },
+        "magnification": {
+          "$ref": "#/$defs/Magnification"
+        },
+        "pixel_dimensions": {
+          "$ref": "#/$defs/PixelDimensions"
+        },
+        "mpp": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
       }
     },
     "ContextView": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["view_role", "roi"],
+      "required": [
+        "view_role",
+        "roi"
+      ],
       "properties": {
         "view_role": {
           "type": "string",
@@ -161,7 +158,9 @@
             "quality_context"
           ]
         },
-        "roi": { "$ref": "#/$defs/RoiImage" }
+        "roi": {
+          "$ref": "#/$defs/RoiImage"
+        }
       }
     },
     "FeatureDisagreement": {
@@ -173,7 +172,9 @@
         "source_observation_ids"
       ],
       "properties": {
-        "feature_id": { "$ref": "#/$defs/FeatureId" },
+        "feature_id": {
+          "$ref": "#/$defs/FeatureId"
+        },
         "disagreement_kind": {
           "type": "string",
           "enum": [
@@ -186,7 +187,12 @@
           "type": "array",
           "items": {
             "type": "string",
-            "enum": ["present", "absent", "uncertain", "not_evaluable"]
+            "enum": [
+              "present",
+              "absent",
+              "uncertain",
+              "not_evaluable"
+            ]
           },
           "minItems": 2
         },
@@ -194,13 +200,20 @@
           "type": "array",
           "items": {
             "type": "string",
-            "enum": ["adequate", "limited", "not_evaluable"]
+            "enum": [
+              "adequate",
+              "limited",
+              "not_evaluable"
+            ]
           },
           "minItems": 2
         },
         "source_observation_ids": {
           "type": "array",
-          "items": { "type": "string", "minLength": 1 },
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
           "minItems": 2,
           "uniqueItems": true
         }
@@ -209,14 +222,22 @@
         {
           "if": {
             "properties": {
-              "disagreement_kind": { "const": "status_disagreement" }
+              "disagreement_kind": {
+                "const": "status_disagreement"
+              }
             },
-            "required": ["disagreement_kind"]
+            "required": [
+              "disagreement_kind"
+            ]
           },
           "then": {
-            "required": ["observed_statuses"],
+            "required": [
+              "observed_statuses"
+            ],
             "properties": {
-              "observed_statuses": { "uniqueItems": true }
+              "observed_statuses": {
+                "uniqueItems": true
+              }
             }
           }
         },
@@ -224,15 +245,24 @@
           "if": {
             "properties": {
               "disagreement_kind": {
-                "enum": ["quality_disagreement", "evaluability_disagreement"]
+                "enum": [
+                  "quality_disagreement",
+                  "evaluability_disagreement"
+                ]
               }
             },
-            "required": ["disagreement_kind"]
+            "required": [
+              "disagreement_kind"
+            ]
           },
           "then": {
-            "required": ["observed_evaluabilities"],
+            "required": [
+              "observed_evaluabilities"
+            ],
             "properties": {
-              "observed_evaluabilities": { "uniqueItems": true }
+              "observed_evaluabilities": {
+                "uniqueItems": true
+              }
             }
           }
         }
@@ -250,17 +280,26 @@
       "properties": {
         "overall_evaluability": {
           "type": "string",
-          "enum": ["adequate", "limited", "not_evaluable"]
+          "enum": [
+            "adequate",
+            "limited",
+            "not_evaluable"
+          ]
         },
         "status_confidence": {
           "type": "number",
           "minimum": 0,
           "maximum": 1
         },
-        "adequate_for_requested_features": { "type": "boolean" },
+        "adequate_for_requested_features": {
+          "type": "boolean"
+        },
         "limitations": {
           "type": "array",
-          "items": { "type": "string", "minLength": 1 },
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
           "uniqueItems": true
         }
       }
@@ -268,9 +307,14 @@
     "VillousExtentQuantitation": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["metric", "category"],
+      "required": [
+        "metric",
+        "category"
+      ],
       "properties": {
-        "metric": { "const": "villous_component_extent" },
+        "metric": {
+          "const": "villous_component_extent"
+        },
         "category": {
           "type": "string",
           "enum": [
@@ -295,10 +339,17 @@
         "limitations"
       ],
       "properties": {
-        "feature_id": { "$ref": "#/$defs/FeatureId" },
+        "feature_id": {
+          "$ref": "#/$defs/FeatureId"
+        },
         "status": {
           "type": "string",
-          "enum": ["present", "absent", "uncertain", "not_evaluable"]
+          "enum": [
+            "present",
+            "absent",
+            "uncertain",
+            "not_evaluable"
+          ]
         },
         "status_confidence": {
           "type": "number",
@@ -307,74 +358,135 @@
         },
         "feature_evaluability": {
           "type": "string",
-          "enum": ["adequate", "limited", "not_evaluable"]
+          "enum": [
+            "adequate",
+            "limited",
+            "not_evaluable"
+          ]
         },
         "scope": {
           "type": "string",
-          "enum": ["roi_local", "roi_overview"]
+          "enum": [
+            "roi_local",
+            "roi_overview"
+          ]
         },
-        "evidence_text": { "type": "string", "maxLength": 2000 },
+        "evidence_text": {
+          "type": "string",
+          "maxLength": 2000
+        },
         "limitations": {
           "type": "array",
-          "items": { "type": "string", "minLength": 1 },
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
           "uniqueItems": true
         },
-        "quantitation": { "$ref": "#/$defs/VillousExtentQuantitation" }
+        "quantitation": {
+          "$ref": "#/$defs/VillousExtentQuantitation"
+        }
       },
       "allOf": [
         {
           "if": {
-            "properties": { "status": { "const": "absent" } },
-            "required": ["status"]
+            "properties": {
+              "status": {
+                "const": "absent"
+              }
+            },
+            "required": [
+              "status"
+            ]
           },
           "then": {
             "properties": {
-              "feature_evaluability": { "const": "adequate" }
+              "feature_evaluability": {
+                "const": "adequate"
+              }
             }
           }
         },
         {
           "if": {
-            "properties": { "status": { "const": "not_evaluable" } },
-            "required": ["status"]
+            "properties": {
+              "status": {
+                "const": "not_evaluable"
+              }
+            },
+            "required": [
+              "status"
+            ]
           },
           "then": {
             "properties": {
-              "feature_evaluability": { "const": "not_evaluable" }
+              "feature_evaluability": {
+                "const": "not_evaluable"
+              }
             }
           }
         },
         {
           "if": {
             "properties": {
-              "feature_evaluability": { "const": "not_evaluable" }
+              "feature_evaluability": {
+                "const": "not_evaluable"
+              }
             },
-            "required": ["feature_evaluability"]
+            "required": [
+              "feature_evaluability"
+            ]
           },
           "then": {
-            "properties": { "status": { "const": "not_evaluable" } }
+            "properties": {
+              "status": {
+                "const": "not_evaluable"
+              }
+            }
           }
         },
         {
           "if": {
             "properties": {
-              "feature_id": { "const": "villous_component_extent_estimate" }
+              "feature_id": {
+                "const": "villous_component_extent_estimate"
+              }
             },
-            "required": ["feature_id"]
+            "required": [
+              "feature_id"
+            ]
           },
-          "then": { "required": ["quantitation"] },
-          "else": { "not": { "required": ["quantitation"] } }
+          "then": {
+            "required": [
+              "quantitation"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "quantitation"
+              ]
+            }
+          }
         }
       ]
     },
     "EvidenceStrength": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["level", "score"],
+      "required": [
+        "level",
+        "score"
+      ],
       "properties": {
         "level": {
           "type": "string",
-          "enum": ["none", "weak", "moderate", "strong"]
+          "enum": [
+            "none",
+            "weak",
+            "moderate",
+            "strong"
+          ]
         },
         "score": {
           "type": "number",
@@ -407,33 +519,103 @@
         "recorded_at"
       ],
       "properties": {
-        "case_id": { "type": "string", "minLength": 1 },
-        "request_id": { "type": "string", "minLength": 1 },
-        "action_id": { "type": "string", "minLength": 1 },
-        "snapshot_id": { "type": "string", "minLength": 1 },
-        "planner_action_id": { "type": "string", "minLength": 1 },
-        "reviewer": { "$ref": "#/$defs/ReviewerName" },
-        "model_id": { "type": "string", "minLength": 1 },
-        "model_version": { "type": "string", "minLength": 1 },
-        "prompt_id": { "type": "string", "minLength": 1 },
-        "prompt_version": { "type": "string", "minLength": 1 },
-        "registry_version": { "type": "string", "minLength": 1 },
-        "roi_id": { "type": "string", "minLength": 1 },
-        "image_ref": { "type": "string", "minLength": 1 },
+        "case_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "snapshot_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "planner_action_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewer": {
+          "$ref": "#/$defs/ReviewerName"
+        },
+        "model_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prompt_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prompt_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "registry_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "roi_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "image_ref": {
+          "type": "string",
+          "minLength": 1
+        },
         "image_sha256": {
           "type": "string",
           "pattern": "^[A-Fa-f0-9]{64}$"
         },
-        "level0_bbox": { "$ref": "#/$defs/Level0Bbox" },
-        "magnification": { "$ref": "#/$defs/Magnification" },
-        "mpp": { "type": "number", "exclusiveMinimum": 0 },
+        "level0_bbox": {
+          "$ref": "#/$defs/Level0Bbox"
+        },
+        "magnification": {
+          "$ref": "#/$defs/Magnification"
+        },
+        "mpp": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
         "source_models": {
           "type": "array",
-          "items": { "type": "string", "minLength": 1 },
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
           "minItems": 1,
           "uniqueItems": true
         },
-        "recorded_at": { "type": "string", "format": "date-time" }
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "pipeline_id": {
+          "type": "string",
+          "enum": [
+            "MORPHOLOGY",
+            "DYSPLASIA"
+          ]
+        },
+        "assessment_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "task_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       }
     },
     "InvocationFailure": {
@@ -450,13 +632,30 @@
       "properties": {
         "stage": {
           "type": "string",
-          "enum": ["transport", "model", "schema_validation"]
+          "enum": [
+            "transport",
+            "model",
+            "schema_validation"
+          ]
         },
-        "error_code": { "type": "string", "minLength": 1 },
-        "message": { "type": "string", "minLength": 1 },
-        "retryable": { "type": "boolean" },
-        "attempt_count": { "type": "integer", "minimum": 1 },
-        "repair_attempted": { "type": "boolean" }
+        "error_code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "attempt_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "repair_attempted": {
+          "type": "boolean"
+        }
       }
     }
   }

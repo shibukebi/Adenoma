@@ -254,6 +254,7 @@ class MucosaExtractorTest(unittest.TestCase):
                 )
 
             config = MucosaExtractorConfig(
+                preprocessing_input="raw_wsi",
                 classifier_patch_size=64,
                 base_magnification=20.0,
                 min_tissue_coverage=0.05,
@@ -281,6 +282,7 @@ class MucosaExtractorTest(unittest.TestCase):
             Image.new("RGB", (64, 64), (180, 90, 140)).save(wsi_path)
             output = Path(tmpdir) / "mucosa_extractor"
             config = MucosaExtractorConfig(
+                preprocessing_input="raw_wsi",
                 classifier_patch_size=64,
                 base_magnification=20.0,
                 mask_downsample=16.0,
@@ -302,7 +304,7 @@ class MucosaExtractorTest(unittest.TestCase):
                 run_mucosa_extractor(
                     wsi_paths=[missing],
                     output_dir=output,
-                    config=MucosaExtractorConfig(base_magnification=40.0),
+                    config=MucosaExtractorConfig(base_magnification=40.0, preprocessing_input="raw_wsi"),
                 )
             errors = read_jsonl(output / "errors.jsonl")
             self.assertEqual(errors[0]["slide_id"], "missing")

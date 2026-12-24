@@ -1,0 +1,244 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "neutral_description_v1"
+    },
+    "group_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "patch_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "slide_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "lesion_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "image_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "image_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "magnification": {
+            "enum": [
+              2.5,
+              5,
+              10,
+              20
+            ]
+          },
+          "bbox": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "integer"
+            }
+          },
+          "source_patch_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "label",
+          "role",
+          "patch_id",
+          "slide_id",
+          "lesion_id",
+          "image_path",
+          "image_sha256",
+          "magnification",
+          "bbox",
+          "source_patch_ids"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "raw_text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "raw_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "formal_text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "formal_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "formal_offset": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "spans": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "level": {
+            "enum": [
+              "image",
+              "group"
+            ]
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "level",
+          "labels",
+          "start",
+          "end",
+          "quote"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "coverage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "covered": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "label",
+          "covered"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "feature_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "quotes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "code",
+          "feature_id",
+          "quotes",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "requires_review": {
+      "type": "boolean"
+    },
+    "provenance": {
+      "type": "object"
+    },
+    "validation_policy": {
+      "const": "neutral_group_source_identity_v1"
+    },
+    "validation_meaning": {
+      "const": "structure_and_quote_provenance_only"
+    },
+    "description_id": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "group_id",
+    "case_id",
+    "images",
+    "raw_text",
+    "raw_sha256",
+    "formal_text",
+    "formal_sha256",
+    "formal_offset",
+    "spans",
+    "coverage",
+    "warnings",
+    "requires_review",
+    "provenance",
+    "validation_policy",
+    "validation_meaning",
+    "description_id"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "neutral_description_v1.schema.json"
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "planning_summary",
+    "differential_pairs",
+    "morphology_clues",
+    "clue_assessment_specs",
+    "additional_differentials",
+    "planning_limitations",
+    "plan_status"
+  ],
+  "properties": {
+    "planning_summary": {
+      "type": "object"
+    },
+    "differential_pairs": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "morphology_clues": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "clue_assessment_specs": {
+      "type": "array"
+    },
+    "additional_differentials": {
+      "type": "array"
+    },
+    "planning_limitations": {
+      "type": "array"
+    },
+    "plan_status": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

@@ -960,7 +960,8 @@ def score_patch_field_consistency(payload):
     for index, patch in enumerate(patches):
         if not isinstance(patch, dict):
             continue
-        label = str(patch.get("region_semantic", ""))
+        raw_label = str(patch.get("region_semantic", ""))
+        label = _normalize_global_screening_label(raw_label)
         patch_warnings = []
         dual_model_mode = _looks_like_dual_model_global_screening_patch(patch)
         priority_value = patch.get("diagnostic_priority", 0)

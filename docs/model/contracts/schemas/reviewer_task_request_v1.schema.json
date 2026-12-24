@@ -17,14 +17,50 @@
     "model_input"
   ],
   "properties": {
-    "schema_version": { "const": "reviewer_task_request_v1" },
-    "request_id": { "type": "string", "minLength": 1 },
-    "action_id": { "type": "string", "minLength": 1 },
-    "plan_id": { "type": "string", "minLength": 1 },
-    "question_id": { "type": "string", "minLength": 1 },
-    "snapshot_id": { "type": "string", "minLength": 1 },
+    "schema_version": {
+      "const": "reviewer_task_request_v1"
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "action_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plan_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "question_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "snapshot_id": {
+      "type": "string",
+      "minLength": 1
+    },
     "reviewer": {
       "$ref": "reviewer_common_v1.schema.json#/$defs/ReviewerName"
+    },
+    "pipeline_id": {
+      "type": "string",
+      "enum": [
+        "MORPHOLOGY",
+        "DYSPLASIA"
+      ]
+    },
+    "assessment_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "task_id": {
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "model_input": {
       "type": "object",
@@ -42,7 +78,8 @@
         "target_features": {
           "type": "array",
           "items": {
-            "$ref": "reviewer_common_v1.schema.json#/$defs/FeatureId"
+            "type": "string",
+            "minLength": 1
           },
           "minItems": 1,
           "uniqueItems": true
@@ -64,8 +101,124 @@
           },
           "minItems": 1,
           "maxItems": 10
+        },
+        "observation_mode": {
+          "type": "string",
+          "enum": [
+            "dynamic_morphology"
+          ]
+        },
+        "clue_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observation_goal": {
+          "type": "string",
+          "minLength": 1
+        },
+        "morphological_definition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "task_requirements": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "requested_scales",
+            "anatomical_context",
+            "context_requirements",
+            "stage2_clue_pointer",
+            "source_target_features"
+          ],
+          "properties": {
+            "requested_scales": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "enum": [
+                  2.5,
+                  5,
+                  10,
+                  20
+                ]
+              },
+              "maxItems": 1
+            },
+            "anatomical_context": {
+              "type": "string",
+              "minLength": 1
+            },
+            "context_requirements": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "view_role",
+                  "allowed_magnifications"
+                ],
+                "properties": {
+                  "view_role": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "allowed_magnifications": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "enum": [
+                        2.5,
+                        5,
+                        10,
+                        20
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "stage2_clue_pointer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "observation_requirements": {
+              "type": "object"
+            },
+            "source_target_features": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "task_profile": {
+                "const": "dysplasia_presence_screening"
+              }
+            },
+            "required": [
+              "task_profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "target_features": {
+                "const": [
+                  "dysplasia_presence"
+                ]
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }

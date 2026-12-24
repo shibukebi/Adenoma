@@ -1,0 +1,18 @@
+{
+  "schema_version": "morphology_dysplasia_registry_v1",
+  "axis": "dysplasia",
+  "primary_scale": "20x",
+  "parent_context_scale": "10x",
+  "features": [
+    "high_grade_focus",
+    "high_grade_or_definite_dysplasia",
+    "cribriform_or_back_to_back_glands",
+    "glandular_budding",
+    "luminal_papillary_tufting",
+    "loss_of_polarity",
+    "marked_nuclear_atypia",
+    "brisk_mitotic_activity"
+  ],
+  "d_suffix_map": {"H_SSL": "SSLD", "H_TSA": "TSAD", "H_TA": "TAD", "H_TVA": "TVAD"},
+  "hard_negative_states": ["low_grade", "indefinite", "reactive", "crush", "cautery", "poor_orientation", "not_evaluable"]
+}

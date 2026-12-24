@@ -174,3 +174,16 @@ class AgentFlowWSIRuntimeTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_isyntax_adapter_converts_only_position_to_target_level():
+    import numpy as np
+    from adenoma_agent.wsi import _ISyntaxAdapter
+    adapter = _ISyntaxAdapter.__new__(_ISyntaxAdapter)
+    adapter.level_downsamples = [1.0, 2.0, 4.0, 8.0]
+    adapter.slide = mock.Mock()
+    adapter.slide.read_region.return_value = np.zeros((17, 23, 4), dtype=np.uint8)
+    for level, position in [(0, (65539, 16387)), (1, (32769, 8193)), (3, (8192, 2048))]:
+        image = adapter.read_region((65539, 16387), level, (23, 17))
+        adapter.slide.read_region.assert_called_with(*position, 23, 17, level=level)
+        assert image.size == (23, 17)

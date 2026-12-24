@@ -1,0 +1,23 @@
+{
+  "scope": "balanced22 v3 only, final persisted MCQ answers; no GT read or new model calls",
+  "case_population": 22,
+  "partial_clues": 56,
+  "answers": 280,
+  "counts": {
+    "positive": 265,
+    "negative": 0,
+    "neutral": 0,
+    "unassessable": 15,
+    "other": 0
+  },
+  "percentages": {
+    "positive": 94.64285714285714,
+    "negative": 0.0,
+    "neutral": 0.0,
+    "unassessable": 5.357142857142857,
+    "other": 0.0
+  },
+  "explicit_unassessable_option_selections": 0,
+  "unassessable_with_null_choice_id": 15,
+  "polarity_rule": "For phenotype options, compare original supports/opposes with clue supports_if_present/opposes_if_present. Matching direction only = positive; inverse direction only = negative. intermediate_or_mixed = neutral. fit_status unassessable is reported separately from actual option selection. Randomized displayed IDs are not polarity."
+}

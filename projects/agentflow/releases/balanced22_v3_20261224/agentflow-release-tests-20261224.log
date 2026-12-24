@@ -1,0 +1,126 @@
+............s......................................FFF............ [  9%]
+.F........................................................ [ 17%]
+...................................................................... [ 27%]
+...F...................................................s................ [ 37%]
+................................................................................................................. [ 53%]
+........................................................................ [ 64%]
+..................................................................s..... [ 74%]
+...................................................................s.... [ 84%]
+........................................................................ [ 95%]
+...................................                                [100%]
+=================================== FAILURES ===================================
+_ test_three_default_configs_assemble_independent_scalar_pipeline[runtime_v2.yaml] _
+src/adenoma_agent/agentflow/stages/stage2_planning/transport.py:61: in __init__
+    with open(str(api_key_file), "r", encoding="utf-8") as handle:
+E   FileNotFoundError: [Errno 2] No such file or directory: '/data1/yuexin/tmp/adenoma-agentflow-release-20261224/configs/agentflow/deepseek_api_key.txt'
+
+The above exception was the direct cause of the following exception:
+tests/agentflow/runtime/test_independent_runtime.py:99: in test_three_default_configs_assemble_independent_scalar_pipeline
+    runtime,cropper=factory.build_runtime(config,case_id='case',wsi_path='not_read_by_fixture.svs',validation_mode='research')
+src/adenoma_agent/agentflow/runtime/factory.py:154: in build_runtime
+    backend = DeepSeekAPIPlanningBackend(
+src/adenoma_agent/agentflow/stages/stage2_planning/transport.py:64: in __init__
+    raise ValueError("Unable to read DeepSeek API key file: {0}".format(exc)) from exc
+E   ValueError: Unable to read DeepSeek API key file: [Errno 2] No such file or directory: '/data1/yuexin/tmp/adenoma-agentflow-release-20261224/configs/agentflow/deepseek_api_key.txt'
+_ test_three_default_configs_assemble_independent_scalar_pipeline[runtime_v2_probability_fusion.yaml] _
+src/adenoma_agent/agentflow/stages/stage2_planning/transport.py:61: in __init__
+    with open(str(api_key_file), "r", encoding="utf-8") as handle:
+E   FileNotFoundError: [Errno 2] No such file or directory: '/data1/yuexin/tmp/adenoma-agentflow-release-20261224/configs/agentflow/deepseek_api_key.txt'
+
+The above exception was the direct cause of the following exception:
+tests/agentflow/runtime/test_independent_runtime.py:99: in test_three_default_configs_assemble_independent_scalar_pipeline
+    runtime,cropper=factory.build_runtime(config,case_id='case',wsi_path='not_read_by_fixture.svs',validation_mode='research')
+src/adenoma_agent/agentflow/runtime/factory.py:154: in build_runtime
+    backend = DeepSeekAPIPlanningBackend(
+src/adenoma_agent/agentflow/stages/stage2_planning/transport.py:64: in __init__
+    raise ValueError("Unable to read DeepSeek API key file: {0}".format(exc)) from exc
+E   ValueError: Unable to read DeepSeek API key file: [Errno 2] No such file or directory: '/data1/yuexin/tmp/adenoma-agentflow-release-20261224/configs/agentflow/deepseek_api_key.txt'
+_ test_three_default_configs_assemble_independent_scalar_pipeline[runtime_v2_unified_dysplasia.yaml] _
+src/adenoma_agent/agentflow/stages/stage2_planning/transport.py:61: in __init__
+    with open(str(api_key_file), "r", encoding="utf-8") as handle:
+E   FileNotFoundError: [Errno 2] No such file or directory: '/data1/yuexin/tmp/adenoma-agentflow-release-20261224/configs/agentflow/deepseek_api_key.txt'
+
+The above exception was the direct cause of the following exception:
+tests/agentflow/runtime/test_independent_runtime.py:99: in test_three_default_configs_assemble_independent_scalar_pipeline
+    runtime,cropper=factory.build_runtime(config,case_id='case',wsi_path='not_read_by_fixture.svs',validation_mode='research')
+src/adenoma_agent/agentflow/runtime/factory.py:154: in build_runtime
+    backend = DeepSeekAPIPlanningBackend(
+src/adenoma_agent/agentflow/stages/stage2_planning/transport.py:64: in __init__
+    raise ValueError("Unable to read DeepSeek API key file: {0}".format(exc)) from exc
+E   ValueError: Unable to read DeepSeek API key file: [Errno 2] No such file or directory: '/data1/yuexin/tmp/adenoma-agentflow-release-20261224/configs/agentflow/deepseek_api_key.txt'
+__ AgentFlowServiceTest.test_failed_run_is_observable_without_blocking_submit __
+tests/agentflow/runtime/test_service.py:74: in test_failed_run_is_observable_without_blocking_submit
+    self.assertIn("native group-capable backend", job.error)  # New default rejects unavailable/legacy backends before retrieval.
+E   AssertionError: 'native group-capable backend' not found in "ValueError: Unable to read DeepSeek API key file: [Errno 2] No such file or directory: '/data1/yuexin/tmp/adenoma-agentflow-release-20261224/configs/agentflow/deepseek_api_key.txt'"
+_________________________ test_B_exact_system_and_user _________________________
+tests/agentflow/stage4/test_fixed_test_B_context.py:12: in test_B_exact_system_and_user
+    old=json.loads((ROOT/'run/observation_context_c05_20261209_v1/generation_request.json').read_text())
+../../.conda/envs/patho-r1/lib/python3.10/pathlib.py:1132: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+../../.conda/envs/patho-r1/lib/python3.10/pathlib.py:1117: in open
+    return self._accessor.open(self, mode, buffering, encoding, errors,
+E   FileNotFoundError: [Errno 2] No such file or directory: '/data1/yuexin/tmp/adenoma-agentflow-release-20261224/run/observation_context_c05_20261209_v1/generation_request.json'
+=============================== warnings summary ===============================
+../../.conda/envs/patho-r1/lib/python3.10/site-packages/anyio/pytest_plugin.py:14
+  /data1/yuexin/.conda/envs/patho-r1/lib/python3.10/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+src/adenoma_agent/agentflow/runtime/service.py:89
+  /data1/yuexin/tmp/adenoma-agentflow-release-20261224/src/adenoma_agent/agentflow/runtime/service.py:89: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    @validator("case_id")
+
+src/adenoma_agent/agentflow/runtime/service.py:96
+  /data1/yuexin/tmp/adenoma-agentflow-release-20261224/src/adenoma_agent/agentflow/runtime/service.py:96: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    @validator("five_x_manifest", "mucosa_output_dir")
+
+src/adenoma_agent/agentflow/runtime/service.py:103
+  /data1/yuexin/tmp/adenoma-agentflow-release-20261224/src/adenoma_agent/agentflow/runtime/service.py:103: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    @validator("dsmil_feature_magnification")
+
+src/adenoma_agent/agentflow/runtime/service.py:109
+  /data1/yuexin/tmp/adenoma-agentflow-release-20261224/src/adenoma_agent/agentflow/runtime/service.py:109: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    @validator("reviewer_backend")
+
+src/adenoma_agent/agentflow/runtime/service.py:115
+  /data1/yuexin/tmp/adenoma-agentflow-release-20261224/src/adenoma_agent/agentflow/runtime/service.py:115: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    @validator("planning_backend")
+
+src/adenoma_agent/agentflow/runtime/service.py:121
+  /data1/yuexin/tmp/adenoma-agentflow-release-20261224/src/adenoma_agent/agentflow/runtime/service.py:121: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    @validator("planning_thinking_type")
+
+src/adenoma_agent/agentflow/runtime/service.py:127
+  /data1/yuexin/tmp/adenoma-agentflow-release-20261224/src/adenoma_agent/agentflow/runtime/service.py:127: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    @validator("planning_reasoning_effort")
+
+src/adenoma_agent/agentflow/runtime/service.py:133
+  /data1/yuexin/tmp/adenoma-agentflow-release-20261224/src/adenoma_agent/agentflow/runtime/service.py:133: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    @validator("max_actions")
+
+src/adenoma_agent/agentflow/runtime/service.py:139
+  /data1/yuexin/tmp/adenoma-agentflow-release-20261224/src/adenoma_agent/agentflow/runtime/service.py:139: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    @validator("mpp_x", "mpp_y")
+
+src/adenoma_agent/agentflow/runtime/service.py:172
+  /data1/yuexin/tmp/adenoma-agentflow-release-20261224/src/adenoma_agent/agentflow/runtime/service.py:172: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    @validator("request_id")
+
+src/adenoma_agent/agentflow/runtime/service.py:179
+  /data1/yuexin/tmp/adenoma-agentflow-release-20261224/src/adenoma_agent/agentflow/runtime/service.py:179: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    @validator("messages")
+
+src/adenoma_agent/agentflow/runtime/service.py:188
+  /data1/yuexin/tmp/adenoma-agentflow-release-20261224/src/adenoma_agent/agentflow/runtime/service.py:188: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    @validator("max_new_tokens")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/agentflow/runtime/test_independent_runtime.py::test_three_default_configs_assemble_independent_scalar_pipeline[runtime_v2.yaml]
+FAILED tests/agentflow/runtime/test_independent_runtime.py::test_three_default_configs_assemble_independent_scalar_pipeline[runtime_v2_probability_fusion.yaml]
+FAILED tests/agentflow/runtime/test_independent_runtime.py::test_three_default_configs_assemble_independent_scalar_pipeline[runtime_v2_unified_dysplasia.yaml]
+FAILED tests/agentflow/runtime/test_service.py::AgentFlowServiceTest::test_failed_run_is_observable_without_blocking_submit
+FAILED tests/agentflow/stage4/test_fixed_test_B_context.py::test_B_exact_system_and_user
+5 failed, 693 passed, 4 skipped, 13 warnings, 59 subtests passed in 37.39s

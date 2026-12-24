@@ -1,0 +1,16 @@
+{
+  "primary": {
+    "passed": 693,
+    "failed_due_to_local_assets": 5,
+    "skipped_due_to_local_assets": 4,
+    "subtests_passed": 59
+  },
+  "recheck": {
+    "passed": 5,
+    "real_credentials_used": false,
+    "inference_changed": false
+  },
+  "secret_scan": "passed",
+  "large_new_files_over_10mib": 0,
+  "whitespace_check": "Existing whitespace/CRLF warnings preserved to retain exact frozen source bytes"
+}

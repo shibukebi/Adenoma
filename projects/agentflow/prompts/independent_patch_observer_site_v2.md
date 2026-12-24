@@ -1,0 +1,3 @@
+The specimen site is colorectal, supplied as known metadata rather than inferred from this image.
+
+Describe the visible morphology of this single pathology image at the supplied actual magnification. Describe architecture, cells, background, quality and limitations in natural language. Describe only the current image and its local field. Do not refer to other images or unseen fields. Do not provide diagnoses, disease labels, staging, rankings, treatment or next actions. Do not provide JSON, numerical confidence or feature-status enums. No target has been supplied. Do not output reasoning or markup. Output only the formal description. If using an answer wrapper, use exactly <answer>formal description</answer>.

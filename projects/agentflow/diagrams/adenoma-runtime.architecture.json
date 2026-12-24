@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Adenoma AgentFlow v2 高层运行时架构",
+    "locale": "zh-CN",
+    "output": "adenoma-runtime.architecture.html",
+    "quality_profile": "showcase",
+    "viewBox": [1460, 680]
+  },
+  "components": [
+    {
+      "id": "case-input",
+      "type": "external",
+      "label": "病例输入",
+      "pos": [30, 282],
+      "size": [160, 76]
+    },
+    {
+      "id": "mucosa-runtime",
+      "type": "backend",
+      "label": "Mucosa Extractor",
+      "pos": [240, 280],
+      "size": [200, 80]
+    },
+    {
+      "id": "mucosa-artifacts",
+      "type": "database",
+      "label": "Mucosa Artifacts",
+      "pos": [490, 280],
+      "size": [190, 80]
+    },
+    {
+      "id": "dsmil-assets",
+      "type": "external",
+      "label": "UNI-DSMIL 输入",
+      "pos": [730, 60],
+      "size": [220, 76]
+    },
+    {
+      "id": "agentflow-core",
+      "type": "backend",
+      "label": "AgentFlow v2",
+      "pos": [730, 280],
+      "size": [200, 80]
+    },
+    {
+      "id": "planning-loop",
+      "type": "backend",
+      "label": "Planner / Evidence",
+      "pos": [980, 278],
+      "size": [220, 84]
+    },
+    {
+      "id": "reviewer-service",
+      "type": "external",
+      "label": "Reviewer VLM",
+      "pos": [980, 520],
+      "size": [220, 80]
+    },
+    {
+      "id": "state-store",
+      "type": "database",
+      "label": "Ledger / State / Trace",
+      "pos": [730, 520],
+      "size": [200, 80]
+    },
+    {
+      "id": "chief-artifacts",
+      "type": "backend",
+      "label": "Chief + 运行产物",
+      "pos": [1240, 280],
+      "size": [190, 84]
+    }
+  ],
+  "connections": [
+    {
+      "id": "input-to-mucosa",
+      "from": "case-input",
+      "to": "mucosa-runtime",
+      "label": "WSI / compact",
+      "labelAt": [215, 374],
+      "fromSide": "right",
+      "toSide": "left",
+      "route": "straight",
+      "variant": "emphasis"
+    },
+    {
+      "id": "mucosa-to-artifacts",
+      "from": "mucosa-runtime",
+      "to": "mucosa-artifacts",
+      "label": "5x manifest",
+      "labelAt": [465, 374],
+      "variant": "emphasis"
+    },
+    {
+      "id": "artifacts-to-core",
+      "from": "mucosa-artifacts",
+      "to": "agentflow-core",
+      "label": "identity + context",
+      "labelAt": [705, 374]
+    },
+    {
+      "id": "dsmil-to-core",
+      "from": "dsmil-assets",
+      "to": "agentflow-core",
+      "label": "DSMIL input",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "variant": "dashed"
+    },
+    {
+      "id": "core-to-planner",
+      "from": "agentflow-core",
+      "to": "planning-loop",
+      "label": "snapshot",
+      "labelAt": [955, 250],
+      "fromSide": "right",
+      "toSide": "left",
+      "route": "straight",
+      "variant": "emphasis"
+    },
+    {
+      "id": "planner-to-reviewer",
+      "from": "planning-loop",
+      "to": "reviewer-service",
+      "label": "ROI / observation",
+      "labelAt": [1090, 378],
+      "variant": "dashed"
+    },
+    {
+      "id": "reviewer-to-state",
+      "from": "reviewer-service",
+      "to": "state-store",
+      "label": "evidence",
+      "labelAt": [965, 620]
+    },
+    {
+      "id": "state-to-planner",
+      "from": "state-store",
+      "to": "planning-loop",
+      "label": "resnapshot"
+    },
+    {
+      "id": "planner-to-chief",
+      "from": "planning-loop",
+      "to": "chief-artifacts",
+      "label": "final",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "当前主链",
+      "items": [
+        "scripts/run_agentflow_v2.py + configs/agentflow/runtime_v2.yaml",
+        "five_x_patch_manifest.jsonl 是 Mucosa、DSMIL 与 ROI 的正式身份边界",
+        "旧 Architecture / Spatial 路径不在 v2 运行时"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "证据语义",
+      "items": [
+        "DSMIL top-3 只用于初始排序，不是 EvidenceEffect 或临床概率",
+        "Reviewer 输出 diagnosis-free observation；失败会显式记录",
+        "缺少外部模型或服务时返回 unavailable / uncertain，不伪造证据"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "持久化与交付",
+      "items": [
+        "每轮 snapshot → Planner → Reviewer → append → resnapshot",
+        "Ledger、AgentState、Trace 追加写入并支持 replay",
+        "Chief 仅投影 final / uncertain，不生成管理建议"
+      ]
+    }
+  ]
+}

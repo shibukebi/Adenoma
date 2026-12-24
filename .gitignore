@@ -21,3 +21,13 @@ node_modules/
 dist/
 build/
 tmp_*/
+
+# AgentFlow local credentials, models, and experiment outputs
+configs/agentflow/*api_key*
+.env
+.env.*
+/run/
+/models/
+/shared/
+/external/
+/projects/*/artifacts/

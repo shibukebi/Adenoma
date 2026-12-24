@@ -1,0 +1,63 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "independent_chief_target_relations_v2"
+    },
+    "targets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "target_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "relation": {
+            "enum": [
+              "support",
+              "conflict",
+              "not_observed"
+            ]
+          },
+          "patch_results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "patch_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "relation": {
+                  "enum": [
+                    "support",
+                    "conflict",
+                    "not_observed"
+                  ]
+                }
+              },
+              "required": [
+                "patch_id",
+                "relation"
+              ],
+              "additionalProperties": true
+            }
+          }
+        },
+        "required": [
+          "target_id",
+          "relation",
+          "patch_results"
+        ],
+        "additionalProperties": true
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "targets"
+  ],
+  "additionalProperties": true,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

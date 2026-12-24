@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-10",
+  "canonical_document": "projects/agentflow/README.md",
+  "archive": "20261110_before_consolidation.tar.gz",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "b1522a274a8208142ae9358fccae8caa7063ed2b018161a4715f4439a9abf563",
+      "bytes": 2799
+    },
+    {
+      "path": "dysplasia_mandatory_assessment.md",
+      "sha256": "0c6dffd27116d4fac0039ac85f15e17664a098b5a60ebdd04c0838440516640a",
+      "bytes": 19099
+    },
+    {
+      "path": "hypothesis_generation.md",
+      "sha256": "7fd903583ff69256153cb6acc24cd76ed1e5ee60afcfc90066082e1988917b83",
+      "bytes": 10560
+    },
+    {
+      "path": "module_classification.md",
+      "sha256": "2d372403c32e8ae2d61dc36e0d9e4baab2667d408f5276f7ebbed07a0e86b0fe",
+      "bytes": 41219
+    },
+    {
+      "path": "module_relationships.md",
+      "sha256": "f05d134ec10d627f131b09a437862cc0c6db351a28bd047b97188b9b32534b6b",
+      "bytes": 20543
+    },
+    {
+      "path": "mucosa_extractor_audit.md",
+      "sha256": "8d32627f93ecf322545d343ffd7c6fbb18d44b6bc6bd1d0946904ce411af6649",
+      "bytes": 3778
+    },
+    {
+      "path": "mucosa_stage3_migration_report.md",
+      "sha256": "8ffc16c15d2942bd558cb7246e49fe2a3c600f4f787c03b427438055b16b384f",
+      "bytes": 3125
+    },
+    {
+      "path": "stage5_assessment_pipeline.md",
+      "sha256": "89462f8798f7ec64120178632c76b66acbb8d81cbb56a1ab4fde1c0b3bb483c9",
+      "bytes": 10827
+    },
+    {
+      "path": "stage5_validation_report_20261109.md",
+      "sha256": "4fabd431919307eda536ad915d28be02255b48525c7d29da165f159f7a17b778",
+      "bytes": 1963
+    },
+    {
+      "path": "stage_refactoring_implementation_20261110.md",
+      "sha256": "d2d83da9924eedeeea6e80d269342c2749badaa57cc582014450a2300fa3e169",
+      "bytes": 6931
+    },
+    {
+      "path": "stage_refactoring_plan.md",
+      "sha256": "91b3d33da6951ef03b942eb6202603ad859cd4d04ca2e61675932f16721d667a",
+      "bytes": 32782
+    },
+    {
+      "path": "prompts/differential_diagnosis_planner.md",
+      "sha256": "368ecff11633687b63e48e092e0c6618453a189dc996fae6b1cb3cee1bce08be",
+      "bytes": 21009
+    },
+    {
+      "path": "prompts/retrieval_strategy_compiler.md",
+      "sha256": "b08699e9fb8e126b5847bbd3405fc216d0d1d3d9502d644b88b553686fddb430",
+      "bytes": 2423
+    }
+  ]
+}

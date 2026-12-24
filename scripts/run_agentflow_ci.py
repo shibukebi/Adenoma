@@ -6,7 +6,9 @@ any failure, error, or skip so missing test dependencies cannot be mistaken
 for a green baseline.
 """
 
+import argparse
 import os
+import unittest
 import subprocess
 import sys
 import tempfile
@@ -15,7 +17,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CURRENT_TESTS = [
+FROZEN_FOCUSED_REGRESSION_TESTS = [
     "tests/test_agent_behavioral_loop.py",
     "tests/test_agentflow_v1.py",
     "tests/test_agentflow_wsi_runtime.py",
@@ -27,10 +29,22 @@ CURRENT_TESTS = [
     "tests/test_dual_branch_dysplasia.py",
 ]
 
+# Discover migrated tests and current root modules together; keeping only the
+# old five-file list would silently omit Planning and mandatory assessment.
+AGENTFLOW_V2_TESTS = sorted(str(path.relative_to(ROOT)) for path in (ROOT / "tests").glob("test_agentflow_v2_*.py")) + [
+    "tests/test_morphology_information_gain.py",
+    "tests/test_agentflow_clue_assessment.py",
+    "tests/test_agentflow_mucosa_adapter.py",
+    "tests/test_agentflow_stage3_compiler.py",
+    "tests/test_morphology_agentflow_adapter.py",
+    "tests/test_pathoreasoner_r1_reviewer_backend.py",
+    "tests/agentflow",
+]
 
-def _preflight():
+
+def _preflight(runner="pytest"):
     missing = []
-    for module in ("pytest", "jsonschema", "torch"):
+    for module in (("pytest",) if runner == "pytest" else ()) + ("jsonschema", "torch"):
         try:
             __import__(module)
         except Exception as exc:  # pragma: no cover - environment-specific
@@ -58,7 +72,7 @@ def _run(name, expected, args):
         xml_path = Path(handle.name)
     try:
         env = dict(os.environ)
-        env["PYTHONPATH"] = str(ROOT / "src") + os.pathsep + env.get("PYTHONPATH", "")
+        env["PYTHONPATH"] = os.pathsep.join((str(ROOT / "src"), str(ROOT / "tests"), env.get("PYTHONPATH", "")))
         command = [
             sys.executable,
             "-m",
@@ -83,12 +97,49 @@ def _run(name, expected, args):
         xml_path.unlink(missing_ok=True)
 
 
-def main():
-    _preflight()
-    _run("reviewer-contract", 11, ["-m", "agentflow", "tests/test_reviewer_contract_schemas.py"])
-    _run("behavioral-control-plane", 17, ["-m", "agentflow", "tests/test_agent_behavioral_loop.py"])
-    _run("focused-regression", 81, ["-m", "agentflow"] + CURRENT_TESTS)
-    print("\nAgentFlow CI PASS: Reviewer 11/11, Behavioral 17/17, Focused 81/81")
+def _load_unittest(paths):
+    # Importing tests as top-level modules preserves existing fixture imports.
+    for path in (ROOT / "src", ROOT / "tests"):
+        if str(path) not in sys.path:
+            sys.path.insert(0, str(path))
+    loader, suite = unittest.TestLoader(), unittest.TestSuite()
+    for relative in paths:
+        path = ROOT / relative
+        if path.is_dir():
+            suite.addTests(loader.discover(str(path), top_level_dir=str(ROOT / "tests")))
+        else:
+            suite.addTests(loader.loadTestsFromName(path.stem))
+    return suite
+
+
+def _run_group(name, expected, paths, runner, marker=None):
+    suite = _load_unittest(paths)
+    discovered = suite.countTestCases()
+    if expected is not None and expected != discovered:
+        raise SystemExit("AgentFlow frozen test count changed in " + name)
+    if discovered == 0:
+        raise SystemExit("No tests discovered in " + name)
+    if runner == "pytest":
+        _run(name, discovered, (["-m", marker] if marker else []) + paths)
+    else:
+        print("[AgentFlow CI] {0}: {1} unittest cases".format(name, discovered), flush=True)
+        result = unittest.TextTestRunner(verbosity=1).run(suite)
+        if not result.wasSuccessful() or result.skipped or result.testsRun != discovered:
+            raise SystemExit("AgentFlow CI failed (including skipped tests) in " + name)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--runner", choices=("pytest", "unittest"), default="pytest",
+                        help="Explicit offline unittest option when pytest is unavailable; skips still fail.")
+    args = parser.parse_args(argv)
+    _preflight(args.runner)
+    _run_group("reviewer-contract", 11, ["tests/test_reviewer_contract_schemas.py"], args.runner, "agentflow")
+    _run_group("behavioral-control-plane", 17, ["tests/test_agent_behavioral_loop.py"], args.runner, "agentflow")
+    # Preserve the historical compatibility gate while including all new stage tests below.
+    _run_group("focused-regression", 81, FROZEN_FOCUSED_REGRESSION_TESTS, args.runner)
+    _run_group("agentflow-v2-and-stages", None, AGENTFLOW_V2_TESTS, args.runner, "agentflow_v2")
+    print("AgentFlow CI PASS: all current stage and frozen compatibility tests; no skips")
 
 
 if __name__ == "__main__":

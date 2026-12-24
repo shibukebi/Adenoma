@@ -15,6 +15,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+service = [
+  "fastapi>=0.100",
+  "uvicorn>=0.23",
+]
 contracts = [
   "jsonschema>=4.18",
 ]
@@ -33,6 +37,10 @@ architecture-baseline = [
 
 [tool.setuptools]
 package-dir = {"" = "src"}
+
+[project.scripts]
+morphology-library = "adenoma_agent.morphology_library.cli:main"
+agentflow-service = "adenoma_agent.agentflow.runtime.service:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

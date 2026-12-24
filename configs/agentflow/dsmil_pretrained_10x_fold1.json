@@ -1,0 +1,121 @@
+{
+  "schema_version": "agentflow_dsmil_11class_v2",
+  "adapter_version": "2.0.0",
+  "input_mode": "checkpoint_plugin",
+  "source_model": "UNI-DSMIL",
+  "model_version": "uni-dsmil-11class-10x-fold1",
+  "prediction_jsonl_path": null,
+  "uni_feature_cache_root": null,
+  "checkpoint_path": "/mnt/zhengke_usb2/yuexin_data/result/5fold_11class/DSMIL/11class/10x/fold-1/s_1_checkpoint.pt",
+  "plugin_path": "adenoma_agent.agentflow.stages.stage1_hypothesis.dsmil",
+  "plugin_callable": "predict_pretrained",
+  "expected_feature_dim": 1024,
+  "probability_tolerance": 1e-06,
+  "calibration_status": "uncalibrated_external_validation_only",
+  "missing_input_policy": "model_unavailable",
+  "fallback_policy": "forbidden",
+  "seed_semantics": "hypothesis_ordering_only_not_clinical_probability_or_evidence",
+  "dysplasia_candidate_score_semantics": "raw_D_suffix_probability_mass_only",
+  "cache_files": {
+    "features": "features.npy",
+    "index": "index.jsonl",
+    "metadata": "metadata.json"
+  },
+  "class_map": [
+    {
+      "index": 0,
+      "label": "SSL",
+      "hypothesis_id": "H_SSL",
+      "dysplasia_suffix": false
+    },
+    {
+      "index": 1,
+      "label": "SSLD",
+      "hypothesis_id": "H_SSLD",
+      "dysplasia_suffix": true
+    },
+    {
+      "index": 2,
+      "label": "HP",
+      "hypothesis_id": "H_HP",
+      "dysplasia_suffix": false
+    },
+    {
+      "index": 3,
+      "label": "TSA",
+      "hypothesis_id": "H_TSA",
+      "dysplasia_suffix": false
+    },
+    {
+      "index": 4,
+      "label": "TSAD",
+      "hypothesis_id": "H_TSAD",
+      "dysplasia_suffix": true
+    },
+    {
+      "index": 5,
+      "label": "Unclassified serrated adenoma",
+      "hypothesis_id": "H_USA",
+      "dysplasia_suffix": false
+    },
+    {
+      "index": 6,
+      "label": "Tubular adenoma",
+      "hypothesis_id": "H_TA",
+      "dysplasia_suffix": false
+    },
+    {
+      "index": 7,
+      "label": "TAD",
+      "hypothesis_id": "H_TAD",
+      "dysplasia_suffix": true
+    },
+    {
+      "index": 8,
+      "label": "Tubulovillous adenoma",
+      "hypothesis_id": "H_TVA",
+      "dysplasia_suffix": false
+    },
+    {
+      "index": 9,
+      "label": "TVAD",
+      "hypothesis_id": "H_TVAD",
+      "dysplasia_suffix": true
+    },
+    {
+      "index": 10,
+      "label": "Inflammatory",
+      "hypothesis_id": "H_INFLAMMATORY",
+      "dysplasia_suffix": false
+    }
+  ],
+  "tie_break_order": [
+    "H_SSL",
+    "H_SSLD",
+    "H_HP",
+    "H_TSA",
+    "H_TSAD",
+    "H_USA",
+    "H_TA",
+    "H_TAD",
+    "H_TVA",
+    "H_TVAD",
+    "H_INFLAMMATORY"
+  ],
+  "external_validation_metadata": {
+    "accuracy_mean": 0.6946275745535918,
+    "accuracy_standard_deviation": 0.01882806091539519,
+    "may_be_used_as_case_calibration": false,
+    "may_be_used_as_stop_threshold": false,
+    "source": "saved five-fold test predictions; 11-class top-1; population SD"
+  },
+  "pretrained": {
+    "model_source": "/data1/yuexin/Adenoma-baselines-v1/dsmil/model.py",
+    "device": "cpu",
+    "split_manifest": "/data1/yuexin/Adenoma/configs/agentflow/splits/dsmil_11class/manifest_10x.json",
+    "checkpoint_fold": 1,
+    "split_index": 1,
+    "magnification": "10x"
+  },
+  "expected_magnification": "10x"
+}

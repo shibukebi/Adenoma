@@ -1,0 +1,243 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "independent_chief_target_assessment_v1"
+    },
+    "targets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "target_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "supported",
+              "explicitly_not_observed",
+              "insufficient_description",
+              "conflicting"
+            ]
+          },
+          "patch_results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "patch_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "status": {
+                  "enum": [
+                    "supported",
+                    "explicitly_not_observed",
+                    "insufficient_description",
+                    "conflicting",
+                    "unavailable"
+                  ]
+                },
+                "citations": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "description_id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "patch_id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "fragment_id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "quote": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "start": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "minimum": 0
+                      },
+                      "end": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "minimum": 1
+                      }
+                    },
+                    "required": [
+                      "description_id",
+                      "patch_id",
+                      "fragment_id",
+                      "quote",
+                      "start",
+                      "end"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "evaluability_basis": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "description_id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "patch_id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "fragment_id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "quote": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "start": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "minimum": 0
+                      },
+                      "end": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "minimum": 1
+                      }
+                    },
+                    "required": [
+                      "description_id",
+                      "patch_id",
+                      "fragment_id",
+                      "quote",
+                      "start",
+                      "end"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "negative_explanation": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "scope": {
+                  "enum": [
+                    null,
+                    "local_patch"
+                  ]
+                },
+                "missing_conditions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "explanation": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "warnings": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "requires_review": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "patch_id",
+                "status",
+                "citations",
+                "evaluability_basis",
+                "negative_explanation",
+                "scope",
+                "missing_conditions",
+                "explanation",
+                "warnings",
+                "requires_review"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "supporting_patch_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "missing_conditions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "explanation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "requires_review": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "target_id",
+          "status",
+          "patch_results",
+          "supporting_patch_ids",
+          "missing_conditions",
+          "explanation",
+          "limitations",
+          "warnings",
+          "requires_review"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "targets"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "independent_chief_target_assessment_v1.schema.json"
+}

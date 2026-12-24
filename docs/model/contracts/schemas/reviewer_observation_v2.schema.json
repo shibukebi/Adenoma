@@ -1,0 +1,318 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "reviewer_observation_v2.schema.json",
+  "title": "SourceBoundNarrativeObservationV2",
+  "description": "Strict, diagnosis-free ROI evidence emitted by a logical reviewer.",
+  "$comment": "Request-aware validation requires every requested target feature exactly once and applies the registry incidental-feature allowlist.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "observation_id",
+    "request_id",
+    "reviewer",
+    "task_profile",
+    "primary_roi_id",
+    "primary_magnification",
+    "target_features",
+    "quality",
+    "findings",
+    "incidental_findings",
+    "overall_evidence_strength",
+    "limitations",
+    "does_not_decide_final_diagnosis",
+    "target_coverage",
+    "source_description"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "reviewer_observation_v2"
+    },
+    "observation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewer": {
+      "$ref": "reviewer_common_v1.schema.json#/$defs/ReviewerName"
+    },
+    "task_profile": {
+      "$ref": "reviewer_common_v1.schema.json#/$defs/TaskProfile"
+    },
+    "primary_roi_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "primary_magnification": {
+      "$ref": "reviewer_common_v1.schema.json#/$defs/Magnification"
+    },
+    "target_features": {
+      "type": "array",
+      "items": {
+        "$ref": "reviewer_common_v1.schema.json#/$defs/FeatureId"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "overall_evaluability": {
+          "type": "null"
+        },
+        "status_confidence": {
+          "type": "null"
+        },
+        "adequate_for_requested_features": {
+          "type": "null"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "overall_evaluability",
+        "status_confidence",
+        "adequate_for_requested_features",
+        "limitations"
+      ]
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "feature_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "present",
+              "absent",
+              "uncertain",
+              "not_evaluable"
+            ]
+          },
+          "status_confidence": {
+            "type": "null"
+          },
+          "feature_evaluability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              null,
+              "adequate",
+              "limited",
+              "not_evaluable"
+            ]
+          },
+          "scope": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              null,
+              "roi_local",
+              "roi_overview"
+            ]
+          },
+          "evidence_text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "feature_id",
+          "status",
+          "status_confidence",
+          "feature_evaluability",
+          "scope",
+          "evidence_text",
+          "limitations"
+        ]
+      }
+    },
+    "incidental_findings": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "overall_evidence_strength": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "const": "unavailable"
+        },
+        "score": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "level",
+        "score"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "does_not_decide_final_diagnosis": {
+      "const": true
+    },
+    "target_coverage": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "feature_id": {
+            "type": "string"
+          },
+          "coverage": {
+            "enum": [
+              "covered",
+              "not_covered"
+            ]
+          }
+        },
+        "required": [
+          "feature_id",
+          "coverage"
+        ]
+      }
+    },
+    "source_description": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "raw_sha256": {
+          "type": "string"
+        },
+        "formal_sha256": {
+          "type": "string"
+        },
+        "raw_text": {
+          "type": "string"
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "feature_id": {
+                "type": "string"
+              },
+              "field": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              },
+              "start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "feature_id",
+              "field",
+              "quote",
+              "start",
+              "end"
+            ]
+          }
+        },
+        "policy": {
+          "const": "descriptive_only_no_numeric_scoring"
+        },
+        "structuring_contract": {
+          "const": "morphology_text_extraction_v1"
+        },
+        "extraction": {
+          "type": "object"
+        },
+        "validation_policy": {
+          "const": "structure_source_identity_v2"
+        },
+        "validation_meaning": {
+          "const": "structure_and_quote_provenance_only"
+        },
+        "requires_review": {
+          "type": "boolean"
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "feature_id",
+              "quotes",
+              "reason"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "feature_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "quotes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "raw_sha256",
+        "formal_sha256",
+        "raw_text",
+        "citations",
+        "policy",
+        "structuring_contract",
+        "extraction"
+      ]
+    }
+  }
+}

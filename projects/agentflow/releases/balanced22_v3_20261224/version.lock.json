@@ -1,0 +1,2969 @@
+{
+  "version": "agentflow-balanced22-v3-20261224",
+  "branch": "release/agentflow-balanced22-v3-20261224",
+  "created_at": "2026-12-24T14:03:06.177075+00:00",
+  "parent_commit": "11b1df0bda452e36285daf402979e0cdbbb4bff2",
+  "frozen_runtime": "runtime.frozen.yaml",
+  "experiment_frozen_sources_verified": 296,
+  "model_identity": {
+    "conch_gpu2": {
+      "status": "ready",
+      "device": "cuda:0",
+      "model_load_count": 1,
+      "cuda_visible_devices": "2"
+    },
+    "vlm_gpu4": {
+      "status": "ready",
+      "pid": 41244,
+      "model_load_count": 1,
+      "completed_requests": 3,
+      "loading_seconds": 50.09492971911095,
+      "device": "cuda:0",
+      "model_identity": {
+        "backend": "pathoreasoner_r1",
+        "base_model_path": "/data1/yuexin/Adenoma/shared/models/Qwen2.5-VL-7B-Instruct",
+        "source_adapter_path": "/data1/yuexin/Adenoma/shared/models/PathReasoner-R1",
+        "base_config_sha256": "77d9ec7321cc572e3579e2c84799c9cadaded63c49ce93b101733349fc330c43",
+        "base_index_sha256": "73b333b0b16e5286ddba615d2caebcd495cf7e616f52eb217a81781393d79de9",
+        "adapter_config_sha256": "0be73bb25830f721e40e397292c1b3664a49d05e2f55e67a0eb52f5a20ab1c48",
+        "adapter_weights_sha256": "8616aa5a9508cb04b7e816574b440b41d80e63f195a15a704e4e7234ce812457"
+      },
+      "cuda_visible_devices": "4",
+      "input_modes": [
+        "single_image",
+        "mcq_roi_context_v1"
+      ]
+    }
+  },
+  "files": {
+    ".gitignore": {
+      "kind": "file",
+      "sha256": "7b136190c2e92dd65066c6217cadaf3f3a2e0ed1429e40e4e6f9b1ce8fc7b6b1",
+      "bytes": 495
+    },
+    "AGENTS.md": {
+      "kind": "file",
+      "sha256": "1fc407a7a061dc347db31e085863ebf2be3eafc78c9091b98c7071ec0c2b6cb9",
+      "bytes": 1059
+    },
+    "WORKSPACE.md": {
+      "kind": "file",
+      "sha256": "a10cfe2736e1c8e27e64b5631cc5498f84a6451bdd34eaa293241e8801db4afa",
+      "bytes": 4138
+    },
+    "configs/agentflow/dsmil_11class_v2.json": {
+      "kind": "file",
+      "sha256": "2365e1e96e63f20862713031624a998f542c222d0ca84b9a45f1bac3d0975cc3",
+      "bytes": 2568
+    },
+    "configs/agentflow/dsmil_pretrained_10x_fold0.json": {
+      "kind": "file",
+      "sha256": "3420529a4819e501be7f23cf1d324302e79aa1752b544ecd8565cb1d6021cb22",
+      "bytes": 3197
+    },
+    "configs/agentflow/dsmil_pretrained_10x_fold1.json": {
+      "kind": "file",
+      "sha256": "245942570bca5376136c8fe37291635545709e6187fe51a086af88093a000230",
+      "bytes": 3197
+    },
+    "configs/agentflow/dsmil_pretrained_10x_fold2.json": {
+      "kind": "file",
+      "sha256": "478063e75fe8ab7e91c5f41c2a0fd87b740d5136505f57c07efdc3f01500b8e4",
+      "bytes": 3197
+    },
+    "configs/agentflow/dsmil_pretrained_10x_fold3.json": {
+      "kind": "file",
+      "sha256": "ac4476ffaaec0c4460cab684f2b01cb8000b590a3ac0009f7f839af10bceb0a7",
+      "bytes": 3197
+    },
+    "configs/agentflow/dsmil_pretrained_10x_fold5.json": {
+      "kind": "file",
+      "sha256": "a02ca6aa98605c8a12a1d50f6252bfc31546709b33c8bf023146b9349e73bec9",
+      "bytes": 3188
+    },
+    "configs/agentflow/dsmil_pretrained_5x_fold0.json": {
+      "kind": "file",
+      "sha256": "7fdb998432ed9171da367c011298b90b95573161404f4deb7672ff5265a196be",
+      "bytes": 3022
+    },
+    "configs/agentflow/dsmil_pretrained_5x_fold1.json": {
+      "kind": "file",
+      "sha256": "6b4eed5638bcf5f5316cd37b15263d82d5a8ab709db103f329880ec74f8ff5c2",
+      "bytes": 3022
+    },
+    "configs/agentflow/dsmil_pretrained_5x_fold2.json": {
+      "kind": "file",
+      "sha256": "4a542f471d1a90d5635b649362feb1dbd63e6daec11cb5892639ed699084f932",
+      "bytes": 3022
+    },
+    "configs/agentflow/dsmil_pretrained_5x_fold3.json": {
+      "kind": "file",
+      "sha256": "e1c7004962964a6d7a406323e66ac05346e9330c5e28c807896b485c6f94bf62",
+      "bytes": 3022
+    },
+    "configs/agentflow/dsmil_pretrained_5x_fold5.json": {
+      "kind": "file",
+      "sha256": "be448f5c0429faf106f5adecc49453a3d5216aa21edbc9247e64f81f3e426805",
+      "bytes": 3013
+    },
+    "configs/agentflow/knowledge_base_v1.json": {
+      "kind": "file",
+      "sha256": "5463b0d9d05010131ad77887c63cb8ccf9963f0e3fc4a7e225d265ae4f049dc3",
+      "bytes": 26030
+    },
+    "configs/agentflow/reviewer_registry_v1.json": {
+      "kind": "file",
+      "sha256": "547bf41de8e02546beec46732e8eccb371254ea78de0d4b0269c7769e5b13762",
+      "bytes": 23111
+    },
+    "configs/agentflow/runtime_fixed_test_fold0_B_v1.yaml": {
+      "kind": "file",
+      "sha256": "4692706831edf866a55f50475d25b124f2b274b90584c071ba764179ecf18086",
+      "bytes": 8805
+    },
+    "configs/agentflow/runtime_v1.yaml": {
+      "kind": "file",
+      "sha256": "208c5b19cfe922892e155d6e9d61587f0893d6ef48142c0144aa35e69621317b",
+      "bytes": 4012
+    },
+    "configs/agentflow/runtime_v2.yaml": {
+      "kind": "file",
+      "sha256": "c739c22cddd957a80cd6fe3b67b30fa212eb4d9247be4fcf0ce727a00391793e",
+      "bytes": 8250
+    },
+    "configs/agentflow/runtime_v2_probability_fusion.yaml": {
+      "kind": "file",
+      "sha256": "1d875ee294abe260a982c58153f031a3e78fb5b396a3ca5b95c537896562956e",
+      "bytes": 8269
+    },
+    "configs/agentflow/runtime_v2_unified_dysplasia.yaml": {
+      "kind": "file",
+      "sha256": "0ba5d6e5a08da1c8db8905e7800f965688281c40287fe66a47d77bd1a2c59752",
+      "bytes": 7394
+    },
+    "configs/morphology_dysplasia_registry.json": {
+      "kind": "file",
+      "sha256": "7d45d33a17f47255f428686f32f459f220627e16118b5a1a68c384dc4bb9fa97",
+      "bytes": 617
+    },
+    "configs/morphology_feature_registry.json": {
+      "kind": "file",
+      "sha256": "0710d12ff8c27dc2089e8d89c012216b5df0b34e76ff0137d20b04ffe7ec6234",
+      "bytes": 787
+    },
+    "configs/morphology_synonym_map.json": {
+      "kind": "file",
+      "sha256": "baf9dc15fbc538f3689f21134a1708fdc58c81bf5606547a1fa586d88fb33ab6",
+      "bytes": 557
+    },
+    "docs/model/contracts/schemas/chief_target_assessment_v1.schema.json": {
+      "kind": "file",
+      "sha256": "99b189aaefe320534a9d1aa3d30c1d27ce1e773bdbd85bd743dee29c1e3a1992",
+      "bytes": 1492
+    },
+    "docs/model/contracts/schemas/direct_11class_hypotheses_v1.schema.json": {
+      "kind": "file",
+      "sha256": "934172ad764ee27f0d067eeee256d572cf1c7239db7d68748473d7c6cb4d0e66",
+      "bytes": 927
+    },
+    "docs/model/contracts/schemas/global_research_prediction_v1.schema.json": {
+      "kind": "file",
+      "sha256": "2f898467235506915b8cbcc7be72231fc98a287ae9aaf90d0d159a5095a6536e",
+      "bytes": 1413
+    },
+    "docs/model/contracts/schemas/independent_chief_target_assessment_v1.schema.json": {
+      "kind": "file",
+      "sha256": "a8c88a5945651fb07131d91bd426aa0c801641f0b6cf0b2a41a8ed815c460a1e",
+      "bytes": 7031
+    },
+    "docs/model/contracts/schemas/independent_chief_target_relations_v2.schema.json": {
+      "kind": "file",
+      "sha256": "23f2421fb051624d52b53c6234d516859ed1b20b03737b62867cd27d7bfd749d",
+      "bytes": 1444
+    },
+    "docs/model/contracts/schemas/independent_patch_description_v1.schema.json": {
+      "kind": "file",
+      "sha256": "266a232ced1934968ed4fd5735f95db0b1fb5904288444b50b09eadf42069e4f",
+      "bytes": 2807
+    },
+    "docs/model/contracts/schemas/independent_patch_set_v1.schema.json": {
+      "kind": "file",
+      "sha256": "59e15d38e1244d1fdb899334c7d22e0246f1c3738999e26ea6f8cabaa52f443f",
+      "bytes": 2854
+    },
+    "docs/model/contracts/schemas/morphology_reference_bundle_v1.schema.json": {
+      "kind": "file",
+      "sha256": "a1248be45700b47e84e5cd3a017ecc34f989f792cf395e9e173e72aed4549abb",
+      "bytes": 2217
+    },
+    "docs/model/contracts/schemas/morphology_reviewer_context_v1.schema.json": {
+      "kind": "file",
+      "sha256": "47567f2db32be14067a72701843a71304fa12213fd7a8ca39c8c520c2e6d38f2",
+      "bytes": 3900
+    },
+    "docs/model/contracts/schemas/morphology_text_extraction_v1.schema.json": {
+      "kind": "file",
+      "sha256": "555e2ca4f6b8f6e07c1ee4c9fb6eb45ff703b5ab9cc545bb4dda523d07247094",
+      "bytes": 2649
+    },
+    "docs/model/contracts/schemas/morphology_text_input_v1.schema.json": {
+      "kind": "file",
+      "sha256": "37aa12569d5bd7e23005a032cf2dc89d3da2fdaeb7b24708213d1c60a3667d84",
+      "bytes": 2081
+    },
+    "docs/model/contracts/schemas/neutral_description_v1.schema.json": {
+      "kind": "file",
+      "sha256": "3c06eb9477b6bce27ffb5ac32c3bd93a3b1995dacdb77a391e80426ae45121d5",
+      "bytes": 5071
+    },
+    "docs/model/contracts/schemas/observation_background_v1.schema.json": {
+      "kind": "file",
+      "sha256": "dc6739e39d1cac420228871babf383a99d7bd469f1ababaa9fbaaf9dcea10155",
+      "bytes": 1798
+    },
+    "docs/model/contracts/schemas/patch_group_v1.schema.json": {
+      "kind": "file",
+      "sha256": "d3256c3d581c67cd77bdc7d90c96bc893ca3b8b49ffb3630264d8ded1ef1797b",
+      "bytes": 3297
+    },
+    "docs/model/contracts/schemas/patch_text_classification_v1.schema.json": {
+      "kind": "file",
+      "sha256": "430bb45fe0640f40d6e1bb49a660ea85ec13c684d6b999c027fc3027c707de4f",
+      "bytes": 971
+    },
+    "docs/model/contracts/schemas/patch_text_classification_v2.schema.json": {
+      "kind": "file",
+      "sha256": "3a2c3fae123bc620a4851a9beafbe4bbc7681dfd4bbff5d37e16df5f9cfa53d0",
+      "bytes": 1044
+    },
+    "docs/model/contracts/schemas/reviewer_common_v1.schema.json": {
+      "kind": "file",
+      "sha256": "7c74b95f117eaca49479772829a826a1837bb34532a1b9d3a9a4ee9e4ef6fc87",
+      "bytes": 14849
+    },
+    "docs/model/contracts/schemas/reviewer_ledger_record_v1.schema.json": {
+      "kind": "file",
+      "sha256": "6de8396f2b6e6ae7cbc0d40f1b188c111088188bdc667fbf7c4542dd70326d1a",
+      "bytes": 3416
+    },
+    "docs/model/contracts/schemas/reviewer_ledger_record_v2.schema.json": {
+      "kind": "file",
+      "sha256": "79e748099ec5fed98937236ca876b6dcca9fb3f48243ca9111d3ba52a44e8f44",
+      "bytes": 5005
+    },
+    "docs/model/contracts/schemas/reviewer_observation_v1.schema.json": {
+      "kind": "file",
+      "sha256": "894c81e72822460db681ed455b07e7836164cb6a3173aab28fa11ea12f4f19eb",
+      "bytes": 3124
+    },
+    "docs/model/contracts/schemas/reviewer_observation_v2.schema.json": {
+      "kind": "file",
+      "sha256": "f02b51674823eb74776deac942876c47a8fc520b4fda710465664388dc7494e0",
+      "bytes": 7473
+    },
+    "docs/model/contracts/schemas/reviewer_registry_v1.json": {
+      "kind": "file",
+      "sha256": "547bf41de8e02546beec46732e8eccb371254ea78de0d4b0269c7769e5b13762",
+      "bytes": 23111
+    },
+    "docs/model/contracts/schemas/reviewer_registry_v1.schema.json": {
+      "kind": "file",
+      "sha256": "7565feaefd28fe7e7139ce6d463ac84219188fee4ed61ec05e73e9e7c1eab94b",
+      "bytes": 6901
+    },
+    "docs/model/contracts/schemas/reviewer_task_request_v1.schema.json": {
+      "kind": "file",
+      "sha256": "db370de99bd025289cd6b57a5b03f62c692870d345404d22a3d47e8cec60ec53",
+      "bytes": 5588
+    },
+    "docs/model/contracts/schemas/stage2_direct_11class_plan_v1.schema.json": {
+      "kind": "file",
+      "sha256": "6cf3f797d534e2acf5b4cad24b46721522584f35d49de4e277626ddda3fe713b",
+      "bytes": 826
+    },
+    "docs/model/contracts/schemas/stage2_observation_requirements_v2.schema.json": {
+      "kind": "file",
+      "sha256": "072b0cd60f49ebb97e162c60c33605c767553d59c8a62b4a170c6bc36fc936be",
+      "bytes": 1218
+    },
+    "docs/model/contracts/schemas/stage5_normalized_fusion_result_v2.schema.json": {
+      "kind": "file",
+      "sha256": "4072e9247bd13384cf10800bd09010c39fb37e83d6c109e61851f830ee4decfb",
+      "bytes": 4477
+    },
+    "docs/model/contracts/schemas/stage5_probability_fusion_v1.schema.json": {
+      "kind": "file",
+      "sha256": "fb34c1521e2d1bab0a1c51ab8413d574e44d47661dc233eb7d9d263205926598",
+      "bytes": 1890
+    },
+    "docs/model/contracts/schemas/stage5_score_fusion_v2.schema.json": {
+      "kind": "file",
+      "sha256": "4bb3f160b74edc290d71d45d9796685604502d676f5981e29758560f430f8d85",
+      "bytes": 1618
+    },
+    "projects/agentflow/README.md": {
+      "kind": "file",
+      "sha256": "ad29bfea7c0759de9ec7c4cb8146b73d64b478e5bc306359d55947ba5eaabc4a",
+      "bytes": 788306
+    },
+    "projects/agentflow/archive/20261110_before_consolidation.tar.gz": {
+      "kind": "file",
+      "sha256": "1c24c5ce0530a0f6ba2fb4db2eb2e15035420acbf0d958fdb292d0e646f67438",
+      "bytes": 65500
+    },
+    "projects/agentflow/archive/20261110_manifest.json": {
+      "kind": "file",
+      "sha256": "2fdc908ca0493db2107e250ec0c945c36c14794f718ecd86a995e64c24f5b98e",
+      "bytes": 2299
+    },
+    "projects/agentflow/configs/agentflow": {
+      "kind": "symlink_target",
+      "sha256": "b727c5f7b4ad911be5bf821a6253445683700f2eaede390514cc9c0db6ac44e9"
+    },
+    "projects/agentflow/diagrams/adenoma-runtime.architecture.html": {
+      "kind": "file",
+      "sha256": "723a4e1921c7af710aa76aca785e8589b675d1243a2eda2654d0f5b33b4a0459",
+      "bytes": 710732
+    },
+    "projects/agentflow/diagrams/adenoma-runtime.architecture.json": {
+      "kind": "file",
+      "sha256": "4ce2f81d4d5c7f0b2ed8fbfca69c63562c5151e968a4b94aa8600ccaac8be2b3",
+      "bytes": 4447
+    },
+    "projects/agentflow/diagrams/adenoma-runtime.architecture.visual-check.json": {
+      "kind": "file",
+      "sha256": "64fcd17b5cb026cb8390bf16969ec3e65e8db16be2166ec1e95b2263fe8b1b05",
+      "bytes": 1562
+    },
+    "projects/agentflow/prompts/chief_target_assessment_v1.md": {
+      "kind": "file",
+      "sha256": "0ba1cbfd4bfaaab73cddac69cb41c9b5abe60575aa14639934715725a7816b22",
+      "bytes": 1819
+    },
+    "projects/agentflow/prompts/differential_diagnosis_planner.md": {
+      "kind": "file",
+      "sha256": "3d52e08a29c5bc30e0a1c8d25fcf30a7d96674b01f467b99906471098da79687",
+      "bytes": 23768
+    },
+    "projects/agentflow/prompts/differential_diagnosis_planner_direct_11class.md": {
+      "kind": "file",
+      "sha256": "af75a20ef47e6ad1b0769ce081f57d17fd2cc098aec563e7a6635f1aa84e0518",
+      "bytes": 16892
+    },
+    "projects/agentflow/prompts/differential_diagnosis_planner_independent_v1.md": {
+      "kind": "file",
+      "sha256": "02eaf8656a4851d4cd0ad082365d5d353f0fb796ba87aaed2d94911622aef5e0",
+      "bytes": 23581
+    },
+    "projects/agentflow/prompts/differential_diagnosis_planner_unified.md": {
+      "kind": "file",
+      "sha256": "7c54c006d6dd8a4b02697f6b8019dfd432fd9369419ef45d22e641ab6b62f461",
+      "bytes": 23746
+    },
+    "projects/agentflow/prompts/differential_diagnosis_planner_unified_independent_v1.md": {
+      "kind": "file",
+      "sha256": "f65baefcfe49abf2d5e076fca7baf5456e5748a6baeb68879cba6801e98aad82",
+      "bytes": 22941
+    },
+    "projects/agentflow/prompts/independent_patch_observer_site_v2.md": {
+      "kind": "file",
+      "sha256": "462b1ebf18fd2c913ca488c17ea2640a0038801652bea0719a0987d9ac0dadcc",
+      "bytes": 719
+    },
+    "projects/agentflow/prompts/independent_patch_observer_v1.md": {
+      "kind": "file",
+      "sha256": "35bc6cd2a1923ec9e8918cd12056689a5718c904aed6d7606d80a1f367a9eca6",
+      "bytes": 620
+    },
+    "projects/agentflow/prompts/independent_patch_observer_v2.md": {
+      "kind": "file",
+      "sha256": "e6551e90f6dc669fd75acd09fa844564a21c9503baa717fc825bd967cf8d6636",
+      "bytes": 1716
+    },
+    "projects/agentflow/prompts/independent_target_assessor_v1.md": {
+      "kind": "file",
+      "sha256": "047562a5de540d80b844ddd6db21f09b3d1bbbe3a0b40a19feb8c690c517ca7c",
+      "bytes": 2425
+    },
+    "projects/agentflow/prompts/independent_target_relations_v2.md": {
+      "kind": "file",
+      "sha256": "514f0725dedbbcb75a21fd62a69ed14af60e2127432af6bc1f4ca1cd1adeed79",
+      "bytes": 3071
+    },
+    "projects/agentflow/prompts/morphology_narrative_observer_v1.md": {
+      "kind": "file",
+      "sha256": "685cd0195681c2cf8f33bcf02d66753aef463879ce5003c5d0301c7d45029e04",
+      "bytes": 782
+    },
+    "projects/agentflow/prompts/morphology_text_structurer_v1.md": {
+      "kind": "file",
+      "sha256": "c6df15d4c736854600c0c8f925a5e813543da6a54ed3cf37b16a9472e5515db5",
+      "bytes": 1466
+    },
+    "projects/agentflow/prompts/neutral_patch_group_observer_v1.md": {
+      "kind": "file",
+      "sha256": "c8189df75df16f96d3318dc68abeae3617bcabdb1157941c4b41e11db657a63e",
+      "bytes": 1039
+    },
+    "projects/agentflow/prompts/neutral_target_assessment_v1.md": {
+      "kind": "file",
+      "sha256": "6529f601ec24cd7681e5ae669def57c9be634d413ecb5880bfec30389c1608e9",
+      "bytes": 566
+    },
+    "projects/agentflow/prompts/neutral_target_fusion_relations_v2.md": {
+      "kind": "file",
+      "sha256": "2ee692fe749aaf9b8aacea1abb4934778a10739b28df17678b03481ae2e44744",
+      "bytes": 2407
+    },
+    "projects/agentflow/prompts/neutral_target_fusion_v1.md": {
+      "kind": "file",
+      "sha256": "9bf852efa713663f6dc45c79d81bade8e368b431aa16fbf5f12b400a6ae8a5e9",
+      "bytes": 1390
+    },
+    "projects/agentflow/prompts/patch_fragment_classifier_context_v2.md": {
+      "kind": "file",
+      "sha256": "29d1ef225b984dc69b10abc906e42bcd6a1eeb888564e04e64b0441786b2578b",
+      "bytes": 787
+    },
+    "projects/agentflow/prompts/patch_fragment_classifier_v1.md": {
+      "kind": "file",
+      "sha256": "989bd626ca23eae703a9407bfdaac1c49c1c947bf55e766beccc02c382c7a403",
+      "bytes": 636
+    },
+    "projects/agentflow/prompts/retrieval_strategy_compiler.md": {
+      "kind": "file",
+      "sha256": "213c39b44ae80a827467f581097a2f65daf72294f247e3e04c666240190ae4b3",
+      "bytes": 3052
+    },
+    "projects/agentflow/prompts/roi_context_mcq_v1.md": {
+      "kind": "file",
+      "sha256": "54c72c0609e385b0e71033adf306d78c6302ec74ded3f8732a5d9112672e25d3",
+      "bytes": 1789
+    },
+    "projects/agentflow/prompts/serial_section_dedup_v1.md": {
+      "kind": "file",
+      "sha256": "5acca6577eeb9b505d91c9c0b2bf31e76f46dfd42a1ed16fcf8d8ebaa33c0f90",
+      "bytes": 3046
+    },
+    "projects/agentflow/prompts/stage5_direct_chief.md": {
+      "kind": "file",
+      "sha256": "c42586a2c11d268090edbf72764d49559b1ead768f4be13265cacd7fe14d60e4",
+      "bytes": 5187
+    },
+    "projects/agentflow/prompts/stage5_direct_diagnosis.md": {
+      "kind": "file",
+      "sha256": "262b51375c5783bd1f1bbee4ccaac09abda7107d36c51e05d6d27a9757bd7941",
+      "bytes": 281
+    },
+    "projects/agentflow/prompts/stage5_probability_fusion.md": {
+      "kind": "file",
+      "sha256": "bb2c132c18f50582ca96656f3027b8236bb08465138de1db9f914b27588a98f5",
+      "bytes": 3608
+    },
+    "projects/agentflow/prompts/stage5_score_fusion_v2.md": {
+      "kind": "file",
+      "sha256": "69f5c4f52ca3fd98608c434669dc56bd3ec6582935248f341e6ad70123c89f68",
+      "bytes": 3746
+    },
+    "projects/agentflow/releases/balanced22_v3_20261224/agentflow-release-recheck-20261224.log": {
+      "kind": "file",
+      "sha256": "c740c22ed787f06a7af84bfaceee4dea0607d3c261a11e5ea6b708131f4faccd",
+      "bytes": 7006
+    },
+    "projects/agentflow/releases/balanced22_v3_20261224/agentflow-release-tests-20261224.log": {
+      "kind": "file",
+      "sha256": "4710919360b9bbfec5b7dc51d1d4ee6971055ef3e737fdd173d5d2291ecc28db",
+      "bytes": 13454
+    },
+    "projects/agentflow/releases/balanced22_v3_20261224/metrics.json": {
+      "kind": "file",
+      "sha256": "85fb7f263735ba2c00425ee87e55c7f93f918de9e1048487290bff96715f09ab",
+      "bytes": 2002
+    },
+    "projects/agentflow/releases/balanced22_v3_20261224/partial_vlm_choice_summary.json": {
+      "kind": "file",
+      "sha256": "27f7a2b5e9cb430cb93f0fda4350fea1ea938392cc591660c04890054b290bf8",
+      "bytes": 877
+    },
+    "projects/agentflow/releases/balanced22_v3_20261224/runtime.frozen.yaml": {
+      "kind": "file",
+      "sha256": "66195bf6b67d90b344de2ac07028ca3d759ceb08c265f6ed84e1605a5b7117a9",
+      "bytes": 8183
+    },
+    "projects/agentflow/releases/balanced22_v3_20261224/validation.json": {
+      "kind": "file",
+      "sha256": "d6096065a5de61099f16ce9e8d22d0c0d0c70c8fe6bce37d47f9433aef973300",
+      "bytes": 414
+    },
+    "projects/agentflow/scripts/run_agentflow_ci.py": {
+      "kind": "symlink_target",
+      "sha256": "990ad419c755635c0a22cc522814942f9346b0cf6bcf10d7c16fa76b71132370"
+    },
+    "projects/agentflow/scripts/run_agentflow_real_smoke.py": {
+      "kind": "symlink_target",
+      "sha256": "0adffbe9534409deaea71e4e4da9541c19c9bcacb9eaf138330d97e25c3618d5"
+    },
+    "projects/agentflow/scripts/run_agentflow_v1.py": {
+      "kind": "symlink_target",
+      "sha256": "3eb3ddfed469b83a860610e77af883298a263360eeda770924e18bb34e2df66d"
+    },
+    "projects/agentflow/scripts/run_agentflow_v2.py": {
+      "kind": "symlink_target",
+      "sha256": "814dda656cb1c778129f2894978601041a462b8b55717e21914fb36829e6201c"
+    },
+    "projects/agentflow/scripts/run_differential_planning.py": {
+      "kind": "symlink_target",
+      "sha256": "e50030b242f97321d211942da38665a78b701c9b385721e3b8087207e61bcf98"
+    },
+    "projects/agentflow/scripts/run_hypothesis_initialization.py": {
+      "kind": "symlink_target",
+      "sha256": "ea548aca1aa40158abba039a538c39f3ae49fad7a69d9349956f5b344de6ef90"
+    },
+    "projects/agentflow/scripts/verify_dsmil_pretrained.py": {
+      "kind": "symlink_target",
+      "sha256": "e7edca765acd1ed70f87ee9315da5b8cb38e5e1658c55a45e57eba81d0e8609c"
+    },
+    "projects/agentflow/source/agentflow": {
+      "kind": "symlink_target",
+      "sha256": "e89764b7111a19ad9e125f44e7f279546c1ba26f0eda46d2e64ec1b362a29f1e"
+    },
+    "pyproject.toml": {
+      "kind": "file",
+      "sha256": "d34268452a9a862b89678815e108f03c0fd599baf7bdd4fa733e8e0c5c17fd7b",
+      "bytes": 896
+    },
+    "pytest.ini": {
+      "kind": "file",
+      "sha256": "5bc6642846466abc44511ec78a65da6309b825a493c77f5e3dd79eb2d4e844b0",
+      "bytes": 927
+    },
+    "scripts/agentflow_patho_group_runner.py": {
+      "kind": "file",
+      "sha256": "0c16907c4ebb2ffb39d1be8b270c12f0eaa7af02efb132d3d673709ac2244d42",
+      "bytes": 5930
+    },
+    "scripts/agentflow_patho_single_runner.py": {
+      "kind": "file",
+      "sha256": "fe1ffa9e2c02a6d53ed817b72788705c34a3f9b0275c3bb33368c6f1937a77bf",
+      "bytes": 6516
+    },
+    "scripts/agentflow_pathreasoner_server.py": {
+      "kind": "file",
+      "sha256": "eb9df3b35fc21923eb5016a1216334e072e196e8086fe799931bc1eab3ff4224",
+      "bytes": 2488
+    },
+    "scripts/agentflow_pathreasoner_single_runner.py": {
+      "kind": "file",
+      "sha256": "24fc2fb5c01954eb7ee7b8809f9c2f35fe546fa4b3effad442630ae16be48557",
+      "bytes": 9938
+    },
+    "scripts/agentflow_service.py": {
+      "kind": "file",
+      "sha256": "083429f5cf29c3944c363b820a4c229c7ecca0573506eff0f69ed974318b36b3",
+      "bytes": 349
+    },
+    "scripts/audit_agentflow_dual_narrative.py": {
+      "kind": "file",
+      "sha256": "9d69c3d07af6d41ed608b800437bed4f65327d2381cc54a85f2724c98490776d",
+      "bytes": 9261
+    },
+    "scripts/audit_agentflow_fixed_test.py": {
+      "kind": "file",
+      "sha256": "b89aec5b8f38a7f9c3855ad75a4f75840a27b8f00d92fdb50e3ae2d17f8f96e5",
+      "bytes": 21121
+    },
+    "scripts/audit_agentflow_independent.py": {
+      "kind": "file",
+      "sha256": "45344cdd5e76a2a456a2106a93151c203b1944f397b09667c17e19c671a56a45",
+      "bytes": 5821
+    },
+    "scripts/audit_agentflow_neutral_group.py": {
+      "kind": "file",
+      "sha256": "3680f6901e1263893feb78c6ca4b3e2230faa810dd67c687e9fb575146edf031",
+      "bytes": 6372
+    },
+    "scripts/audit_agentflow_observation_context.py": {
+      "kind": "file",
+      "sha256": "fe5b173295e0a2410703ee3f8942fa0e084c9dadc9dec5467f093c5cd1c7385d",
+      "bytes": 13588
+    },
+    "scripts/audit_morphology_assets_vlm.py": {
+      "kind": "file",
+      "sha256": "aab051df13d8e39154c5e6dfe0e836f69000a0d10c724a4b87ca5d77d006171e",
+      "bytes": 10985
+    },
+    "scripts/build_morphology_library.py": {
+      "kind": "file",
+      "sha256": "4e42384f5aeab3a0ab0a056a63e2ab258b2c806fecedbdba51df99850435c8b2",
+      "bytes": 198
+    },
+    "scripts/check_agentflow_audit_browser.py": {
+      "kind": "file",
+      "sha256": "14975bb4b6d2b6fb32361dac36978b90cc73eecf182c4bc23052b89d56489a23",
+      "bytes": 8247
+    },
+    "scripts/chief_model_server.py": {
+      "kind": "file",
+      "sha256": "27a84c081191690d305081b66d49cb09c7d567d8981733c6b138e1f45ff2a18d",
+      "bytes": 42394
+    },
+    "scripts/compare_agentflow_observation_context.py": {
+      "kind": "file",
+      "sha256": "2e17985e3eda6a71a9ded795dc62232f0b670a840623e57f7a3e030f2d144b98",
+      "bytes": 12605
+    },
+    "scripts/conch_roi_server.py": {
+      "kind": "file",
+      "sha256": "c70703adeba074acee94b9221c5b0134932372b703b539573edb97afe32e64bf",
+      "bytes": 18441
+    },
+    "scripts/finish_agentflow_balanced22.py": {
+      "kind": "file",
+      "sha256": "783b4647ad1463b542b4f2a51c6bad7b8a9c358c5e52135125fa5127c4bd8466",
+      "bytes": 6444
+    },
+    "scripts/model_server.py": {
+      "kind": "file",
+      "sha256": "da513bea40c9b50e10459f0749d841c23fa8cceb94d15db5c1c60c6ceee5a8ae",
+      "bytes": 8399
+    },
+    "scripts/preflight_agentflow_fixed_test.py": {
+      "kind": "file",
+      "sha256": "587600a33a6f7a8bac5df4ec04feb0977825a5016bf48301946f1d405d98d4fd",
+      "bytes": 2678
+    },
+    "scripts/prepare_agentflow_fast_execution.py": {
+      "kind": "file",
+      "sha256": "88e949959c923f22f771beb7c11b02082d23f4ae11184879c0846d6f733a5159",
+      "bytes": 8662
+    },
+    "scripts/prepare_agentflow_fixed_test.py": {
+      "kind": "file",
+      "sha256": "9d0c7e82abf5121ec5461ef17c3e21fb25f6995ea25ec9a73d2412e40ee5dec9",
+      "bytes": 6877
+    },
+    "scripts/prepare_agentflow_indexed_version.py": {
+      "kind": "file",
+      "sha256": "2ddb09596a506f34fdec98ec4644e00ddd0150c777c56408327046526f7407b7",
+      "bytes": 7426
+    },
+    "scripts/prepare_agentflow_mucosa.py": {
+      "kind": "file",
+      "sha256": "157b5177a9095296889ef6b29859e2bb553a9053f322301c0afff8af63a75ab9",
+      "bytes": 802
+    },
+    "scripts/recover_agentflow_first3_vlm.py": {
+      "kind": "file",
+      "sha256": "b99bff0b873d739aa707707ea50b90cfe475535b21095f8430f0e7ef135a5879",
+      "bytes": 10272
+    },
+    "scripts/render_agentflow_fixed_test_audit.py": {
+      "kind": "file",
+      "sha256": "bcce5364f44467d3ea1174d63e563c5a77ff746f499a5e8277a3bbd589f16592",
+      "bytes": 40621
+    },
+    "scripts/render_agentflow_real_smoke.py": {
+      "kind": "file",
+      "sha256": "2d74f278619f4e6eeeefcf45dccbd67dad8a3b8e8a511b09cc76de3a30cb170b",
+      "bytes": 42314
+    },
+    "scripts/render_agentflow_vlm_recovery.py": {
+      "kind": "file",
+      "sha256": "d5f095f2dc7240bc4cf57e493501574cff28aa137693486d15f2d8bbc42c1f10",
+      "bytes": 3234
+    },
+    "scripts/replay_agentflow_global_argmax.py": {
+      "kind": "file",
+      "sha256": "43bdb47d98142741d34a0e090a2050e5aecfed7ceee08ea79ff6010d420e77ea",
+      "bytes": 2261
+    },
+    "scripts/replay_agentflow_narrative_validation.py": {
+      "kind": "file",
+      "sha256": "bb2edaa3625e2cde176f31d611b347a4cde52f6d7ca6731ac42da933d8cb39cf",
+      "bytes": 2590
+    },
+    "scripts/replay_agentflow_presence_validation.py": {
+      "kind": "file",
+      "sha256": "59c461c472517820e0e51bb5c1728cc05946816d082b7c86d2c2ecd250e24d73",
+      "bytes": 2361
+    },
+    "scripts/replay_agentflow_probability_fusion.py": {
+      "kind": "file",
+      "sha256": "7a6836faa654e629efd4359d33ea0f0103e5e89b1e8500e11e264421629a664c",
+      "bytes": 3979
+    },
+    "scripts/replay_agentflow_research_output.py": {
+      "kind": "file",
+      "sha256": "7f614f09b08ebbde5f20c740b4903beb5b6a6f633b8f2f6cd6304ad50a4c39b8",
+      "bytes": 2875
+    },
+    "scripts/replay_agentflow_score_fusion.py": {
+      "kind": "file",
+      "sha256": "65dcec45217bbf4df0dbfa4ba1296f5271fef3daaf96bdbfae4ffc4c30ac0809",
+      "bytes": 4257
+    },
+    "scripts/replay_agentflow_stage5_offline.py": {
+      "kind": "file",
+      "sha256": "74d7697172dc56c4a6f4adabed0c61875cb7f7eb3a45aa6c3cb5e167c5eee14d",
+      "bytes": 3681
+    },
+    "scripts/report_agentflow_balanced22.py": {
+      "kind": "file",
+      "sha256": "3c98a6ceb1f4832963dd220662be485595b4cf44761b988a32c12f00154c5be1",
+      "bytes": 20103
+    },
+    "scripts/report_agentflow_real_smoke.py": {
+      "kind": "file",
+      "sha256": "5e169cc4c5114d6083be1df1b46d67774cad88f653910887f05b052f9a1ce3ee",
+      "bytes": 4452
+    },
+    "scripts/retest_agentflow_c05_single_scale.py": {
+      "kind": "file",
+      "sha256": "e36c4379602628b1defa6ebe28965e363cd988e5c1a330fd4bbb0e21c312a672",
+      "bytes": 11393
+    },
+    "scripts/retest_agentflow_chief_thinking_disabled.py": {
+      "kind": "file",
+      "sha256": "b8943b3b2156b3a0188a16509e7c1d77358dcb05b923761e4a2bbd2bb6e4a03e",
+      "bytes": 8881
+    },
+    "scripts/retest_agentflow_independent.py": {
+      "kind": "file",
+      "sha256": "80589a62d462d81c4a0592b9f78a311aa4ee95f8c6fccaec9dee9f5e68395a10",
+      "bytes": 10219
+    },
+    "scripts/retest_agentflow_narrative.py": {
+      "kind": "file",
+      "sha256": "f72f9b38e9f4e5c0fc27f9bb9fb9a198019e0ee507e06e98cca20d1eff952aa0",
+      "bytes": 7352
+    },
+    "scripts/retest_agentflow_neutral_group.py": {
+      "kind": "file",
+      "sha256": "f6deed321e79162cd664b8dba9b027d4b168f578d78abff34999eccdd80178e9",
+      "bytes": 11205
+    },
+    "scripts/revalidate_agentflow_independent.py": {
+      "kind": "file",
+      "sha256": "2ed1f0813786bf2c682812d5edca9f07a249bdc8e82b3e5ef9b5faf9e4493a3f",
+      "bytes": 4551
+    },
+    "scripts/run_agentflow_balanced22.py": {
+      "kind": "file",
+      "sha256": "db456db6dd66ddcf8233b6ee8abb83c127419cfdd56900158aa8975b20075372",
+      "bytes": 8924
+    },
+    "scripts/run_agentflow_ci.py": {
+      "kind": "file",
+      "sha256": "2ef61a3bb66db1a4d7e8dff1d49bad266d45d0f47149fac26dcae52b39f2469c",
+      "bytes": 5907
+    },
+    "scripts/run_agentflow_dual_narrative.py": {
+      "kind": "file",
+      "sha256": "6befeed59a3789daadd2971a17ba77e18a560f7de5191351ed09d2263acaf3aa",
+      "bytes": 18520
+    },
+    "scripts/run_agentflow_first10.py": {
+      "kind": "file",
+      "sha256": "c8010e9bf77c6f828afe3319a3619c0f8f87a6478925a9096be602feba9a6827",
+      "bytes": 9569
+    },
+    "scripts/run_agentflow_first10_indexed.py": {
+      "kind": "file",
+      "sha256": "70b2e4fd52c8327e5b73ef15766cf2dd30274eaca47965d615e408dcea7bf0c8",
+      "bytes": 1859
+    },
+    "scripts/run_agentflow_fixed_test.py": {
+      "kind": "file",
+      "sha256": "f979bbb2cc8cc024e506424157e543508a6ecfe657987fe262ef45744cb25406",
+      "bytes": 36594
+    },
+    "scripts/run_agentflow_fixed_test_indexed.py": {
+      "kind": "file",
+      "sha256": "ba0f8d1c57caf68a2cc550d729ce9260438e7876e0ecfa6b58d613abd3602739",
+      "bytes": 5123
+    },
+    "scripts/run_agentflow_pathreasoner_service.py": {
+      "kind": "file",
+      "sha256": "24c1ac22c5452bf5355414d647b69a57db24b2e885c5367d965da275cccb623f",
+      "bytes": 1882
+    },
+    "scripts/run_agentflow_real_smoke.py": {
+      "kind": "file",
+      "sha256": "11fa990285a537d88d547659bc8b9023636a719833c039670509e1fb01dbf108",
+      "bytes": 23499
+    },
+    "scripts/run_agentflow_resident_first10.py": {
+      "kind": "file",
+      "sha256": "db16e64d0445a32ee19861cdd4b9ad1808748ad8d75171ae686dd02774f01847",
+      "bytes": 2315
+    },
+    "scripts/run_agentflow_v1.py": {
+      "kind": "file",
+      "sha256": "847f28ae69f4e56237e228ba524e690e7b9dd80f36563ece891a1a128b11f6fa",
+      "bytes": 9039
+    },
+    "scripts/run_agentflow_v2.py": {
+      "kind": "file",
+      "sha256": "c2a678eecfca5f9a1394129f6d6d230d51ab406b2a40e54f40aa12ed8d4206d3",
+      "bytes": 400
+    },
+    "scripts/run_differential_planning.py": {
+      "kind": "file",
+      "sha256": "ae90f048c8946ca2042020f05fe96ea1a3160f8fe3088b22902058758463cbd9",
+      "bytes": 3566
+    },
+    "scripts/run_hypothesis_initialization.py": {
+      "kind": "file",
+      "sha256": "66a70b1ac4de6c6904a954cd757b032ac16278fd3971aabc974475d28915cdd3",
+      "bytes": 3498
+    },
+    "scripts/run_mucosa_extractor.py": {
+      "kind": "file",
+      "sha256": "acbb54150d026846ab70a6e1b47a5f98e87fcefc127f362987edcc13180afc4f",
+      "bytes": 4419
+    },
+    "scripts/run_mucosal_architecture_experiment.py": {
+      "kind": "file",
+      "sha256": "97c8fcc2b3367353f16929583547829ee34f7b1ea268d3804e4a304336767f20",
+      "bytes": 24047
+    },
+    "scripts/sample_agentflow_resources.py": {
+      "kind": "file",
+      "sha256": "614d66a04526e3ad9b84a8bf0d1dba19e8c1e11f761a1c98f06cc9c49c3fb160",
+      "bytes": 1416
+    },
+    "scripts/score_agentflow_fixed_test.py": {
+      "kind": "file",
+      "sha256": "13b936c72a92be5cedab38fa69665c9c0adc112db563da23b3b4ae09027ec528",
+      "bytes": 10388
+    },
+    "scripts/screen_morphology_assets.py": {
+      "kind": "file",
+      "sha256": "c2779dc38c2e2769e6dfd4e3e0938f58a580d406a380271c390773405487c780",
+      "bytes": 1298
+    },
+    "scripts/serve_agentflow_real_smoke.py": {
+      "kind": "file",
+      "sha256": "9bfe467f005482b98f0d8c222d926ca77f2e50bd3999bd520aa513d617b61283",
+      "bytes": 1846
+    },
+    "scripts/uni_prismnet_roi_server.py": {
+      "kind": "file",
+      "sha256": "3bbfdc2eb92173dbfb26fd37e81a8b31a454892cae0bb5bf09ce7bd974e17a02",
+      "bytes": 11136
+    },
+    "scripts/verify_dsmil_pretrained.py": {
+      "kind": "file",
+      "sha256": "4cac2a63644097eb07df63e229abdac77bb2c822f705859d69e5b656fb9b2e90",
+      "bytes": 3008
+    },
+    "src/adenoma_agent/__init__.py": {
+      "kind": "file",
+      "sha256": "bf208e97b484cc8c86f2c10cc3a72f63941269e2ce2bd80987f1fbc1bf64f6a7",
+      "bytes": 56
+    },
+    "src/adenoma_agent/adapters/__init__.py": {
+      "kind": "file",
+      "sha256": "882167c8044e90cde4f27b3253f7b4da383ac82aa93846e401ec66cd205ab087",
+      "bytes": 61
+    },
+    "src/adenoma_agent/adapters/clam_coords.py": {
+      "kind": "file",
+      "sha256": "4ad422c12df697e7397aaf23f8c238ad5445dd87bc06ce9286ae27920050abae",
+      "bytes": 845
+    },
+    "src/adenoma_agent/adapters/cropper.py": {
+      "kind": "file",
+      "sha256": "fb1b19e74b5e92fa523680a79b72df57d3bb96e792b60402824c1fd7a9253e93",
+      "bytes": 1516
+    },
+    "src/adenoma_agent/adapters/manifest.py": {
+      "kind": "file",
+      "sha256": "0344c078385e064a19203aaed17554a3b260d2e0c9eafb97277a1c440c44bb7a",
+      "bytes": 4363
+    },
+    "src/adenoma_agent/adapters/patch_export.py": {
+      "kind": "file",
+      "sha256": "c3882c1412343662629a8d9b84b331aaa5605fc361431d044877d934015d9c5b",
+      "bytes": 891
+    },
+    "src/adenoma_agent/adapters/route_c.py": {
+      "kind": "file",
+      "sha256": "b588a3f8427d37542ad7ad9b187bb4ff59f8ae7165e04dea49db7be56e0f0094",
+      "bytes": 4954
+    },
+    "src/adenoma_agent/adapters/thumbnail_grid.py": {
+      "kind": "file",
+      "sha256": "f7d951fe8b46c74fe5cba9bc907b0a6c02b0392ee05f895b64b53ddc00d363e8",
+      "bytes": 8217
+    },
+    "src/adenoma_agent/agentflow/__init__.py": {
+      "kind": "file",
+      "sha256": "86e5c64136d886caea3472405fa3dafaac7880474cf340e04cbc4fd214176dd5",
+      "bytes": 7160
+    },
+    "src/adenoma_agent/agentflow/__init__.pyc": {
+      "kind": "file",
+      "sha256": "b953363e6896a627872c564d9480e0eb4d58bcfc1e42745d1dfc8524f694b98f",
+      "bytes": 7226
+    },
+    "src/adenoma_agent/agentflow/architecture_runtime.py": {
+      "kind": "file",
+      "sha256": "dbcf91c013a6f7a03d98cf6fc9660000baaa2bfe9baa324e5fdd01268440c6dc",
+      "bytes": 204
+    },
+    "src/adenoma_agent/agentflow/architecture_runtime.pyc": {
+      "kind": "file",
+      "sha256": "5eebeec4e8fb33ccec81f744bc8bfa19d933d516541cca1a82705920d472f883",
+      "bytes": 407
+    },
+    "src/adenoma_agent/agentflow/benchmark/A001_stage2_output_pretty.json": {
+      "kind": "file",
+      "sha256": "fd18757198a18b390c2f74d056fc231667eee8fb31e46a779cc487b05a36167a",
+      "bytes": 10136
+    },
+    "src/adenoma_agent/agentflow/benchmark/benchmark_A_controlled_top3_v1.csv": {
+      "kind": "file",
+      "sha256": "ac08a1b6648ee0db19f569ad3a303e99bb220f80b3b241a0aaac57929baa65fa",
+      "bytes": 14960
+    },
+    "src/adenoma_agent/agentflow/benchmark/benchmark_A_controlled_top3_v1_deepseek_flash_newrefs_stage2_raw.jsonl": {
+      "kind": "file",
+      "sha256": "e0861567aaeb598f7673ceeeb62ff5d5b8b35809835068eccf817da64521af9e",
+      "bytes": 2552373
+    },
+    "src/adenoma_agent/agentflow/benchmark/benchmark_A_controlled_top3_v1_deepseek_flash_newrefs_stage2_results.csv": {
+      "kind": "file",
+      "sha256": "21cf605de1d5a148e45abde2424497f3c5c42cf500f82a651532c9fbf6befd96",
+      "bytes": 1321433
+    },
+    "src/adenoma_agent/agentflow/benchmark/benchmark_A_controlled_top3_v1_deepseek_flash_newrefs_stage2_summary.md": {
+      "kind": "file",
+      "sha256": "4045eaaf6b95095ac5105ca146d69330e3ac9968c8cf9eb835ce7692fedfc344",
+      "bytes": 2554
+    },
+    "src/adenoma_agent/agentflow/benchmark/benchmark_A_controlled_top3_v1_deepseek_flash_nonthinking_stage2_evaluation.md": {
+      "kind": "file",
+      "sha256": "b8f150cad9b0615cf01c8004b2dfd6b7924585d4f6e0109745340da2deadaec9",
+      "bytes": 3161
+    },
+    "src/adenoma_agent/agentflow/benchmark/benchmark_A_controlled_top3_v1_deepseek_flash_nonthinking_stage2_raw.jsonl": {
+      "kind": "file",
+      "sha256": "a7582eb4c6bd7b45f8f5dfb024e97018ed594bec56d7cfc53e43ab2fb3a871bf",
+      "bytes": 2399033
+    },
+    "src/adenoma_agent/agentflow/benchmark/benchmark_A_controlled_top3_v1_deepseek_flash_nonthinking_stage2_results.csv": {
+      "kind": "file",
+      "sha256": "84a7052f5dc8a26afdb4e678eedffd41a551ad2038eb8460dda35b8f4ca11b78",
+      "bytes": 1232998
+    },
+    "src/adenoma_agent/agentflow/benchmark/benchmark_A_controlled_top3_v1_deepseek_flash_nonthinking_stage2_score_summary.json": {
+      "kind": "file",
+      "sha256": "89897f478ae5cc9e5c162688a1ff8f04c1a4fc58640ec6c0ea7fdb5c3c22749b",
+      "bytes": 774
+    },
+    "src/adenoma_agent/agentflow/benchmark/benchmark_A_controlled_top3_v1_deepseek_flash_nonthinking_stage2_scored.csv": {
+      "kind": "file",
+      "sha256": "7fc5550e41500896ce130fd584a8695271eabf78fc78cc3f960eda52b31a5fea",
+      "bytes": 1245415
+    },
+    "src/adenoma_agent/agentflow/benchmark/benchmark_A_controlled_top3_v1_deepseek_flash_nonthinking_stage2_summary.md": {
+      "kind": "file",
+      "sha256": "c2de3ddb23c539f9f09964044ecae7c57d1beea7c6958b9988568d8e48cee464",
+      "bytes": 1687
+    },
+    "src/adenoma_agent/agentflow/benchmark/benchmark_A_controlled_top3_v1_stage2_raw.jsonl": {
+      "kind": "file",
+      "sha256": "531787c2c189819d9e57f67ee8be89631d95e3c20d3285c8b6d4e2241ed829f7",
+      "bytes": 2036918
+    },
+    "src/adenoma_agent/agentflow/benchmark/benchmark_A_controlled_top3_v1_stage2_results.csv": {
+      "kind": "file",
+      "sha256": "9bbc2baf64f64aeeb2e4722afb0fdc280e85480cd3de3e5ec79499c52e89c12b",
+      "bytes": 1067587
+    },
+    "src/adenoma_agent/agentflow/benchmark/benchmark_A_controlled_top3_v1_stage2_summary.md": {
+      "kind": "file",
+      "sha256": "04f519f88cfd84a419f1750197b280b39c8ed97028e7a06929fd191a66732731",
+      "bytes": 3794
+    },
+    "src/adenoma_agent/agentflow/benchmark/benchmark_A_stage2_scoring_rubric.md": {
+      "kind": "file",
+      "sha256": "52b6600819bcafdfcbdec2075eadfd1c07479996b1595843eae246765ba37394",
+      "bytes": 10765
+    },
+    "src/adenoma_agent/agentflow/chief.py": {
+      "kind": "file",
+      "sha256": "a4de71d0d0e039524457600642c64db340a23ab52f137a9994fda63c314ed8bb",
+      "bytes": 23317
+    },
+    "src/adenoma_agent/agentflow/chief.pyc": {
+      "kind": "file",
+      "sha256": "71f9829d92b0867cc504b821fd2476e7d3d5a433ebdb27cd26d902e4f4ce1bd2",
+      "bytes": 8236
+    },
+    "src/adenoma_agent/agentflow/contracts/__init__.py": {
+      "kind": "file",
+      "sha256": "dfce51b9759d42f575c27b30f0f90b980940ad2509a10299c0ecbd4d90324866",
+      "bytes": 1377
+    },
+    "src/adenoma_agent/agentflow/contracts/__init__.pyc": {
+      "kind": "file",
+      "sha256": "0ad198aeaebb48cedd2a13c365482831c53fb553ed2f22339b8df132340b3b98",
+      "bytes": 1946
+    },
+    "src/adenoma_agent/agentflow/contracts/decision.py": {
+      "kind": "file",
+      "sha256": "67d35300c9f9d03ef8596f1352265b60ad6298d685e74f57ddea6f08ed5a1be5",
+      "bytes": 2810
+    },
+    "src/adenoma_agent/agentflow/contracts/domain.py": {
+      "kind": "file",
+      "sha256": "47be607b863f28d533e473baefee840a89e014be283d1091b5d36a65ca2f5e4d",
+      "bytes": 35798
+    },
+    "src/adenoma_agent/agentflow/contracts/dysplasia_planning.py": {
+      "kind": "file",
+      "sha256": "03e5906f9cd9feb15bb784c6eefe9f70569c5c92c9d9886d398b3c092e9b9f8b",
+      "bytes": 1986
+    },
+    "src/adenoma_agent/agentflow/contracts/dysplasia_planning.pyc": {
+      "kind": "file",
+      "sha256": "b08b7489f3acd0ea452fcef8745e0f7113a12519051951b4bb9435bd3c8cc69c",
+      "bytes": 2668
+    },
+    "src/adenoma_agent/agentflow/contracts/evidence_groups.py": {
+      "kind": "file",
+      "sha256": "f0019c4efff079efdf25ceae92bb1a267630d85f7f218b2d9a3a011cb5ff1a63",
+      "bytes": 1636
+    },
+    "src/adenoma_agent/agentflow/contracts/evidence_groups.pyc": {
+      "kind": "file",
+      "sha256": "75bd65c7b783ede4c1630bc932fba1cf6ad05d2f9b6faa5afa6f1a49fd54d731",
+      "bytes": 1628
+    },
+    "src/adenoma_agent/agentflow/contracts/independent.py": {
+      "kind": "file",
+      "sha256": "2dc2c4e926add6a4469552620c149aa9e10e220bf7af687d1c20ab3ce48d44e0",
+      "bytes": 1801
+    },
+    "src/adenoma_agent/agentflow/contracts/json_io.py": {
+      "kind": "file",
+      "sha256": "0e76f6282ee0e50a400e9dbc24e9ee6226560abb89c2c90fdb4044a94858fd1d",
+      "bytes": 464
+    },
+    "src/adenoma_agent/agentflow/contracts/json_io.pyc": {
+      "kind": "file",
+      "sha256": "d0a9c6b2f39ccf4c6765bb1211a8d3b7e693eada548eaf7ea30aba2f35396489",
+      "bytes": 955
+    },
+    "src/adenoma_agent/agentflow/contracts/magnification.py": {
+      "kind": "file",
+      "sha256": "cf036cf155a22dfd8f8662fba6b93b4af2a12c0f0ad3d6fd8ab501eb16b0e24d",
+      "bytes": 548
+    },
+    "src/adenoma_agent/agentflow/contracts/magnification.pyc": {
+      "kind": "file",
+      "sha256": "9e3a8d4c9fa1fc89f908733219d0173ad4efbee74937fc5a5167422f834e3c77",
+      "bytes": 902
+    },
+    "src/adenoma_agent/agentflow/contracts/neutral.py": {
+      "kind": "file",
+      "sha256": "9c16bb48976ed090dc7c0126e836bfe56a54baf78258cd17f840aad3a7e0cc5c",
+      "bytes": 856
+    },
+    "src/adenoma_agent/agentflow/contracts/observation_context.py": {
+      "kind": "file",
+      "sha256": "ad79d26ecfb57772d41bfe3f8e22b15985ffb8edbd59cba6d0d19ee5da16a7f4",
+      "bytes": 5081
+    },
+    "src/adenoma_agent/agentflow/contracts/pipeline.py": {
+      "kind": "file",
+      "sha256": "03d3aadf317816204388794a09cb82179d11e344fdbc58b72fa494dbed323bc5",
+      "bytes": 921
+    },
+    "src/adenoma_agent/agentflow/contracts/pipeline.pyc": {
+      "kind": "file",
+      "sha256": "e2f03020738272c4a85ec1e4691a5b3955c97764082b712553b8848d870547ee",
+      "bytes": 1107
+    },
+    "src/adenoma_agent/agentflow/contracts/stages.py": {
+      "kind": "file",
+      "sha256": "45a3f32aff4d367e9dff2ee41068134b851f43f26b89955ada3160f9882e31e3",
+      "bytes": 14644
+    },
+    "src/adenoma_agent/agentflow/contracts/state.py": {
+      "kind": "file",
+      "sha256": "8c841bf512f563f5db8ffaefd5c717cc9bf16e15b498014f4f50662451fd41ab",
+      "bytes": 26999
+    },
+    "src/adenoma_agent/agentflow/contracts/tasks.py": {
+      "kind": "file",
+      "sha256": "290bafb85db24280fe2e22b89edc3a3e3842d04412e5e3b332b7049f5d89b9c6",
+      "bytes": 8799
+    },
+    "src/adenoma_agent/agentflow/contracts/validation.py": {
+      "kind": "file",
+      "sha256": "4146aa815ed91bc261a358de697ec8c112a5be9ca7508885f2480516b85fa0df",
+      "bytes": 1311
+    },
+    "src/adenoma_agent/agentflow/contracts/validation.pyc": {
+      "kind": "file",
+      "sha256": "e1415b2b6aed04d20176583d3be5fca5d92f810992142d327fe04e7b659b4da3",
+      "bytes": 1975
+    },
+    "src/adenoma_agent/agentflow/dsmil.py": {
+      "kind": "file",
+      "sha256": "0701b3601fe061c05403253fc7273abfe5eeb9f7c33cab59a0c5be31aa6b8127",
+      "bytes": 207
+    },
+    "src/adenoma_agent/agentflow/dsmil.pyc": {
+      "kind": "file",
+      "sha256": "c73a97275ed6a5fb0e8b33526df3433f59bd11a085b0604b761dcddeefae2257",
+      "bytes": 395
+    },
+    "src/adenoma_agent/agentflow/dysplasia.py": {
+      "kind": "file",
+      "sha256": "3fb72a4ec14e133f9f939e49cc6be4ac949c9ea148f890ba8e459fef0788f305",
+      "bytes": 1904
+    },
+    "src/adenoma_agent/agentflow/dysplasia.pyc": {
+      "kind": "file",
+      "sha256": "2454b5a4254e0bdfde0a2ba9c673453b41265407d423054e8fcae707f9a2a1f7",
+      "bytes": 1677
+    },
+    "src/adenoma_agent/agentflow/evidence.py": {
+      "kind": "file",
+      "sha256": "20a5cbf6674d6abd5b11f2c60390fbe8f4460a94b32f2ec81d7338ae9a38e1f9",
+      "bytes": 206
+    },
+    "src/adenoma_agent/agentflow/evidence.pyc": {
+      "kind": "file",
+      "sha256": "3565c1f6c917f6057f431933fdf92e6add40f579b22f1245318484b97822cd79",
+      "bytes": 397
+    },
+    "src/adenoma_agent/agentflow/hypothesis_initializer.py": {
+      "kind": "file",
+      "sha256": "aca1a04a099c2d58def9c7fee75f0a8952f10b5e4e38b96b7052835c9b0d8a60",
+      "bytes": 213
+    },
+    "src/adenoma_agent/agentflow/hypothesis_initializer.pyc": {
+      "kind": "file",
+      "sha256": "6e299f31116bb49a7a67895857ead08754ff1d43bb31bf2c4ba2aa904ce8c15e",
+      "bytes": 418
+    },
+    "src/adenoma_agent/agentflow/knowledge.py": {
+      "kind": "file",
+      "sha256": "5350416639c85c3b13e81ddc14f9be3d635f50a26e0f761eee09102a5afad18c",
+      "bytes": 45568
+    },
+    "src/adenoma_agent/agentflow/ledger.py": {
+      "kind": "file",
+      "sha256": "084cd14e7da682531e452b0c39063402b8f662902ce17b0d4f67fe7cb9f47008",
+      "bytes": 191
+    },
+    "src/adenoma_agent/agentflow/ledger.pyc": {
+      "kind": "file",
+      "sha256": "f1307d7c09db5678e46f01201ca9d23c6fab6fbf0ad4746cd573f8305e0d9312",
+      "bytes": 380
+    },
+    "src/adenoma_agent/agentflow/legacy/__init__.py": {
+      "kind": "file",
+      "sha256": "166d939c76a5c4a7974ceff3183c1b721a6f02656d4d54b9fac725af7d6a86b2",
+      "bytes": 37
+    },
+    "src/adenoma_agent/agentflow/legacy/__init__.pyc": {
+      "kind": "file",
+      "sha256": "f488d85b1ec050129612ebc25ddd59ed3b63c9d71558e0636e2600ad5f0adbd4",
+      "bytes": 186
+    },
+    "src/adenoma_agent/agentflow/legacy/architecture_runtime.py": {
+      "kind": "file",
+      "sha256": "301514adc076d6d9ee4f0e90b0fc8ad5bf2890106f5fd25092bd965721726e8f",
+      "bytes": 7252
+    },
+    "src/adenoma_agent/agentflow/legacy/architecture_runtime.pyc": {
+      "kind": "file",
+      "sha256": "5be8a2bbc51f8d6dd41db0b0890a57dc8e9003330a0b4dafdaf609b330fcffd2",
+      "bytes": 8063
+    },
+    "src/adenoma_agent/agentflow/legacy/orchestrator.py": {
+      "kind": "file",
+      "sha256": "11609b132996b0a45790aac1a9dd5fe3562d8bbb10cc874729725551289c2e8a",
+      "bytes": 44582
+    },
+    "src/adenoma_agent/agentflow/legacy/planner.py": {
+      "kind": "file",
+      "sha256": "982ab2f51cf11af448a96503dcd61ecfa49b6ea88a289bd2ce08a1c2b7ea4001",
+      "bytes": 47902
+    },
+    "src/adenoma_agent/agentflow/legacy/planner.pyc": {
+      "kind": "file",
+      "sha256": "dc735d97c8957ac267a4dfcacf8c08a495c29f5aa903c5b9b7fa0496b45718c5",
+      "bytes": 33473
+    },
+    "src/adenoma_agent/agentflow/legacy/spatial.py": {
+      "kind": "file",
+      "sha256": "1e076914b8e0c82ce0fd2f57a5e92846db22607b90d844496d888ed1564edf27",
+      "bytes": 26410
+    },
+    "src/adenoma_agent/agentflow/legacy/spatial.pyc": {
+      "kind": "file",
+      "sha256": "4e5e4307cf9a899c6db5cfd16fa59137f4cb76f3f0ad04ed0dc2435c7350e8a9",
+      "bytes": 24399
+    },
+    "src/adenoma_agent/agentflow/legacy/wsi_runtime.py": {
+      "kind": "file",
+      "sha256": "3ad260d6fb49b54bff2f6c7ff28580ec8e16eec33ed90dd783256fb5efea9acc",
+      "bytes": 14441
+    },
+    "src/adenoma_agent/agentflow/legacy_planner.py": {
+      "kind": "file",
+      "sha256": "0ee5c3ce5507b7727bbfc911348129277eb8bc36ff78df177f6aa3d20ef72c14",
+      "bytes": 191
+    },
+    "src/adenoma_agent/agentflow/legacy_planner.pyc": {
+      "kind": "file",
+      "sha256": "1e43df7e064f518d7c7c94f80b7e0a1d527f01d20e6013ce00e2163f474f910a",
+      "bytes": 388
+    },
+    "src/adenoma_agent/agentflow/mucosa_bridge.py": {
+      "kind": "file",
+      "sha256": "1b5fe988f7b822c32fb7946edd5adb7663624387077172e37a70d723f9d5b0e3",
+      "bytes": 191
+    },
+    "src/adenoma_agent/agentflow/mucosa_bridge.pyc": {
+      "kind": "file",
+      "sha256": "9b856eef3e9fc500c60c16f5d0bafa0bebaf3af604d4f3f1fa2a5c7ddb084671",
+      "bytes": 387
+    },
+    "src/adenoma_agent/agentflow/orchestrator.py": {
+      "kind": "file",
+      "sha256": "d8d5b6e64dc5563946a5dc90eeae22896140972d74722e1352630e075e9368ca",
+      "bytes": 196
+    },
+    "src/adenoma_agent/agentflow/orchestrator.pyc": {
+      "kind": "file",
+      "sha256": "c89ac1093ecefe3ce4d9c4b99cd554c32f44fc37d990c28ff60aa2ef427ca48b",
+      "bytes": 391
+    },
+    "src/adenoma_agent/agentflow/orchestrator_v2.py": {
+      "kind": "file",
+      "sha256": "b395ad651d772a1f466d085f97ffba699608b481328ca0fe3eed9639deadea4c",
+      "bytes": 197
+    },
+    "src/adenoma_agent/agentflow/orchestrator_v2.pyc": {
+      "kind": "file",
+      "sha256": "06b2a36a47e951f5f310bd7449f1f5d70665316d8c568ce3626a9fc2943f60d6",
+      "bytes": 395
+    },
+    "src/adenoma_agent/agentflow/planner.py": {
+      "kind": "file",
+      "sha256": "d7b77f2770c2115ba22c788bba59402b548f98201ca03e6815d65bba147a6c7b",
+      "bytes": 2152
+    },
+    "src/adenoma_agent/agentflow/planner.pyc": {
+      "kind": "file",
+      "sha256": "64691fec65dc7bf3c7ea1e9be483491588e3ca91928b85397b3e1068bafdba98",
+      "bytes": 1719
+    },
+    "src/adenoma_agent/agentflow/planning_generation.py": {
+      "kind": "file",
+      "sha256": "3f48a5da52c4ab4e2502b5fe295c2b90d8185997cb0f86bb163153258cfe00e2",
+      "bytes": 4173
+    },
+    "src/adenoma_agent/agentflow/planning_transport.py": {
+      "kind": "file",
+      "sha256": "85a57cc40edcb0c407054b4f471b958e33f451c9caa31cf8812122d5aaea878d",
+      "bytes": 209
+    },
+    "src/adenoma_agent/agentflow/planning_transport.pyc": {
+      "kind": "file",
+      "sha256": "f5c684e251e66dc255606c4cb1985676b717d3ce49fdd2be60230c23d9c0c6d6",
+      "bytes": 410
+    },
+    "src/adenoma_agent/agentflow/reviewer.py": {
+      "kind": "file",
+      "sha256": "2a93f586eb025357be5c0a3ed048dafedf86f1b8d2764151b97bc767a0d66083",
+      "bytes": 1031
+    },
+    "src/adenoma_agent/agentflow/reviewer.pyc": {
+      "kind": "file",
+      "sha256": "f16d69bae4ef7651877edd371b50c55acffe75dc7678a2e7c2df8aa029069de1",
+      "bytes": 1137
+    },
+    "src/adenoma_agent/agentflow/roi_candidates.py": {
+      "kind": "file",
+      "sha256": "d6e01200bb4aad27f10fe70e8ec9d42b64ddadfb8027439fce8f4bea9734998a",
+      "bytes": 211
+    },
+    "src/adenoma_agent/agentflow/roi_candidates.pyc": {
+      "kind": "file",
+      "sha256": "bb121d314832129b1ad4c40529ac6fb5129b20d5c55fe208ce7a541780c1e47e",
+      "bytes": 408
+    },
+    "src/adenoma_agent/agentflow/runtime/__init__.py": {
+      "kind": "file",
+      "sha256": "ed1724cbc9c029c8718f048526a79a45107da57e9fc69d8448a4dbd8849f7714",
+      "bytes": 38
+    },
+    "src/adenoma_agent/agentflow/runtime/__init__.pyc": {
+      "kind": "file",
+      "sha256": "6bb66d1b58f35d179d9f3fe4c6b9e15a2749030083b5a869051a496fa9cec1d1",
+      "bytes": 188
+    },
+    "src/adenoma_agent/agentflow/runtime/bootstrap.py": {
+      "kind": "file",
+      "sha256": "906fed4aae71cc18f3190a49f4b140ed371d41b361e18cd0bae3c42f0e4fa495",
+      "bytes": 26425
+    },
+    "src/adenoma_agent/agentflow/runtime/bootstrap.pyc": {
+      "kind": "file",
+      "sha256": "ee785f615835dff2a79fa77076c37b1e858a62c21e50a96b1db44928632d39a8",
+      "bytes": 16801
+    },
+    "src/adenoma_agent/agentflow/runtime/factory.py": {
+      "kind": "file",
+      "sha256": "fc5a507a0bf295cb4e9fcf9a01f9c94ab846927b99d0501eca00f5115605838f",
+      "bytes": 20166
+    },
+    "src/adenoma_agent/agentflow/runtime/inputs.py": {
+      "kind": "file",
+      "sha256": "7c5484fa3a20dd6f595a272e11e2826d0c94738c28c6c2737ee5792ef2096ab9",
+      "bytes": 4264
+    },
+    "src/adenoma_agent/agentflow/runtime/inputs.pyc": {
+      "kind": "file",
+      "sha256": "712b14af29a1435b75a28e1e02a8adebcbd4a8c29ff834aed9aaf3cabda5dd49",
+      "bytes": 4478
+    },
+    "src/adenoma_agent/agentflow/runtime/orchestrator.py": {
+      "kind": "file",
+      "sha256": "aeb9e93b8bedab62b4fd41fc29a34a1f19c59fe40b690b29c555d496ec4cd5fa",
+      "bytes": 110064
+    },
+    "src/adenoma_agent/agentflow/runtime/orchestrator.pyc": {
+      "kind": "file",
+      "sha256": "7aea5e53cf7b9d2d6e35cfbb462700ccef0452298ce268ec9f6bbfadb37a37fd",
+      "bytes": 41449
+    },
+    "src/adenoma_agent/agentflow/runtime/service.py": {
+      "kind": "file",
+      "sha256": "f43c89211d444f7ba56810532e860c27842ab570e7e3a8b187f723310f79d7cf",
+      "bytes": 24643
+    },
+    "src/adenoma_agent/agentflow/runtime/tasks.py": {
+      "kind": "file",
+      "sha256": "803990f1b0c0650829e63c974834a5321202d15dd2334bf2ccac4d2642714b6e",
+      "bytes": 9253
+    },
+    "src/adenoma_agent/agentflow/schema_validation.py": {
+      "kind": "file",
+      "sha256": "0d4a4e7d609da6b9793bf170d706e449e100166c5e47201e10e3e521272cc398",
+      "bytes": 213
+    },
+    "src/adenoma_agent/agentflow/schema_validation.pyc": {
+      "kind": "file",
+      "sha256": "04bf2d7d4d6e20168cbd33c0477c652b3475267f3f8386c3405e2b9cad63974f",
+      "bytes": 413
+    },
+    "src/adenoma_agent/agentflow/spatial.py": {
+      "kind": "file",
+      "sha256": "efa909d30a9d48769691586364db59116b90f0d417b842cce08fe0eeae297f5f",
+      "bytes": 191
+    },
+    "src/adenoma_agent/agentflow/spatial.pyc": {
+      "kind": "file",
+      "sha256": "098377f76422a230927e761989dbd9bcf451c157ece3a0c24b6263af8028f8da",
+      "bytes": 381
+    },
+    "src/adenoma_agent/agentflow/stages/__init__.py": {
+      "kind": "file",
+      "sha256": "f79040f575e499e1f97f2d730374f182ffe716bcc1229d6412ed57d7441f402c",
+      "bytes": 37
+    },
+    "src/adenoma_agent/agentflow/stages/__init__.pyc": {
+      "kind": "file",
+      "sha256": "fea11cdd342443b2cd5babc232e0d0d2820d71d260950b73254a67c5fcfebc28",
+      "bytes": 186
+    },
+    "src/adenoma_agent/agentflow/stages/stage0_preprocessing/__init__.py": {
+      "kind": "file",
+      "sha256": "2af52e76d22e76d2e02f5b6b9f7e64082d457bdfcaae27c172f5f593a0e811bc",
+      "bytes": 66
+    },
+    "src/adenoma_agent/agentflow/stages/stage0_preprocessing/__init__.pyc": {
+      "kind": "file",
+      "sha256": "69048518a166b8df8290224aeb49f8baac56b543a58fce54eabaa8dc1bc7e1f9",
+      "bytes": 236
+    },
+    "src/adenoma_agent/agentflow/stages/stage0_preprocessing/pipeline.py": {
+      "kind": "file",
+      "sha256": "1830b0bc2960d2017fa023755a2f5f8cc2d02c0e6c1705edaa526fb34c45d2de",
+      "bytes": 15599
+    },
+    "src/adenoma_agent/agentflow/stages/stage0_preprocessing/serial_sections.py": {
+      "kind": "file",
+      "sha256": "428ca41b82c3ed1418e19f76d106f7d1bb48d06a72bc075d1151504e85e05e75",
+      "bytes": 13387
+    },
+    "src/adenoma_agent/agentflow/stages/stage0_preprocessing/transport.py": {
+      "kind": "file",
+      "sha256": "edcdb28012de27c03a8edc1d481f5016178616f288f0893f3677fd693a5f033b",
+      "bytes": 8635
+    },
+    "src/adenoma_agent/agentflow/stages/stage1_hypothesis/__init__.py": {
+      "kind": "file",
+      "sha256": "f444cbc7a6f6815cd021cbe55478fc246c9a963951f25cd2188085013369ee5e",
+      "bytes": 264
+    },
+    "src/adenoma_agent/agentflow/stages/stage1_hypothesis/__init__.pyc": {
+      "kind": "file",
+      "sha256": "0f7f95db39b22c218168bfe0070b550299b511a7552008ff82face95a5fb5a1c",
+      "bytes": 542
+    },
+    "src/adenoma_agent/agentflow/stages/stage1_hypothesis/base.py": {
+      "kind": "file",
+      "sha256": "251172d4add2d3544d8000d130005105b08be1fef59c6ab1c9ac12265afc81c5",
+      "bytes": 613
+    },
+    "src/adenoma_agent/agentflow/stages/stage1_hypothesis/dsmil.py": {
+      "kind": "file",
+      "sha256": "cb008b6cc3dfde69bcc118f33c77cb7fa3ab7e2086de6b60a898e79b175af796",
+      "bytes": 68164
+    },
+    "src/adenoma_agent/agentflow/stages/stage1_hypothesis/early_exit.py": {
+      "kind": "file",
+      "sha256": "720cf74d5ddcee41f0d211e65abebddfde2a24a25df167dd33c37926614c0d83",
+      "bytes": 7753
+    },
+    "src/adenoma_agent/agentflow/stages/stage1_hypothesis/initializer.py": {
+      "kind": "file",
+      "sha256": "3b2641a3608dd5637c97984e4470aa20d0c7d99937986ce14fc8641b9063ba68",
+      "bytes": 5456
+    },
+    "src/adenoma_agent/agentflow/stages/stage1_hypothesis/pathology_vlm.py": {
+      "kind": "file",
+      "sha256": "553d6845efc15a708ed31cde910cb4dbcf85597bd02737867b861dfd9af2554a",
+      "bytes": 667
+    },
+    "src/adenoma_agent/agentflow/stages/stage1_hypothesis/pathology_vlm.pyc": {
+      "kind": "file",
+      "sha256": "dce88b678e78a59c35218e1153d886638525ef7bed7d3a74c2f0276fee1c9133",
+      "bytes": 1197
+    },
+    "src/adenoma_agent/agentflow/stages/stage1_hypothesis/service.py": {
+      "kind": "file",
+      "sha256": "ce0ff0d23ecc1855e0762cab33cfb7c186f5c1854c56ecb96aaf09f6dff2a67c",
+      "bytes": 9635
+    },
+    "src/adenoma_agent/agentflow/stages/stage2_planning/__init__.py": {
+      "kind": "file",
+      "sha256": "829b3e6c3597307092e432b598c45d5c1dc59295e7edea2c149bdc615cdf51c0",
+      "bytes": 231
+    },
+    "src/adenoma_agent/agentflow/stages/stage2_planning/__init__.pyc": {
+      "kind": "file",
+      "sha256": "28a4b2ccfebaad38f05332d85954d07910dc927018192d4e8ff6d29f5acf5016",
+      "bytes": 498
+    },
+    "src/adenoma_agent/agentflow/stages/stage2_planning/assessment.py": {
+      "kind": "file",
+      "sha256": "5857caf8ef8a0cf8e30dfbafeb39d61c3120770018e0dddb8153c3e7da6d1528",
+      "bytes": 154
+    },
+    "src/adenoma_agent/agentflow/stages/stage2_planning/assessment.pyc": {
+      "kind": "file",
+      "sha256": "1cc7d2ba92d66b49c62bcc6ef99254f84feac78909d9ce7d8568ec62f91f105e",
+      "bytes": 339
+    },
+    "src/adenoma_agent/agentflow/stages/stage2_planning/context.py": {
+      "kind": "file",
+      "sha256": "0c6757362148e72d68f7978677b1143753d78bf8ad0124a43dca2b3bb1e5485c",
+      "bytes": 13918
+    },
+    "src/adenoma_agent/agentflow/stages/stage2_planning/context.pyc": {
+      "kind": "file",
+      "sha256": "48bbdcaf7867e25e0b408d107da463b944321f33a357a0b99e38681ff4da2b5f",
+      "bytes": 11929
+    },
+    "src/adenoma_agent/agentflow/stages/stage2_planning/service.py": {
+      "kind": "file",
+      "sha256": "9398628182203bde0509843da3136ecd55fb2fd8682ab6d97fa38a648e3d3a24",
+      "bytes": 11855
+    },
+    "src/adenoma_agent/agentflow/stages/stage2_planning/transport.py": {
+      "kind": "file",
+      "sha256": "83963ed5ca4a2059dc9a572c270d991b713b05a255626cff1f99b6d56a30a1c6",
+      "bytes": 11869
+    },
+    "src/adenoma_agent/agentflow/stages/stage2_planning/validation.py": {
+      "kind": "file",
+      "sha256": "87821e2b978c2c673398ea44f95c13740ddac26bc7cc35ce2d78176239f0ab31",
+      "bytes": 2845
+    },
+    "src/adenoma_agent/agentflow/stages/stage3_retrieval/__init__.py": {
+      "kind": "file",
+      "sha256": "2851daaeeed668542e93004a5c209e64377d3eb506cb573b71fc2e8eda8a304d",
+      "bytes": 1488
+    },
+    "src/adenoma_agent/agentflow/stages/stage3_retrieval/__init__.pyc": {
+      "kind": "file",
+      "sha256": "9c6a17e5efeec5eeab7f7f450342b7aa3e12d35f2b3d70391da39b7e8851f228",
+      "bytes": 2328
+    },
+    "src/adenoma_agent/agentflow/stages/stage3_retrieval/assessment_planner/__init__.py": {
+      "kind": "file",
+      "sha256": "1fd309b00995be9355ff8d22b87a16cb55184ff7791b51022f1a2dfe67adf87d",
+      "bytes": 414
+    },
+    "src/adenoma_agent/agentflow/stages/stage3_retrieval/assessment_planner/__init__.pyc": {
+      "kind": "file",
+      "sha256": "eb16526a7b964b6580ba3b100fb608604820e2bb79410c2f2a0c838fd6323cd4",
+      "bytes": 593
+    },
+    "src/adenoma_agent/agentflow/stages/stage3_retrieval/assessment_planner/dysplasia.py": {
+      "kind": "file",
+      "sha256": "1656d7ff90704632744dd6367fbdeb257e3de35504fd309e3bd1be4c6f5f4f83",
+      "bytes": 202
+    },
+    "src/adenoma_agent/agentflow/stages/stage3_retrieval/assessment_planner/dysplasia.pyc": {
+      "kind": "file",
+      "sha256": "729f22d56baf756b8e3717c7ce28f0d558f312a88dd56d60c45a8d81d834dc90",
+      "bytes": 445
+    },
+    "src/adenoma_agent/agentflow/stages/stage3_retrieval/assessment_planner/planner.py": {
+      "kind": "file",
+      "sha256": "b8dda437109d9da70021767a36bf8cc081f65475a4e6e6188c818581271934f4",
+      "bytes": 18597
+    },
+    "src/adenoma_agent/agentflow/stages/stage3_retrieval/candidates.py": {
+      "kind": "file",
+      "sha256": "8402da5f6e4f49f9c253b084a4aa1f2759ced89a6d39a619e6f5eff4a0d48d0c",
+      "bytes": 25353
+    },
+    "src/adenoma_agent/agentflow/stages/stage3_retrieval/compiler.py": {
+      "kind": "file",
+      "sha256": "deffdeb6d703ad74c08be241a3dc01aded14f8d4a0dd50376ba2930d0d26bbf3",
+      "bytes": 9875
+    },
+    "src/adenoma_agent/agentflow/stages/stage3_retrieval/conch.py": {
+      "kind": "file",
+      "sha256": "4c6e418acdba7194a86fbad5177c19ae1f35eda55b0dfb3f90517ff06b97ace7",
+      "bytes": 175
+    },
+    "src/adenoma_agent/agentflow/stages/stage3_retrieval/conch.pyc": {
+      "kind": "file",
+      "sha256": "8a8b7ab836cd0e66915dbb5a594eb3cb54a95920b415b10fbedac36ef25e2b8a",
+      "bytes": 356
+    },
+    "src/adenoma_agent/agentflow/stages/stage3_retrieval/cropper.py": {
+      "kind": "file",
+      "sha256": "eeedc6f4024a1d9587179ed2a8f5462d0ec2d7e2bf4e6a7e8d9a25647817cf2a",
+      "bytes": 12903
+    },
+    "src/adenoma_agent/agentflow/stages/stage3_retrieval/focal_selector.py": {
+      "kind": "file",
+      "sha256": "3b6e9b5c909e7f2b960eb931a7f59d8d690aef57af033a140cf400858dfcc0d9",
+      "bytes": 2324
+    },
+    "src/adenoma_agent/agentflow/stages/stage3_retrieval/focal_selector.pyc": {
+      "kind": "file",
+      "sha256": "23d05c6ccd5d087474991a1c8044052726891f6574a49529b27d792ec1eb3cc6",
+      "bytes": 3238
+    },
+    "src/adenoma_agent/agentflow/stages/stage3_retrieval/global_grid.py": {
+      "kind": "file",
+      "sha256": "5a60f3b14bec2ebcb81adbaea4a1dd38060fc227720accd324bf9dcd6f495064",
+      "bytes": 4667
+    },
+    "src/adenoma_agent/agentflow/stages/stage3_retrieval/mucosa.py": {
+      "kind": "file",
+      "sha256": "8a9e0534c454f7dbc83024a116b1cb03e978f5fb3774a5570dce0d4df0662b46",
+      "bytes": 21201
+    },
+    "src/adenoma_agent/agentflow/stages/stage3_retrieval/requests.py": {
+      "kind": "file",
+      "sha256": "0dad7773b7dc059025b3347368e708762d8b7889b703cd18a05c12ea3c3573a6",
+      "bytes": 6624
+    },
+    "src/adenoma_agent/agentflow/stages/stage3_retrieval/routing.py": {
+      "kind": "file",
+      "sha256": "2d98b15e20aad8ec994695453e4c42dd9c5cbf7f7494b7f530e257851c66e911",
+      "bytes": 781
+    },
+    "src/adenoma_agent/agentflow/stages/stage3_retrieval/routing.pyc": {
+      "kind": "file",
+      "sha256": "446eddad658e694f9e323b8c7df49f9def2ca0a2828ab76908bf4dd67eeea415",
+      "bytes": 1207
+    },
+    "src/adenoma_agent/agentflow/stages/stage3_retrieval/sampling.py": {
+      "kind": "file",
+      "sha256": "796cecc6583e002a63597dabd26db28c9029b105e008939ee90ce785ac3f0e29",
+      "bytes": 4718
+    },
+    "src/adenoma_agent/agentflow/stages/stage3_retrieval/scheduler.py": {
+      "kind": "file",
+      "sha256": "9b623a1b9c072a74c4bc23de61ecaf0b21b88474430c2748dab836fb9b05616e",
+      "bytes": 3782
+    },
+    "src/adenoma_agent/agentflow/stages/stage3_retrieval/selection.py": {
+      "kind": "file",
+      "sha256": "a95ea8ccbdbe8d0b655d9fb7db8afdb657e9d02628173787d914d0be37ddbd4d",
+      "bytes": 2473
+    },
+    "src/adenoma_agent/agentflow/stages/stage3_retrieval/serial_filter.py": {
+      "kind": "file",
+      "sha256": "b147c4230d8f3283c816f5a4b7f6beec2e70b09ccb09cff3ba061776210f1d15",
+      "bytes": 2028
+    },
+    "src/adenoma_agent/agentflow/stages/stage3_retrieval/service.py": {
+      "kind": "file",
+      "sha256": "8c403994b92dd64f28564e6ccdede2f377e2398cf7fc27bc41a57212261fe478",
+      "bytes": 49544
+    },
+    "src/adenoma_agent/agentflow/stages/stage3_retrieval/task_intent.py": {
+      "kind": "file",
+      "sha256": "8f4cd204aee6681623c59ccb5685b56f86ba9fac8a20953fc056ce60c064d1e8",
+      "bytes": 4757
+    },
+    "src/adenoma_agent/agentflow/stages/stage3_retrieval/tools.py": {
+      "kind": "file",
+      "sha256": "2e5a7951176baf0f624fc6a9e799f5cfd3fab1ddcc81c558e686f7f51ca4d68c",
+      "bytes": 4954
+    },
+    "src/adenoma_agent/agentflow/stages/stage3_retrieval/transport.py": {
+      "kind": "file",
+      "sha256": "5d406c84eebcd27dc3bf2f7ce0e96134a07fa7d09d6c9eaa8cfd6dbf835ab67d",
+      "bytes": 2600
+    },
+    "src/adenoma_agent/agentflow/stages/stage3_retrieval/transport.pyc": {
+      "kind": "file",
+      "sha256": "1bc274649e1c45fb6a5806a5a27c8f08f83469fc768084c9914c74bbfb9e0b06",
+      "bytes": 2936
+    },
+    "src/adenoma_agent/agentflow/stages/stage3_retrieval/validation.py": {
+      "kind": "file",
+      "sha256": "bb5cf258fee0a4cfc933af22d6f85af1477567b01ec6bc5f379f4249ce69b8a0",
+      "bytes": 4779
+    },
+    "src/adenoma_agent/agentflow/stages/stage4_description/__init__.py": {
+      "kind": "file",
+      "sha256": "a3a19e3249c663d149c030dc730a4c810a0cd4d6fd76421313684314e11b4ddb",
+      "bytes": 506
+    },
+    "src/adenoma_agent/agentflow/stages/stage4_description/__init__.pyc": {
+      "kind": "file",
+      "sha256": "19b5b78a2a48234b2ba43f95b479404a66ba72db9e1d2d35845916314e5c7a69",
+      "bytes": 883
+    },
+    "src/adenoma_agent/agentflow/stages/stage4_description/assessment.py": {
+      "kind": "file",
+      "sha256": "ca2bdcf80475e1c83a39d8a59f471de9c22b0f4260de50d552faf78f9583e3b2",
+      "bytes": 8120
+    },
+    "src/adenoma_agent/agentflow/stages/stage4_description/conch.py": {
+      "kind": "file",
+      "sha256": "4be3542dc203a8e4d05a9c3f18136187c3a437d37d2efc39aa9c40d5c7126b41",
+      "bytes": 243
+    },
+    "src/adenoma_agent/agentflow/stages/stage4_description/conch.pyc": {
+      "kind": "file",
+      "sha256": "c194314f2a7796b7a3dee617cb0214cb59299a99a02adc1195e7821c42b7541d",
+      "bytes": 457
+    },
+    "src/adenoma_agent/agentflow/stages/stage4_description/conch_zero_shot_all_patches/__init__.py": {
+      "kind": "file",
+      "sha256": "256e53ccd496d1fdeec45a884d1002313494ef3069d6bc33b3e27c6a0e9de9ff",
+      "bytes": 77
+    },
+    "src/adenoma_agent/agentflow/stages/stage4_description/conch_zero_shot_all_patches/__init__.pyc": {
+      "kind": "file",
+      "sha256": "1b0c82907fc48cad5d416beee70bf8c0a7e12b24da2e9272b26c3ffc38228359",
+      "bytes": 290
+    },
+    "src/adenoma_agent/agentflow/stages/stage4_description/conch_zero_shot_all_patches/conch.py": {
+      "kind": "file",
+      "sha256": "5b080ca14ea1cd2919e23fc955a3be75ea111b12c39e1cea81fd9d7a2ba2369d",
+      "bytes": 14307
+    },
+    "src/adenoma_agent/agentflow/stages/stage4_description/conch_zero_shot_all_patches/hierarchical.py": {
+      "kind": "file",
+      "sha256": "a998fa75d2efdea8b598c90a16ab952356e71612f50603c0fead4d328a4c1a76",
+      "bytes": 14734
+    },
+    "src/adenoma_agent/agentflow/stages/stage4_description/reviewer.py": {
+      "kind": "file",
+      "sha256": "5cc2f861bbc683f183351da0df47c95fde74fa06c7f5d89ccb5ed49ccb4ddd9b",
+      "bytes": 239
+    },
+    "src/adenoma_agent/agentflow/stages/stage4_description/reviewer.pyc": {
+      "kind": "file",
+      "sha256": "e757e1c1f270ec94988d73d13dfb6f9de171a8d0ba86f9e4e9b15177e28a2edd",
+      "bytes": 456
+    },
+    "src/adenoma_agent/agentflow/stages/stage4_description/roi_retrieval_vlm/__init__.py": {
+      "kind": "file",
+      "sha256": "c36a6735d529b8c8c1c039bcce1a2e82c14ceccb07ea8d1423b8725e173bbd8d",
+      "bytes": 193
+    },
+    "src/adenoma_agent/agentflow/stages/stage4_description/roi_retrieval_vlm/__init__.pyc": {
+      "kind": "file",
+      "sha256": "ddbdfa6ba38331de19d26cda13c039a61ba5668587873e454059109837de7465",
+      "bytes": 442
+    },
+    "src/adenoma_agent/agentflow/stages/stage4_description/roi_retrieval_vlm/fragment_classification.py": {
+      "kind": "file",
+      "sha256": "3a93d683045030c618b1b44311a59e5887eb92ceff5000c1a41df4be17f6a16a",
+      "bytes": 8633
+    },
+    "src/adenoma_agent/agentflow/stages/stage4_description/roi_retrieval_vlm/independent.py": {
+      "kind": "file",
+      "sha256": "ef7addfd4815bb2d005660593005a97c7a4db817b6e20e7cb1b044b52b2b9af2",
+      "bytes": 11561
+    },
+    "src/adenoma_agent/agentflow/stages/stage4_description/roi_retrieval_vlm/independent.pyc": {
+      "kind": "file",
+      "sha256": "df5cb791c56a336952781e95c694816f10839ecf6544e545a25ce858ff995534",
+      "bytes": 15026
+    },
+    "src/adenoma_agent/agentflow/stages/stage4_description/roi_retrieval_vlm/mcq.py": {
+      "kind": "file",
+      "sha256": "bf5c0131f9d7fb05c45c4da6a41edd64462af2dda91c331b19ccdb7151f1a565",
+      "bytes": 6167
+    },
+    "src/adenoma_agent/agentflow/stages/stage4_description/roi_retrieval_vlm/narrative.py": {
+      "kind": "file",
+      "sha256": "c2655ec06ca87a2f1383f14bbeccd18636492d983bd4dd9d0296fe17201659fd",
+      "bytes": 19722
+    },
+    "src/adenoma_agent/agentflow/stages/stage4_description/roi_retrieval_vlm/narrative.pyc": {
+      "kind": "file",
+      "sha256": "11bf5426e775b986e537b56f9c29c602b1be2c66c3291f4d6a4222b398f177d5",
+      "bytes": 21434
+    },
+    "src/adenoma_agent/agentflow/stages/stage4_description/roi_retrieval_vlm/neutral.py": {
+      "kind": "file",
+      "sha256": "38c0d8e8151e1b14095e75d23cfd561e87cdda2c84924b03746d04b99710d899",
+      "bytes": 10724
+    },
+    "src/adenoma_agent/agentflow/stages/stage4_description/roi_retrieval_vlm/neutral.pyc": {
+      "kind": "file",
+      "sha256": "e968dff53a83e5f0b2b765fa67b61d1e8372a35e3cfc2ee3db750cd7c3576a2d",
+      "bytes": 15335
+    },
+    "src/adenoma_agent/agentflow/stages/stage4_description/roi_retrieval_vlm/pathreasoner.py": {
+      "kind": "file",
+      "sha256": "29c5fec3f0a09eb61b24e76efdb2b301b38ef7f7d05d5f4a5c0f70eec92435e2",
+      "bytes": 1548
+    },
+    "src/adenoma_agent/agentflow/stages/stage4_description/roi_retrieval_vlm/pathreasoner.pyc": {
+      "kind": "file",
+      "sha256": "d85898097d66de608d63386736f1275d8a7d403209fda81a622927d6ddd841c8",
+      "bytes": 2507
+    },
+    "src/adenoma_agent/agentflow/stages/stage4_description/roi_retrieval_vlm/reviewer.py": {
+      "kind": "file",
+      "sha256": "55049a57e0c2187786f7b68e7b37a951e09aec2e9eb81795db99b68737baf282",
+      "bytes": 81901
+    },
+    "src/adenoma_agent/agentflow/stages/stage4_description/roi_retrieval_vlm/service.py": {
+      "kind": "file",
+      "sha256": "f70d24573934aa26b8da8aebbfb167777c3e9eae3298da1fa0f5b3845ec5db80",
+      "bytes": 13116
+    },
+    "src/adenoma_agent/agentflow/stages/stage4_description/roi_retrieval_vlm/validation.py": {
+      "kind": "file",
+      "sha256": "a1073515f58c7bd724a762501e4f43983d5a8a265df9dfa2b7b3a8efb3ebb947",
+      "bytes": 4709
+    },
+    "src/adenoma_agent/agentflow/stages/stage4_description/service.py": {
+      "kind": "file",
+      "sha256": "63f1ade7c67d7b95b77c94bd28d10d8864c252f8d1e736e8e1e218528cb5aaf5",
+      "bytes": 241
+    },
+    "src/adenoma_agent/agentflow/stages/stage4_description/service.pyc": {
+      "kind": "file",
+      "sha256": "41926845ede5ffc608dfb73aa3f53e18dc5fb27222548af5d2745687f25aee97",
+      "bytes": 457
+    },
+    "src/adenoma_agent/agentflow/stages/stage4_description/validation.py": {
+      "kind": "file",
+      "sha256": "0bbf09803d027bb9261d132b675f5a229bc3e96ca4509496bfa041607f977233",
+      "bytes": 240
+    },
+    "src/adenoma_agent/agentflow/stages/stage4_description/validation.pyc": {
+      "kind": "file",
+      "sha256": "588dcbde1832735bc3f99db4b0a99f9720e2a85dcc01637627ab22831b696388",
+      "bytes": 459
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/__init__.py": {
+      "kind": "file",
+      "sha256": "78d884b973d19b940b14f0d7b3da055d07c38d93c6eccb74700c88cf033546af",
+      "bytes": 616
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/__init__.pyc": {
+      "kind": "file",
+      "sha256": "96fd04a117330b5b790575a7e02599afa8392d8b2ce7a682a5115854015a68ce",
+      "bytes": 1058
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/aggregation.py": {
+      "kind": "file",
+      "sha256": "b0b958bb47738beff85add238303510682457859187a6ff513f74a39e31ef869",
+      "bytes": 3556
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/aggregation.pyc": {
+      "kind": "file",
+      "sha256": "ff6a183f6ff9191a0ce013db6c2b7d712529937a91adee682e6fc92b3f9e47e2",
+      "bytes": 5705
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/assessment.py": {
+      "kind": "file",
+      "sha256": "de93a9ddc5a1848f181c8d4a15783d83b3a012cdf7c03ed10886ac0ae8d4253c",
+      "bytes": 4829
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/assessment.pyc": {
+      "kind": "file",
+      "sha256": "6f5f3a3da327633a5daefa62685b785a949ba7334fdf5c33490db51c17b294b5",
+      "bytes": 5851
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/audit.py": {
+      "kind": "file",
+      "sha256": "8c6934e0f457a0958fbbd74b24262c6888f3bff20993fcac3c1476350be91a8a",
+      "bytes": 6216
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/chief_assessment.py": {
+      "kind": "file",
+      "sha256": "9bde7622af037123d685f2ea425f7cab6910f9cc5740d3acc48ba915597b4dce",
+      "bytes": 15990
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/chief_assessment.pyc": {
+      "kind": "file",
+      "sha256": "3aeef8ea064d23d68db4c515916459786c09cd75a4066e60dfe765c4b43eba33",
+      "bytes": 14819
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/compositional_ratio.py": {
+      "kind": "file",
+      "sha256": "c2a5ad3b6f405d818a64e874d1acfe154463df76c44c2da777a9c480dbab230d",
+      "bytes": 6138
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/confidence.py": {
+      "kind": "file",
+      "sha256": "dcc943d8473d8d960000f77c616373898ade76f367986273218db75dc0790b9b",
+      "bytes": 11855
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/configuration.py": {
+      "kind": "file",
+      "sha256": "40158fc468738aa22053e8d9c586dfc22d63f03b9c5541c0d8685de1d68f469a",
+      "bytes": 1587
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/configuration.pyc": {
+      "kind": "file",
+      "sha256": "4809c1073acc16d530717ce0cfe146f56326b6b041956a7efab28dcc8b5785c9",
+      "bytes": 1891
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/consistency.py": {
+      "kind": "file",
+      "sha256": "6c0bab9a0f892cf7ba2b0a38e02d8256156ad75279855dcee094a8ecea139497",
+      "bytes": 8400
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/decision.py": {
+      "kind": "file",
+      "sha256": "7db3892de1f926cc5d8e8d0cbbe0bb09a7e812711dd0e9d5457b0db9a35038c3",
+      "bytes": 4948
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/decision.pyc": {
+      "kind": "file",
+      "sha256": "a3910a210fe2c9d7ae91b0251139f9394c004b672d9ea6b332a401f5c363d8f5",
+      "bytes": 5540
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/deepseek.py": {
+      "kind": "file",
+      "sha256": "62b9a9728451784c0c2111ca354ac3d64d892a6ef590eca9e31b41009fc7a7cd",
+      "bytes": 23266
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/dysplasia.py": {
+      "kind": "file",
+      "sha256": "f100edea08a34940af784ce64d7b06abbafead693f298c744c09750f6c382dec",
+      "bytes": 346
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/dysplasia.pyc": {
+      "kind": "file",
+      "sha256": "67d32f82902e7e7bc5574567b6f7f4b8cc45e7c3f825ac12a51e4f0ad261d303",
+      "bytes": 560
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/dysplasia_interpreter.py": {
+      "kind": "file",
+      "sha256": "de378d151c70ffe3203d130f8fc146b406159e5e6e5190282e7df7503b63f635",
+      "bytes": 8835
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/dysplasia_interpreter.pyc": {
+      "kind": "file",
+      "sha256": "38e4c1ba61f4c11baa70524ac4075f18c6207d650ad671013b9e04f1d35b72fc",
+      "bytes": 7979
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/engine.py": {
+      "kind": "file",
+      "sha256": "85ee176388ac6792248f4de887e8201ace74f287c28f2c6d947eb9093aaf20d7",
+      "bytes": 31626
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/evidence_queue.py": {
+      "kind": "file",
+      "sha256": "00a737a1d71a7fd09517e0a562da7470d614dfdf759260b259daa099409c193b",
+      "bytes": 12189
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/fusion_context.py": {
+      "kind": "file",
+      "sha256": "afa9b42c33738be2efd2106598d4a9d3a4a07e1d9e50175b64db901403394bd0",
+      "bytes": 1951
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/fusion_context.pyc": {
+      "kind": "file",
+      "sha256": "08ae0d3b64649d48e5cc289ade530e5fee5268bb2d0d00596c20882d460a5678",
+      "bytes": 2707
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/generation.py": {
+      "kind": "file",
+      "sha256": "da3192b4443f2af5815c7b08d7b893ce2f5f4b24e729d7542f7ccd95d75160bc",
+      "bytes": 987
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/generation.pyc": {
+      "kind": "file",
+      "sha256": "1c492bc128983630fb0b88175a0f6ec86946be130b8703c38b0aed6cbac3aedc",
+      "bytes": 1777
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/global_argmax.py": {
+      "kind": "file",
+      "sha256": "3ede1e1448e843bc562bd24e5807d3422c094cf664902d2ecee7ab411f4a86ac",
+      "bytes": 6481
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/groups.py": {
+      "kind": "file",
+      "sha256": "9852e17d1ec95998f95b63e7e6d4cd667912876f66aa1d63844f4016e1c2b14d",
+      "bytes": 5234
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/hypothesis_update.py": {
+      "kind": "file",
+      "sha256": "8f3d89ad401c8aff325ea667094458a6c6e7370a058960ea8b535ef802610314",
+      "bytes": 5666
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/hypothesis_update.pyc": {
+      "kind": "file",
+      "sha256": "9a57387d11fa0113f05115e3c23c9662120991aed221acb252b1728311f7a71a",
+      "bytes": 7245
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/independent_assessment.py": {
+      "kind": "file",
+      "sha256": "11f9d2831d1dc824a30544b7372f3113518452ae1fdaeeb640bff0eba4a2f917",
+      "bytes": 13809
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/mapping.py": {
+      "kind": "file",
+      "sha256": "ff8b4ac13c09300231e5734096ab25c1dd89e36ff9a9576f7d8bacdf90a822a5",
+      "bytes": 3817
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/mapping.pyc": {
+      "kind": "file",
+      "sha256": "86c8d0fdae1d4425aeb137cf77f7222bcb2d2a2cd2c07195b440818077d3185f",
+      "bytes": 4135
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/normalization.py": {
+      "kind": "file",
+      "sha256": "2ed8785c9759d676181c784ce53abaef3fa282cd4e85e12abab915aa993aab45",
+      "bytes": 4192
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/normalization_indexed.py": {
+      "kind": "file",
+      "sha256": "bd667481e5d0f386cf137caba19808b606d7ba8bd87529da36ee511bbe964880",
+      "bytes": 191
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/normalization_indexed.pyc": {
+      "kind": "file",
+      "sha256": "1e6df0fde30cd0b0e892987cd07ce065e3ee7606280407e36280bedcd9b15700",
+      "bytes": 571
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/pipeline.py": {
+      "kind": "file",
+      "sha256": "4b92b909586d800c01f24dc7ed32ff9ff884be72f097f68518fa12a4f5d363e4",
+      "bytes": 8965
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/pipeline.pyc": {
+      "kind": "file",
+      "sha256": "33f10cc6195383022017f1f373bdbb3d0327ef15ae42265d6949e7bf47e8d33d",
+      "bytes": 10155
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/planning_context.py": {
+      "kind": "file",
+      "sha256": "8849f784433cf76b413fccb41fb32ec3b2280b11bbb7a8edb32754d82c33f4f3",
+      "bytes": 587
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/planning_context.pyc": {
+      "kind": "file",
+      "sha256": "32c5b0cab0bf46276e32c5fbdfa506c5f03defe4066e22bac8f4fc6002b8e3ee",
+      "bytes": 1071
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/probability_fusion.py": {
+      "kind": "file",
+      "sha256": "64175b0187761889fd985ea33bb86848dc7f8d9418c848e82ca8b55460a8d7b3",
+      "bytes": 15536
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/readiness.py": {
+      "kind": "file",
+      "sha256": "10188ee12397753841c3c0c90abbccf21a48d45778f4cac898d5c5ea0351b0de",
+      "bytes": 7901
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/readiness.pyc": {
+      "kind": "file",
+      "sha256": "139cdda6e54a10f636add1d114650cf9890882aa6441e4103d520818044ff3b6",
+      "bytes": 6899
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/reducer.py": {
+      "kind": "file",
+      "sha256": "c60838db32a94434977f0eb94d6001df196ade330366a33a9bbc7bc9f9e05fe9",
+      "bytes": 5967
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/reducer.pyc": {
+      "kind": "file",
+      "sha256": "c0532a850051b7bb91d8a133ce54017cca91e172624d0b8d9e597ab80dd6581a",
+      "bytes": 7011
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/research.py": {
+      "kind": "file",
+      "sha256": "0f16de5fd3800bd473dccd10fe6ba3688718e2e8a8e8bd3d0058213aae31b1be",
+      "bytes": 3882
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/research.pyc": {
+      "kind": "file",
+      "sha256": "2976327a9a055749fc22664f83b52cf7d4ba0a865876e883fd61a77bcd38adfd",
+      "bytes": 4974
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/service.py": {
+      "kind": "file",
+      "sha256": "645abff1b46031a9afdeae4a494e06befee0417ce01040376d64a414460c7fab",
+      "bytes": 52448
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/target_assessment.py": {
+      "kind": "file",
+      "sha256": "e343b85d1f9025b53502b10bde8a769446f820158c82de38a2713100b1b0432f",
+      "bytes": 10452
+    },
+    "src/adenoma_agent/agentflow/stages/stage5_evidence/target_assessment.pyc": {
+      "kind": "file",
+      "sha256": "e00a55f484dc53534d96593b490569108aa2680c7cbca2e54d19bfb24d7be2aa",
+      "bytes": 11728
+    },
+    "src/adenoma_agent/agentflow/state.py": {
+      "kind": "file",
+      "sha256": "678614fcad711637cc5a24d460e084b9880aab1ce803779ba9efe23d0864c240",
+      "bytes": 732
+    },
+    "src/adenoma_agent/agentflow/state.pyc": {
+      "kind": "file",
+      "sha256": "0597523f34e68c9727b753af0c28c2692add59ee37d779baf12bd10ffd46feef",
+      "bytes": 1048
+    },
+    "src/adenoma_agent/agentflow/storage/__init__.py": {
+      "kind": "file",
+      "sha256": "7c48b9228707657aee8fc1f0d47ac16adfb00078398245bd70d5bed022760ea1",
+      "bytes": 38
+    },
+    "src/adenoma_agent/agentflow/storage/__init__.pyc": {
+      "kind": "file",
+      "sha256": "ae4232da3fcf86efd2d5adc75e4ec775b3e8df5895903426a927e3eb0e261890",
+      "bytes": 188
+    },
+    "src/adenoma_agent/agentflow/storage/assessments.py": {
+      "kind": "file",
+      "sha256": "5862645f96b121ac8bceedb9e73d32041c9b6f2dcd10b3ed2b3b6d9fe110e4bd",
+      "bytes": 7549
+    },
+    "src/adenoma_agent/agentflow/storage/assessments.pyc": {
+      "kind": "file",
+      "sha256": "9bec55eb8583efd196e5d6eb791b974e7945636e0cc9e8806e42bc8e6ba3d624",
+      "bytes": 8223
+    },
+    "src/adenoma_agent/agentflow/storage/ledger.py": {
+      "kind": "file",
+      "sha256": "af069ec9f543cff964b6f00fe9769cf322efbd9a14eda69c9616fc288498faca",
+      "bytes": 6381
+    },
+    "src/adenoma_agent/agentflow/storage/ledger.pyc": {
+      "kind": "file",
+      "sha256": "cbf9943516954ced481647cb5b5387ab89f711af4c6685ad8053ba9249ae76b6",
+      "bytes": 5588
+    },
+    "src/adenoma_agent/agentflow/storage/state.py": {
+      "kind": "file",
+      "sha256": "d4df9dbe4c05a2b148898013243d4ac032f31479798cb7c8a0b21c4ff83870dc",
+      "bytes": 10870
+    },
+    "src/adenoma_agent/agentflow/storage/state.pyc": {
+      "kind": "file",
+      "sha256": "6b8a25d10d8e2bbb59fd0ad57d4c292a82692afdf30306031e5d5b64ec3f7fbd",
+      "bytes": 10081
+    },
+    "src/adenoma_agent/agentflow/termination.py": {
+      "kind": "file",
+      "sha256": "423306458ebe733d01643a93fa2c1f461e26bfc526605eb96403195ac8231192",
+      "bytes": 7435
+    },
+    "src/adenoma_agent/agentflow/termination.pyc": {
+      "kind": "file",
+      "sha256": "d33f4f7d2a621ae2dc648b6ba0c22b52eae6f75dd7b587273866c778a18a4dae",
+      "bytes": 8137
+    },
+    "src/adenoma_agent/agentflow/wsi_runtime.py": {
+      "kind": "file",
+      "sha256": "935332560dd073edb0d293b0663d6874a0741e6bccdadd0e9c440dd28b5071e1",
+      "bytes": 195
+    },
+    "src/adenoma_agent/agentflow/wsi_runtime.pyc": {
+      "kind": "file",
+      "sha256": "73594fae6f2ca72c28a6318f0d883566303e558b9a7f881519852c0e8e6508fa",
+      "bytes": 389
+    },
+    "src/adenoma_agent/agents/__init__.py": {
+      "kind": "file",
+      "sha256": "0d1d692328427edf93554f40820b3c187af44f141e93cbcb14fbac2d02dec327",
+      "bytes": 43
+    },
+    "src/adenoma_agent/agents/audit.py": {
+      "kind": "file",
+      "sha256": "fe588d249e3551b082e6434bace700eb3b2e4308c421314d94766cbfb2c80d6b",
+      "bytes": 14818
+    },
+    "src/adenoma_agent/agents/junior.py": {
+      "kind": "file",
+      "sha256": "727cc45a6389f8949b2a6213061eb9250bc1721ef7edc6c55360eb94021de1bd",
+      "bytes": 26086
+    },
+    "src/adenoma_agent/agents/navigate.py": {
+      "kind": "file",
+      "sha256": "43cafbc5af2332122f1ce6026d64211e95b723c66047066436e91a73ca2341bc",
+      "bytes": 3128
+    },
+    "src/adenoma_agent/agents/observe_reason.py": {
+      "kind": "file",
+      "sha256": "da8178f611e71d04137c38178672b262bc8e21780cd1b7e04ffe78ee9260b103",
+      "bytes": 54691
+    },
+    "src/adenoma_agent/agents/trace.py": {
+      "kind": "file",
+      "sha256": "c4e106bc93ea3b573cc147374035ccb56b9dee8a9b5b1f8470eec1e05ad733ff",
+      "bytes": 33374
+    },
+    "src/adenoma_agent/architecture_baselines/__init__.py": {
+      "kind": "file",
+      "sha256": "fd0bb6b50d448cd77bcf292ee4aaa401fffeadb5c3b5148458b485e3a2cf12e4",
+      "bytes": 1397
+    },
+    "src/adenoma_agent/architecture_baselines/cli.py": {
+      "kind": "file",
+      "sha256": "17df40abc895eae29d2db97e13b898d7a909b6ed825c67abcf5581b2dccc8e1a",
+      "bytes": 54769
+    },
+    "src/adenoma_agent/architecture_baselines/conch.py": {
+      "kind": "file",
+      "sha256": "b4170d9dca91c84767c84aec454133f12b93f36e1132c1ad1fe2232c68722e2b",
+      "bytes": 18876
+    },
+    "src/adenoma_agent/architecture_baselines/data.py": {
+      "kind": "file",
+      "sha256": "a69d62651abd58294a6a055afeb7ad9b14a91c469ddfd0bde6ce758b20680a9a",
+      "bytes": 34787
+    },
+    "src/adenoma_agent/architecture_baselines/evaluation.py": {
+      "kind": "file",
+      "sha256": "7c1a08bd55e77a429a2ea403066577588dfe4e1de55cf0967f6ae0687583b779",
+      "bytes": 17835
+    },
+    "src/adenoma_agent/architecture_baselines/hierarchical.py": {
+      "kind": "file",
+      "sha256": "f46c5b23dd319823af1f6122d9de11d0ceb460772bb18efe271699c1ba5e4450",
+      "bytes": 5512
+    },
+    "src/adenoma_agent/architecture_baselines/io.py": {
+      "kind": "file",
+      "sha256": "396aacfb5c210d2080cc3bf092f49df08bda244949416148d0b9b78bc2e5fccd",
+      "bytes": 3410
+    },
+    "src/adenoma_agent/architecture_baselines/manifest.py": {
+      "kind": "file",
+      "sha256": "f2506fae886193d9961b62e40915f4310950c53542d163989ff6f72f20acea5b",
+      "bytes": 8793
+    },
+    "src/adenoma_agent/architecture_baselines/models.py": {
+      "kind": "file",
+      "sha256": "74415a3913616a70b16e9ed0a84c0652f45feb11c2d048d830eb9683de1b016f",
+      "bytes": 9944
+    },
+    "src/adenoma_agent/architecture_baselines/mucosa.py": {
+      "kind": "file",
+      "sha256": "b3339b770f7b4d8c4650e11630a975c3076192c59f94765f720993da046fb0d7",
+      "bytes": 17083
+    },
+    "src/adenoma_agent/architecture_baselines/training.py": {
+      "kind": "file",
+      "sha256": "d3e9ed40ffca80bb479a1368d183f30aba97b3840e7d5e2a383fdfda324f8cff",
+      "bytes": 17996
+    },
+    "src/adenoma_agent/architecture_experiment.py": {
+      "kind": "file",
+      "sha256": "d9c0a5590aacd8e45c4b2b7e652088f40393f8481913e0514f04140095a6e4fb",
+      "bytes": 16043
+    },
+    "src/adenoma_agent/architecture_models.py": {
+      "kind": "file",
+      "sha256": "033e3239e44b05ddcc6807c948b07cbdab0cac12a8f19f53d05b120d71240b26",
+      "bytes": 5426
+    },
+    "src/adenoma_agent/cache.py": {
+      "kind": "file",
+      "sha256": "bb6f592642b25f6a91351d45dc8e3895e2e6e687a0586fa4b1a739c12d56d171",
+      "bytes": 829
+    },
+    "src/adenoma_agent/cli.py": {
+      "kind": "file",
+      "sha256": "4663f1f437d938687aee3958c06811fed03c32c65cebbcd42c68c2afb8892d0e",
+      "bytes": 16564
+    },
+    "src/adenoma_agent/config.py": {
+      "kind": "file",
+      "sha256": "8f722e89a8793c51ce2a7732dfb29be3a927d0e4ef631f9ffcc3b9c66fdedf41",
+      "bytes": 1850
+    },
+    "src/adenoma_agent/contract_review.py": {
+      "kind": "file",
+      "sha256": "42c394256c98648790b4653991c050303de6072f7f05c26032edc5e76471d93f",
+      "bytes": 15105
+    },
+    "src/adenoma_agent/dashboard.py": {
+      "kind": "file",
+      "sha256": "21738150a6c554701963aa10c80b72cf737f4f523e06e5d89bb0791bd6841d37",
+      "bytes": 308913
+    },
+    "src/adenoma_agent/eval.py": {
+      "kind": "file",
+      "sha256": "71b0ecf1599107f284102f7995fb37b1fcd41046d43770c1a4413afa0079e82a",
+      "bytes": 7689
+    },
+    "src/adenoma_agent/experiment_harness.py": {
+      "kind": "file",
+      "sha256": "9153f5d9af3fab4666c16052058c085b7464e5ede537f6b95519b82aa6be5d80",
+      "bytes": 27078
+    },
+    "src/adenoma_agent/helpers/export_navigation_crops.py": {
+      "kind": "file",
+      "sha256": "13742fbdf809922e3e6a640811e2f7fadd44511d0b6bb189ca06139ebd96f87c",
+      "bytes": 4232
+    },
+    "src/adenoma_agent/logger.py": {
+      "kind": "file",
+      "sha256": "1e9d4bd0d677c63a42e02e34f714a46f0928dc1a6282bf697bf87f79a7b18da7",
+      "bytes": 913
+    },
+    "src/adenoma_agent/morphology_library/__init__.py": {
+      "kind": "file",
+      "sha256": "dc173aeaec94e138cb0575cb8945f47c899b4f86e00e68bf2afcb79c1c027f2a",
+      "bytes": 2026
+    },
+    "src/adenoma_agent/morphology_library/__init__.pyc": {
+      "kind": "file",
+      "sha256": "a18a02fae74bb4f4e14d8f7c1ed7d12b45806e6b2f8dce89f034dbbf609d793e",
+      "bytes": 2273
+    },
+    "src/adenoma_agent/morphology_library/agentflow_adapter.py": {
+      "kind": "file",
+      "sha256": "7292acb1fb55a95ec5fd989e8467131312331f27885b785ad811dcc5fba17561",
+      "bytes": 14967
+    },
+    "src/adenoma_agent/morphology_library/audit.py": {
+      "kind": "file",
+      "sha256": "78a3bc935d1d144e261cc65304cc0adde48898d77c3187ebf8671f1f7647ac17",
+      "bytes": 29926
+    },
+    "src/adenoma_agent/morphology_library/cards.py": {
+      "kind": "file",
+      "sha256": "172598679d1b74a4d1e110d2d157590acaf4ade1d5c4624dff471dba2621fa9b",
+      "bytes": 6747
+    },
+    "src/adenoma_agent/morphology_library/cli.py": {
+      "kind": "file",
+      "sha256": "c63a12b5e37d1aa32272af0f605f0367aefc398a6c3ccea36b41102bbaf7cec7",
+      "bytes": 21175
+    },
+    "src/adenoma_agent/morphology_library/context.py": {
+      "kind": "file",
+      "sha256": "a935f9f7dc905d4d8c8b353e9adc1a5921b3b903a1a9dd120adcafa9d6a1a9f6",
+      "bytes": 5377
+    },
+    "src/adenoma_agent/morphology_library/dedup.py": {
+      "kind": "file",
+      "sha256": "cf4ef247ee3e47c6eba1511b2960d2ad246e621b50903fb0f4a5c8618d8c8cba",
+      "bytes": 8808
+    },
+    "src/adenoma_agent/morphology_library/dysplasia.py": {
+      "kind": "file",
+      "sha256": "4edf5570b05bf96caf8e8abb9f0fd0e0edec82bc06d74cea836f4f17560381cb",
+      "bytes": 5786
+    },
+    "src/adenoma_agent/morphology_library/embeddings.py": {
+      "kind": "file",
+      "sha256": "c680202c45e49e8e268318ac550649adf81c4a6971d09e11b343ee72d7adab27",
+      "bytes": 2145
+    },
+    "src/adenoma_agent/morphology_library/evaluation.py": {
+      "kind": "file",
+      "sha256": "be2e249e8f19b393195190131d3bc8cc26af2234573d493cfd3519a0f6c48668",
+      "bytes": 4190
+    },
+    "src/adenoma_agent/morphology_library/extract.py": {
+      "kind": "file",
+      "sha256": "da45f0129f57ceb581ee49ad535a97ed5b9f1358774a0b84e17855386f521e38",
+      "bytes": 66083
+    },
+    "src/adenoma_agent/morphology_library/image_retrieval.py": {
+      "kind": "file",
+      "sha256": "e6ca5025a18c739c4ff9a078286bbe830fda9c6da1c0cbabfa42eeefc4f24c03",
+      "bytes": 9809
+    },
+    "src/adenoma_agent/morphology_library/index.py": {
+      "kind": "file",
+      "sha256": "00c1695e9ffa0f4415d8273491b9bb5dc2ccb134d8a04d39d360e4682f3dbdf6",
+      "bytes": 15523
+    },
+    "src/adenoma_agent/morphology_library/manifest.py": {
+      "kind": "file",
+      "sha256": "28e4b657aa79055bf02b3f396acd140621ada97a2d9f343c4b79a4ccc274bb65",
+      "bytes": 13310
+    },
+    "src/adenoma_agent/morphology_library/models.py": {
+      "kind": "file",
+      "sha256": "364943769685c1438adcbc6779d7053756d7cee32c5e900c0f4f428f1c57d678",
+      "bytes": 10693
+    },
+    "src/adenoma_agent/morphology_library/provenance.py": {
+      "kind": "file",
+      "sha256": "4c23aa57e83dc8bbfdce97c71d9c95f61f79dee63ac1274f017094b236224ef5",
+      "bytes": 3860
+    },
+    "src/adenoma_agent/morphology_library/reranker.py": {
+      "kind": "file",
+      "sha256": "5954e35cf5d33561c97db03c90fdb0b472f46c6e0cde9bf11f45bd9932b67637",
+      "bytes": 10805
+    },
+    "src/adenoma_agent/morphology_library/retriever.py": {
+      "kind": "file",
+      "sha256": "980b77b53b8ea2ab8d5e4a1ae242d93284d4bd31d8361747e0388b5e41a524b7",
+      "bytes": 14355
+    },
+    "src/adenoma_agent/morphology_library/review_queue.py": {
+      "kind": "file",
+      "sha256": "8dddeb1ab73cb366b75836aa10c31c4d78ff42e727c12de19511fafd14ff2932",
+      "bytes": 2377
+    },
+    "src/adenoma_agent/morphology_library/schemas.py": {
+      "kind": "file",
+      "sha256": "cdf161f3ac0224e0623fac18b60cae933c51a139d4aafc32cbbbc47bf6ed2e98",
+      "bytes": 14819
+    },
+    "src/adenoma_agent/morphology_library/terminology.py": {
+      "kind": "file",
+      "sha256": "952bff9aeedd523db7ac9aecc2791546f004cc960213dd3458391eeadc5620d7",
+      "bytes": 5655
+    },
+    "src/adenoma_agent/morphology_library/text_embedding.py": {
+      "kind": "file",
+      "sha256": "563d65e337943a20939deaed925f7aadc8a510d9b538b3aee5582611450fc31b",
+      "bytes": 4634
+    },
+    "src/adenoma_agent/morphology_library/visual_filter.py": {
+      "kind": "file",
+      "sha256": "dbbffd5cc6f26bf409227f4c9ddafd8cb2bd95b8ca54fa315d8d058f1fc7f673",
+      "bytes": 5767
+    },
+    "src/adenoma_agent/mucosa_extractor.py": {
+      "kind": "file",
+      "sha256": "9a7f67b17b6e2f4394d11a85a5574caf9d35aaa6bb0fca392950a0a999f15daa",
+      "bytes": 56745
+    },
+    "src/adenoma_agent/multimodal.py": {
+      "kind": "file",
+      "sha256": "fe5985465ae4fd181097fddd2eabc23c019c47207385e0137020b4df0478754e",
+      "bytes": 281435
+    },
+    "src/adenoma_agent/orchestrator.py": {
+      "kind": "file",
+      "sha256": "1839cd365534ee0eb2af1aec0f382158cbe12a5cb4caa3b8f542f722f24986f5",
+      "bytes": 9891
+    },
+    "src/adenoma_agent/qwen_adapter.py": {
+      "kind": "file",
+      "sha256": "f00dd7bdf3d1f68422bee3d0a11aec91b5c6eb0a759ffd3e2d76a753dc6a86ba",
+      "bytes": 9325
+    },
+    "src/adenoma_agent/qwen_inference.py": {
+      "kind": "file",
+      "sha256": "37a37642a4ae36fdb8d30fa405d498ef32d6f50910854a942b8339676fc6f3bb",
+      "bytes": 8388
+    },
+    "src/adenoma_agent/replay.py": {
+      "kind": "file",
+      "sha256": "b2c40cc4a07efde9ba39ceb2a990d993e48882187a72d284a734a3ceb499751a",
+      "bytes": 4179
+    },
+    "src/adenoma_agent/schemas.py": {
+      "kind": "file",
+      "sha256": "9ae80da737a9fdeefa92b8b2ade674d8906a215d8e9c1a88e5a9ab999ce23d82",
+      "bytes": 5138
+    },
+    "src/adenoma_agent/slide_memory.py": {
+      "kind": "file",
+      "sha256": "0e292b353a3f956c7b1190b38c4cdd6f39ea47326b2a3e7196997b9f967c7374",
+      "bytes": 7205
+    },
+    "src/adenoma_agent/stage_scoring.py": {
+      "kind": "file",
+      "sha256": "0315da408e1c7d52783a3a336a35025726058f4d39ea46eaacb4e37592daa65f",
+      "bytes": 61030
+    },
+    "src/adenoma_agent/tissue_context.py": {
+      "kind": "file",
+      "sha256": "47eb5ffbdfc9205290107831100cfb185cca668f9a01e2f4a9afecd3d3b4833c",
+      "bytes": 2588
+    },
+    "src/adenoma_agent/trace_supervision.py": {
+      "kind": "file",
+      "sha256": "11e362ce77baf6797d540c44675f9820c6bdcf86f0628eebd1cae2859f9cc82b",
+      "bytes": 68984
+    },
+    "src/adenoma_agent/utils.py": {
+      "kind": "file",
+      "sha256": "10edebb8a3122c0e155dfad12992ad87f200e4dac540d76ab84fac63ac702bd8",
+      "bytes": 10825
+    },
+    "src/adenoma_agent/wsi.py": {
+      "kind": "file",
+      "sha256": "1ed495728b97e0c7dd66f9f124c0456e48d69c038eb6a9a73d0ecbf76c80ac84",
+      "bytes": 21376
+    },
+    "tests/agentflow/__init__.py": {
+      "kind": "file",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "tests/agentflow/fixtures.py": {
+      "kind": "file",
+      "sha256": "38e7d9977401a09525b03cb9797fbe9eb45290a2941c59a746eed888fbeec514",
+      "bytes": 3132
+    },
+    "tests/agentflow/runtime/__init__.py": {
+      "kind": "file",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "tests/agentflow/runtime/test_compositional_reuse.py": {
+      "kind": "file",
+      "sha256": "5b01d932a26d3a77be46a06c564d6abf97fa660f40e792e600c73d6197218341",
+      "bytes": 14856
+    },
+    "tests/agentflow/runtime/test_first10_coordinator.py": {
+      "kind": "file",
+      "sha256": "8c36ce6932208aad993ecf784be1c3a71da003236cd5ee9d82ccf1566a21472f",
+      "bytes": 2215
+    },
+    "tests/agentflow/runtime/test_fixed_test_audit_ui.py": {
+      "kind": "file",
+      "sha256": "b9568cc286bd256d8f4e9f15161ad20627437471553cc9139ec11385123296d3",
+      "bytes": 3787
+    },
+    "tests/agentflow/runtime/test_fixed_test_records.py": {
+      "kind": "file",
+      "sha256": "e9a8e89818e1717833e46e3fbd9400fdfc22b2ef10cba91cbd711be5741361e9",
+      "bytes": 16343
+    },
+    "tests/agentflow/runtime/test_fixed_test_scoring.py": {
+      "kind": "file",
+      "sha256": "bc96a641fc7887c7e890d0cc0e553ad3ee1eb34a999badece7e27a0a13e235b5",
+      "bytes": 2911
+    },
+    "tests/agentflow/runtime/test_global_crop.py": {
+      "kind": "file",
+      "sha256": "1f2bba5fa09decf83822b617aca5ef9bb169bd992acce83f9be779e7292879b2",
+      "bytes": 4095
+    },
+    "tests/agentflow/runtime/test_independent_runtime.py": {
+      "kind": "file",
+      "sha256": "ea41eabab9873138bea6477ff26ef723a3831d1d6aea504cd2433e7d3da45d3b",
+      "bytes": 8492
+    },
+    "tests/agentflow/runtime/test_indexed_version_gate.py": {
+      "kind": "file",
+      "sha256": "2e7e21d200e7801f591a77b8c9172837d87cc2bdc885ecd568f47f679adf7667",
+      "bytes": 3858
+    },
+    "tests/agentflow/runtime/test_mcq_formal.py": {
+      "kind": "file",
+      "sha256": "236908ca5bf2acfd6cb2759891e18681ca35acd7ee53d5226b42c9969b07169d",
+      "bytes": 19626
+    },
+    "tests/agentflow/runtime/test_neutral_group_runtime.py": {
+      "kind": "file",
+      "sha256": "9234a1588868ce23229bc64a349d974608fcd705332e8dff90b30f08c5f6b87f",
+      "bytes": 4406
+    },
+    "tests/agentflow/runtime/test_pipeline_identity_budget.py": {
+      "kind": "file",
+      "sha256": "30f869d37fb4a793fe907886374fcb4ac4b2e83c398d9ac1a11a220af4ead9f4",
+      "bytes": 5024
+    },
+    "tests/agentflow/runtime/test_qwen_adapter.py": {
+      "kind": "file",
+      "sha256": "c0f50ca9f58b65502a5f465b57a18ec2584c46c162ffc6b2687d457ce72c4ad4",
+      "bytes": 6426
+    },
+    "tests/agentflow/runtime/test_service.py": {
+      "kind": "file",
+      "sha256": "3bde363719f31135ebf40ab3141e78149bbd57c8c46ce07eba9c59c61d84e363",
+      "bytes": 3682
+    },
+    "tests/agentflow/runtime/test_stage_runtime.py": {
+      "kind": "file",
+      "sha256": "00c2599b9b804b35eaf753f0064159b7da78d993b407da1f3d02601e0e3dfc43",
+      "bytes": 11288
+    },
+    "tests/agentflow/runtime/test_task_intent_runtime.py": {
+      "kind": "file",
+      "sha256": "e0f1ad0b0806453d2b7a090cb6fa170bebff287c8e3321c863e72285c7d5b5c8",
+      "bytes": 1764
+    },
+    "tests/agentflow/runtime/test_two_condition_runtime.py": {
+      "kind": "file",
+      "sha256": "a544f68c2fba094608bf7cda0b6742f7258e7127c9202153e72868de38d1315a",
+      "bytes": 3004
+    },
+    "tests/agentflow/runtime/test_upstream_research.py": {
+      "kind": "file",
+      "sha256": "3aad47addc6cc9792f923c29f4cd706ba65fd4e9ece3a165d6afbad7bb90fb20",
+      "bytes": 9476
+    },
+    "tests/agentflow/stage1/__init__.py": {
+      "kind": "file",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "tests/agentflow/stage1/test_generation.py": {
+      "kind": "file",
+      "sha256": "2b7aec036b47a08e2d2702fd25a18289e9d5ea13a84542aaabe367050ca70e97",
+      "bytes": 1526
+    },
+    "tests/agentflow/stage2/__init__.py": {
+      "kind": "file",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "tests/agentflow/stage2/test_deepseek_nonthinking.py": {
+      "kind": "file",
+      "sha256": "fe139e839dab6f536da01cca0854da4b8721ca2fff4ffaedacbb4109f12318b0",
+      "bytes": 4190
+    },
+    "tests/agentflow/stage2/test_planning_boundary.py": {
+      "kind": "file",
+      "sha256": "a48890fec821fff97b5f956f507caebcbc9889cebe63445f3c522afa3ddca636",
+      "bytes": 19576
+    },
+    "tests/agentflow/stage2/test_single_primary_magnification.py": {
+      "kind": "file",
+      "sha256": "ab1325f124651ede466372b631f55c1b98db989ce246176c2021c423a9eafb55",
+      "bytes": 5909
+    },
+    "tests/agentflow/stage2/test_thinking_transport.py": {
+      "kind": "file",
+      "sha256": "3b4ba519b367f1f1a9c889aa7a21b4ce0b47bc76c509cb5bfd8d8ee386b7165a",
+      "bytes": 2739
+    },
+    "tests/agentflow/stage2/test_unified_retry.py": {
+      "kind": "file",
+      "sha256": "5ece25b642c2d2d3eaba2564af1ecd48c33b054dc58f1522dc1e4275abe56b3c",
+      "bytes": 4423
+    },
+    "tests/agentflow/stage3/__init__.py": {
+      "kind": "file",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "tests/agentflow/stage3/test_child_qc.py": {
+      "kind": "file",
+      "sha256": "3417c7018e4fae5e722a8c41e1a719449173d35f427a31b6ef388cf8c96a7962",
+      "bytes": 2305
+    },
+    "tests/agentflow/stage3/test_focal_similarity.py": {
+      "kind": "file",
+      "sha256": "a4e16932a0868cadc74955de695bce6e419ae933bc7e9d331593c6725053f3ce",
+      "bytes": 5064
+    },
+    "tests/agentflow/stage3/test_retrieval_boundary.py": {
+      "kind": "file",
+      "sha256": "716b70e7f4cdc8856a439676478fc2de1d810f10947dfe1115dd8aeb7fafc686",
+      "bytes": 5675
+    },
+    "tests/agentflow/stage3/test_task_intent.py": {
+      "kind": "file",
+      "sha256": "5cd290b934cac93fff7dd5526e282ab2ddcd902f6907f88f18efc9d395040f70",
+      "bytes": 1075
+    },
+    "tests/agentflow/stage4/__init__.py": {
+      "kind": "file",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "tests/agentflow/stage4/test_description_boundary.py": {
+      "kind": "file",
+      "sha256": "6cdf00f1db3333ff4798b420b9318111a076990adaeeb0892cbd520b4d0a7a11",
+      "bytes": 4007
+    },
+    "tests/agentflow/stage4/test_dual_narrative_experiment.py": {
+      "kind": "file",
+      "sha256": "a30523d58daa7ff0c1c6a38e92e3ff044310d2f25bd0d215ea781fc44fbc5251",
+      "bytes": 2388
+    },
+    "tests/agentflow/stage4/test_dynamic_morphology.py": {
+      "kind": "file",
+      "sha256": "a44e79dd5e9178ec487cb4ac5ebb89d02d4378265259de59be0d1fd1a2b79413",
+      "bytes": 3072
+    },
+    "tests/agentflow/stage4/test_fixed_test_B_context.py": {
+      "kind": "file",
+      "sha256": "40675eb0c30a6c929b92c4f60a664be392d0ea53bf8cbaf01246a221a8f0e638",
+      "bytes": 1740
+    },
+    "tests/agentflow/stage4/test_independent_classified.py": {
+      "kind": "file",
+      "sha256": "43226338e9885bd65a12edbedc11d462a8b6359b8a72fa4188154f9e67a2e1fb",
+      "bytes": 17007
+    },
+    "tests/agentflow/stage4/test_local_pathreasoner.py": {
+      "kind": "file",
+      "sha256": "1d7bb12eb8d60f3dabda57217b776620d44ff7d31ffa0e0923f065fa917f2921",
+      "bytes": 2500
+    },
+    "tests/agentflow/stage4/test_narrative_structuring.py": {
+      "kind": "file",
+      "sha256": "e78a0ceb94a5344241c27b80f017562fe244a15d3f337ed1bbf3b7503c7bde62",
+      "bytes": 12852
+    },
+    "tests/agentflow/stage4/test_neutral_patch_group.py": {
+      "kind": "file",
+      "sha256": "f0b685704c25d52b8123f2e4a8b96e5f08d982b925f70182f9bd23a186bdc28f",
+      "bytes": 19436
+    },
+    "tests/agentflow/stage4/test_observation_context.py": {
+      "kind": "file",
+      "sha256": "4242bad9c262acf8cf5a783d51e0e3777411d03462c07acc2707047722076f0f",
+      "bytes": 13814
+    },
+    "tests/agentflow/stage4/test_pathreasoner_experiment_interface.py": {
+      "kind": "file",
+      "sha256": "28152f1b5166949af5fe7e150d4198a07317e2a98b1e0a4682ee7a5d14985b00",
+      "bytes": 2269
+    },
+    "tests/agentflow/stage4/test_pathreasoner_resident_service.py": {
+      "kind": "file",
+      "sha256": "b200ae4b57445b9978da5d9c0f9e2cfdd4af4f60b964d99ca45585c8349988a5",
+      "bytes": 1875
+    },
+    "tests/agentflow/stage4/test_unified_morphology.py": {
+      "kind": "file",
+      "sha256": "f5168fc60a64bacfcee308085b6a1c8424d2df62d65f36c3d66b925914fdf062",
+      "bytes": 12084
+    },
+    "tests/agentflow/stage5/__init__.py": {
+      "kind": "file",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "tests/agentflow/stage5/test_absence_significance.py": {
+      "kind": "file",
+      "sha256": "aa8cb58cf8a9a578b538d9b8b2da679f04fd3bde738d171c7d4d3a379449e3a6",
+      "bytes": 10374
+    },
+    "tests/agentflow/stage5/test_assessment_pipeline.py": {
+      "kind": "file",
+      "sha256": "ba14cad5d0d110421e8812604189f1dee91f374965b4527a03716210c9d515d9",
+      "bytes": 5508
+    },
+    "tests/agentflow/stage5/test_chief_evidence_assessment.py": {
+      "kind": "file",
+      "sha256": "8d08df78f7920bb81ba71b0655c238b5da9d3529d0d578ecb4956e150771d75d",
+      "bytes": 18792
+    },
+    "tests/agentflow/stage5/test_chief_retry.py": {
+      "kind": "file",
+      "sha256": "b93866234c900f586f4408278f4b76f7c6228fa9268c8e525c4fc041e5d8e730",
+      "bytes": 2404
+    },
+    "tests/agentflow/stage5/test_consistency_regression.py": {
+      "kind": "file",
+      "sha256": "812f4d93ec22756eebb4c5e9d9fd68c9d4038d98c011ea83c2d24ab1a53d7b58",
+      "bytes": 2665
+    },
+    "tests/agentflow/stage5/test_dysplasia_evidence_groups.py": {
+      "kind": "file",
+      "sha256": "9c2881cf9f2bd6f64e0e4ed34225ad86f937a824084d66a857caaea8a5a3f039",
+      "bytes": 2489
+    },
+    "tests/agentflow/stage5/test_dysplasia_presence.py": {
+      "kind": "file",
+      "sha256": "7de5e723c949267e07764c64351c992e62afa5c4c2d6c8856ef89a352c57b7b9",
+      "bytes": 14414
+    },
+    "tests/agentflow/stage5/test_evidence_boundary.py": {
+      "kind": "file",
+      "sha256": "a0f1652b8a4908f3a080e236c64a28e3d65bf35d20da214c2bee281d10c43566",
+      "bytes": 3501
+    },
+    "tests/agentflow/stage5/test_global_argmax.py": {
+      "kind": "file",
+      "sha256": "3dee0ba7256ccd10cbc2f2ffac9ce75acf862fbcf8f1060340cae0b688232923",
+      "bytes": 4482
+    },
+    "tests/agentflow/stage5/test_layered_validation.py": {
+      "kind": "file",
+      "sha256": "c350309f8a6b6c33a4a75edee2a3d98cd91a72071f0e21b244a89547bff71893",
+      "bytes": 13538
+    },
+    "tests/agentflow/stage5/test_narrative_boundary.py": {
+      "kind": "file",
+      "sha256": "7f2f802058ef43c63329df8d1af9cacbd3e5de6385c7c16c54a7a071ae81ec41",
+      "bytes": 2177
+    },
+    "tests/agentflow/stage5/test_normalization_indexed_equivalence.py": {
+      "kind": "file",
+      "sha256": "2196ca03f4def04f2ff66c2ef0fa07a6d5a0cd8cd9741509b87745d0b8fcf826",
+      "bytes": 3219
+    },
+    "tests/agentflow/stage5/test_probability_fusion.py": {
+      "kind": "file",
+      "sha256": "519d332bf311190e225a571b710e0bbe2dfd591a91dad5870f35ced68ff6dc02",
+      "bytes": 7938
+    },
+    "tests/agentflow/stage5/test_research_output.py": {
+      "kind": "file",
+      "sha256": "8cecc4a8d35253cb9c8a24721a4b7236402de9336aab56a8d28b4b6a5db53789",
+      "bytes": 1636
+    },
+    "tests/agentflow/stage5/test_score_fusion.py": {
+      "kind": "file",
+      "sha256": "89335928b3b132a067571127d842c083b5af19c05ae34ec1bbfe3edefdafe9c7",
+      "bytes": 6096
+    },
+    "tests/agentflow/stage5/test_three_relations.py": {
+      "kind": "file",
+      "sha256": "92cb3b377e308c88293c11a51508242787ab3654b1b6d218813c1b5457757acf",
+      "bytes": 6170
+    },
+    "tests/agentflow/stage5/test_two_condition_decision.py": {
+      "kind": "file",
+      "sha256": "4ab6c24e004ff4d81565467919165671c8aee08e39aeeb5d8e5d9d0df34fb05c",
+      "bytes": 17485
+    },
+    "tests/agentflow/test_direct_11class.py": {
+      "kind": "file",
+      "sha256": "707b7b046656b7ab777da1b0f2a8c5bdf29fc8e8fe738c031b9e375710641d5a",
+      "bytes": 6666
+    },
+    "tests/agentflow/test_hierarchical_composition.py": {
+      "kind": "file",
+      "sha256": "200efc2bc62123f47c792ef7d512d57477245e9d15140934377c928a97eeb99b",
+      "bytes": 16928
+    },
+    "tests/agentflow/test_serial_section_dedup.py": {
+      "kind": "file",
+      "sha256": "5c7402faee2a83d9eb03eb6dadcbdd8a3ec69d4f12c2278790fe4c8a1afa2ab7",
+      "bytes": 15025
+    },
+    "tests/agentflow/test_stage1_early_exit.py": {
+      "kind": "file",
+      "sha256": "d5cd013fa1ff073bea73492dd08d21301405ba5439f9278de0b3176e3a2f15e3",
+      "bytes": 4995
+    },
+    "tests/conftest.py": {
+      "kind": "file",
+      "sha256": "0a0cdace59c8cddd2212ef358701845c903f126c319847abcc4b55edb2bb2071",
+      "bytes": 2667
+    },
+    "tests/test_agentflow_clue_assessment.py": {
+      "kind": "file",
+      "sha256": "5fd8c9a53977f9430f9141845da2788f68c1a9cdc9653f68a71bda48ede94020",
+      "bytes": 12515
+    },
+    "tests/test_agentflow_mucosa_adapter.py": {
+      "kind": "file",
+      "sha256": "e1ff786d24d029781bf254ec967be7c97bcf106f10af88ce65963d66772fcdd3",
+      "bytes": 3048
+    },
+    "tests/test_agentflow_stage3_compiler.py": {
+      "kind": "file",
+      "sha256": "71dbe5d3a2a22b460cad949da3fad1ab43d38fde2f2a053ccbc90c0112642336",
+      "bytes": 5013
+    },
+    "tests/test_agentflow_v1.py": {
+      "kind": "file",
+      "sha256": "7c173f2c9cfeb10a6056c20b1ae479a1f159ece5cab00f001d360d5f0446fe08",
+      "bytes": 26410
+    },
+    "tests/test_agentflow_v2_dsmil.py": {
+      "kind": "file",
+      "sha256": "b8cc9bf4883af378639183913c5cd492bc8d77e9fe6f93d3c13de6f90d22edd3",
+      "bytes": 14978
+    },
+    "tests/test_agentflow_v2_llm_planning.py": {
+      "kind": "file",
+      "sha256": "8f79c5f2976a277936475fff33763c1c2e6f03a6ccdd1f2d124fb187a2383783",
+      "bytes": 31496
+    },
+    "tests/test_agentflow_v2_mandatory_dysplasia.py": {
+      "kind": "file",
+      "sha256": "b8cc89ba1d4cc38db0bec8af0e6984b4b4bf10d98e171ebb69385503f6f29eb6",
+      "bytes": 18099
+    },
+    "tests/test_agentflow_v2_roi.py": {
+      "kind": "file",
+      "sha256": "dde425e586bec36df7f6784d56f9d84bbd4635796f86659a9c6a6351418f255b",
+      "bytes": 9607
+    },
+    "tests/test_agentflow_v2_runtime.py": {
+      "kind": "file",
+      "sha256": "4ddda8e97764aef6108fa90d66fda03deb0f96182205420e215a91a1bc7fbe80",
+      "bytes": 21552
+    },
+    "tests/test_agentflow_v2_state.py": {
+      "kind": "file",
+      "sha256": "41f4abee0095d2c559e2278e495216e16a16fc6815b82614dd90027e098be0e7",
+      "bytes": 6011
+    },
+    "tests/test_agentflow_wsi_runtime.py": {
+      "kind": "file",
+      "sha256": "64bcc0cc8c6250c5bf98b736612289b326bd327445bdd89df1fd8f66da482a9d",
+      "bytes": 9207
+    },
+    "tests/test_dsmil_pretrained.py": {
+      "kind": "file",
+      "sha256": "6eb1830fbbe41eb7a971ba97526f32da433d202f6a36950610b13e5a98d399e6",
+      "bytes": 2932
+    },
+    "tests/test_hypothesis_initialization.py": {
+      "kind": "file",
+      "sha256": "3f6df71bd0437e509e200be5ef751fd3c0504417fb0c18ada89e8e8d65949aff",
+      "bytes": 12979
+    },
+    "tests/test_morphology_agentflow_adapter.py": {
+      "kind": "file",
+      "sha256": "11a8d927b02ac9ae776102322a7ab45329a68636fadfd561292f9d0ad9027f31",
+      "bytes": 7643
+    },
+    "tests/test_morphology_asset_vlm_audit.py": {
+      "kind": "file",
+      "sha256": "4abd360fd467a13b3f3e728045fb2499d09292ddbefcec6b9d2eab9e56497466",
+      "bytes": 1199
+    },
+    "tests/test_morphology_information_gain.py": {
+      "kind": "file",
+      "sha256": "36e50172f8a0c6e4913a68d9d26e8407a334efb467f7dec31debe9cfa77493a3",
+      "bytes": 6891
+    },
+    "tests/test_morphology_library_audit.py": {
+      "kind": "file",
+      "sha256": "f82a05ab65287ec29f745e5545d63a8d16a5460fd38b83be514eab66c66c14ed",
+      "bytes": 2810
+    },
+    "tests/test_morphology_library_dedup.py": {
+      "kind": "file",
+      "sha256": "40f78a62edfd9795849907bb21b87b21d250d26412bf41cea0281adce0ef5b63",
+      "bytes": 3799
+    },
+    "tests/test_morphology_library_dysplasia.py": {
+      "kind": "file",
+      "sha256": "1ded214740a59a063df2d333c41a67c7ef06bd0dbbecedd2166e43a60b779377",
+      "bytes": 1241
+    },
+    "tests/test_morphology_library_image_retrieval.py": {
+      "kind": "file",
+      "sha256": "4f9063fcf321d3cee6b8fa96f22dbdbacb4838f61a5f47f676ae21e1cc41a2e7",
+      "bytes": 2438
+    },
+    "tests/test_morphology_library_index.py": {
+      "kind": "file",
+      "sha256": "cac2dd00ad61a05c94bc6871eb73f72acadc0f464157f515331de8af57db1f09",
+      "bytes": 2082
+    },
+    "tests/test_morphology_library_models.py": {
+      "kind": "file",
+      "sha256": "d7361bab0899dcf4c22d0f45417f5b4ec9e0dc665ee5f30a89b76b970320ca39",
+      "bytes": 2079
+    },
+    "tests/test_morphology_library_native.py": {
+      "kind": "file",
+      "sha256": "dba4866f28978d8836426ae2b9061f484d49ab79c3797558d05a627c354fa061",
+      "bytes": 8606
+    },
+    "tests/test_morphology_library_review_queue.py": {
+      "kind": "file",
+      "sha256": "1b6dfc0874ef9bded41c0f250f7e13e389abb0a4df57089a78f5ebc526e443f2",
+      "bytes": 883
+    },
+    "tests/test_morphology_library_text_embedding.py": {
+      "kind": "file",
+      "sha256": "0615e1151c2586667f48aa5703909e54beb60253a2c219177d9582ef705a5113",
+      "bytes": 1503
+    },
+    "tests/test_morphology_source_manifest.py": {
+      "kind": "file",
+      "sha256": "6e96e8fdc0b3d75ec0f4ab3d45bfb6ad22352b8b7a11f629e4986833c917cc41",
+      "bytes": 4476
+    },
+    "tests/test_mucosa_extractor.py": {
+      "kind": "file",
+      "sha256": "51f2eb0978843dc546738b63f671703a66d556dd2cdb88a859d2b8402a7089fe",
+      "bytes": 14249
+    },
+    "tests/test_mucosa_uni_features.py": {
+      "kind": "file",
+      "sha256": "004c90aaf81f69ee80f7005f8327142b753bba31eb5e999aab02ca0de0b8ede4",
+      "bytes": 4277
+    },
+    "tests/test_pathoreasoner_r1_reviewer_backend.py": {
+      "kind": "file",
+      "sha256": "b6260bc89d6fce83d70873fbfd92d24a1c33659790a3cc4216c57a3977a89dda",
+      "bytes": 1588
+    },
+    "tests/test_reviewer_contract_schemas.py": {
+      "kind": "file",
+      "sha256": "4b07a7607484cc4ce18277c80d507fdf8d2df235d239b526f485716ffa6c5dcd",
+      "bytes": 28306
+    }
+  },
+  "excluded": [
+    "credentials",
+    "WSI and ROI images",
+    "model weights",
+    "UNI features",
+    "raw run outputs"
+  ],
+  "validation": {
+    "primary": {
+      "passed": 693,
+      "failed_due_to_local_assets": 5,
+      "skipped_due_to_local_assets": 4,
+      "subtests_passed": 59
+    },
+    "recheck": {
+      "passed": 5,
+      "real_credentials_used": false,
+      "inference_changed": false
+    },
+    "secret_scan": "passed",
+    "large_new_files_over_10mib": 0,
+    "whitespace_check": "Existing whitespace/CRLF warnings preserved to retain exact frozen source bytes"
+  }
+}

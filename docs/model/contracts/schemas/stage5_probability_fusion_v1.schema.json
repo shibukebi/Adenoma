@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "stage5_probability_fusion_v1",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "probabilities"
+  ],
+  "properties": {
+    "schema_version": {},
+    "probabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "SSL",
+        "SSLD",
+        "HP",
+        "TSA",
+        "TSAD",
+        "Unclassified serrated adenoma",
+        "Tubular adenoma",
+        "TAD",
+        "Tubulovillous adenoma",
+        "TVAD",
+        "Inflammatory"
+      ],
+      "properties": {
+        "SSL": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "SSLD": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "HP": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "TSA": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "TSAD": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "Unclassified serrated adenoma": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "Tubular adenoma": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "TAD": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "Tubulovillous adenoma": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "TVAD": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "Inflammatory": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "rationale": {},
+    "claims": {},
+    "limitations": {}
+  }
+}

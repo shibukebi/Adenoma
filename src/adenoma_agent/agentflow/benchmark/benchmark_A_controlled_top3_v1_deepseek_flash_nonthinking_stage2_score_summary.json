@@ -1,0 +1,31 @@
+{
+  "input": "/data1/yuexin/Adenoma/src/adenoma_agent/agentflow/benchmark/benchmark_A_controlled_top3_v1_deepseek_flash_nonthinking_stage2_results.csv",
+  "n": 105,
+  "mean_total": 89.23,
+  "median_total": 87.5,
+  "grade_counts": {
+    "A": 22,
+    "B": 82,
+    "D": 1
+  },
+  "pair_coverage_counts": {
+    "3": 104,
+    "0": 1
+  },
+  "error_tag_counts": {
+    "DIRECTION_FLIP": 82,
+    "INVALID_JSON": 1,
+    "MEDICAL_ERROR": 1,
+    "PAIR_MISSING": 1
+  },
+  "dimension_means": {
+    "medical_score": 24.74,
+    "coverage_score": 24.76,
+    "support_validity_score": 18.59,
+    "opposition_validity_score": 21.77,
+    "h1_counterevidence_score": 24.52,
+    "visual_observability_score": 24.76,
+    "anatomical_context_score": 24.76,
+    "observation_scope_score": 24.76
+  }
+}

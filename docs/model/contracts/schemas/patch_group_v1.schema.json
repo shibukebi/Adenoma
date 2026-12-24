@@ -1,0 +1,160 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "patch_group_v1"
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "patch_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "slide_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "lesion_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "image_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "image_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "magnification": {
+            "enum": [
+              2.5,
+              5,
+              10,
+              20
+            ]
+          },
+          "bbox": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "integer"
+            }
+          },
+          "source_patch_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "label",
+          "role",
+          "patch_id",
+          "slide_id",
+          "lesion_id",
+          "image_path",
+          "image_sha256",
+          "magnification",
+          "bbox",
+          "source_patch_ids"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "selected_count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "requested_count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "context_links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "patch_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "context_patch_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "patch_id",
+          "context_patch_id",
+          "role"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "overlaps": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "retrieval": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "policy": {
+      "const": "conch_top5_single_scale_v2"
+    },
+    "shortfall": {
+      "type": "boolean"
+    },
+    "group_id": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "case_id",
+    "images",
+    "selected_count",
+    "requested_count",
+    "context_links",
+    "overlaps",
+    "retrieval",
+    "policy",
+    "shortfall",
+    "group_id"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "patch_group_v1.schema.json"
+}

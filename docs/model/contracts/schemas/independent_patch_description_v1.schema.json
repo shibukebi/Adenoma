@@ -1,0 +1,136 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "independent_patch_description_v1"
+    },
+    "validation_policy": {
+      "const": "independent_fragment_source_v1"
+    },
+    "image": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "patch_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slide_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lesion_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "image_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "image_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "magnification": {
+          "enum": [
+            2.5,
+            5,
+            10,
+            20
+          ]
+        },
+        "bbox": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "integer"
+          }
+        },
+        "source_patch_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "label",
+        "role",
+        "patch_id",
+        "slide_id",
+        "lesion_id",
+        "image_path",
+        "image_sha256",
+        "magnification",
+        "bbox",
+        "source_patch_ids"
+      ],
+      "additionalProperties": false
+    },
+    "raw_text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "raw_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "formal_text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "formal_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "formal_offset": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "provenance": {
+      "type": "object"
+    },
+    "confidence": {
+      "const": null
+    },
+    "source_binding": {
+      "const": "one_image_per_independent_sample"
+    },
+    "diagnostic_filter": {
+      "const": "none_classification_required"
+    },
+    "description_id": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "validation_policy",
+    "image",
+    "raw_text",
+    "raw_sha256",
+    "formal_text",
+    "formal_sha256",
+    "formal_offset",
+    "provenance",
+    "confidence",
+    "source_binding",
+    "diagnostic_filter",
+    "description_id"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "independent_patch_description_v1.schema.json"
+}

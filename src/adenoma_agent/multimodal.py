@@ -13,6 +13,7 @@ from adenoma_agent.trace_supervision import (
     TRACE_LABEL_RUBRIC,
     connected_components_for_patch_ids,
     derive_global_screening_fusion,
+    _normalize_global_screening_label,
 )
 from adenoma_agent.utils import env_with_cuda_visible_devices, read_json, run_command, write_json
 
@@ -52,7 +53,7 @@ def _normalize_conch_label(label):
         "TUM": "epithelial_neoplasia_suspicious",
     }
     normalized = crc_map.get(label.upper(), label)
-    return normalized if normalized in TRACE_LABEL_RUBRIC else ""
+    return _normalize_global_screening_label(normalized)
 
 
 DIGEPATH_ROI9_CLASS_NAMES = [

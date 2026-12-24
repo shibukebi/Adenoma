@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "morphology_reviewer_context_v1.schema.json",
+  "title": "MorphologyReviewerContextV1",
+  "description": "Neutral morphology-library retrieval sidecar. It is not a ReviewerTaskRequest, observation, or evidence record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "items", "provenance", "limitations"],
+  "properties": {
+    "schema_version": { "const": "morphology_reviewer_context_v1" },
+    "request_id": { "type": "string", "minLength": 1 },
+    "items": {
+      "type": "array",
+      "maxItems": 50,
+      "items": { "$ref": "#/$defs/ContextItem" }
+    },
+    "provenance": { "$ref": "#/$defs/RetrievalProvenance" },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    }
+  },
+  "$defs": {
+    "Source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["document_id", "source_refs"],
+      "properties": {
+        "document_id": { "type": "string", "minLength": 1 },
+        "pdf_page": { "type": ["integer", "null"], "minimum": 1 },
+        "printed_page": { "type": ["integer", "null"], "minimum": 0 },
+        "chapter": { "type": "string" },
+        "figure_label": { "type": "string" },
+        "panel_label": { "type": ["string", "null"] },
+        "source_refs": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        }
+      }
+    },
+    "ContextItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "context_id", "record_type", "record_id", "score", "morphology_summary",
+        "feature_ids", "adequacy_requirements", "scale_requirements", "source_refs",
+        "organ_scope", "task_axis", "dysplasia_axis", "source"
+      ],
+      "properties": {
+        "context_id": { "type": "string", "minLength": 1 },
+        "record_type": { "enum": ["asset", "card", "page"] },
+        "record_id": { "type": "string", "minLength": 1 },
+        "score": { "type": "number" },
+        "morphology_summary": { "type": "string" },
+        "feature_ids": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "adequacy_requirements": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "scale_requirements": { "type": "array", "items": { "type": "number", "exclusiveMinimum": 0 }, "uniqueItems": true },
+        "source_refs": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "organ_scope": { "type": "string", "minLength": 1 },
+        "task_axis": { "type": "string", "minLength": 1 },
+        "dysplasia_axis": { "type": "string", "minLength": 1 },
+        "source": { "$ref": "#/$defs/Source" },
+        "image_ref": { "type": "string", "minLength": 1 },
+        "image_sha256": { "type": "string", "pattern": "^[0-9a-fA-F]{64}$" }
+      }
+    },
+    "RetrievalProvenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "retrieval_id", "query_hash", "library_db_sha256", "backend", "filters",
+        "result_count", "adapter_version", "schema_version"
+      ],
+      "properties": {
+        "retrieval_id": { "type": "string", "minLength": 1 },
+        "query_hash": { "type": "string", "pattern": "^[0-9a-fA-F]{64}$" },
+        "library_db_sha256": { "type": "string", "pattern": "^[0-9a-fA-F]{64}$" },
+        "source_manifest_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-fA-F]{64}$" },
+        "backend": { "type": "string", "minLength": 1 },
+        "filters": { "type": "object" },
+        "result_count": { "type": "integer", "minimum": 0 },
+        "adapter_version": { "type": "string", "minLength": 1 },
+        "schema_version": { "const": "morphology_retrieval_provenance_v1" }
+      }
+    }
+  }
+}

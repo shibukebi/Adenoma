@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "morphology_reference_bundle_v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "query", "items", "index_version", "embedding_version", "limitations"],
+  "properties": {
+    "schema_version": {"const": "morphology_reference_bundle_v1"},
+    "index_version": {"type": "string"},
+    "embedding_version": {"type": "string"},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "query": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["organ_scope", "task_axis", "feature_ids", "allowed_scales", "target_roi"],
+      "properties": {
+        "organ_scope": {"type": "string"},
+        "task_axis": {"type": "string"},
+        "hypothesis_pair": {"type": "array", "items": {"type": "string"}},
+        "feature_ids": {"type": "array", "items": {"type": "string"}},
+        "allowed_scales": {"type": "array"},
+        "target_roi": {"type": "object"}
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["prototype_id", "image_path", "caption_text", "matched_features", "score", "scale", "stain", "source_book", "edition", "pdf_page", "printed_page", "figure_id", "index_version", "embedding_version", "public_context"],
+        "properties": {
+          "prototype_id": {"type": "string"},
+          "image_path": {"type": "string"},
+          "caption_text": {"type": "string"},
+          "matched_features": {"type": "array", "items": {"type": "string"}},
+          "score": {"type": "number"},
+          "scale": {},
+          "stain": {"type": "array", "items": {"type": "string"}},
+          "source_book": {"type": "string"},
+          "edition": {"type": "string"},
+          "pdf_page": {"type": ["integer", "null"]},
+          "printed_page": {"type": ["integer", "null"]},
+          "figure_id": {"type": "string"},
+          "observation_target": {"type": "string"},
+          "index_version": {"type": "string"},
+          "embedding_version": {"type": "string"},
+          "public_context": {"type": "object"}
+        }
+      }
+    }
+  }
+}

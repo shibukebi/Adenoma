@@ -1,5 +1,6 @@
 import os
 import sys
+import warnings
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional
@@ -35,6 +36,9 @@ ensure_torch_runtime()
 import torch  # noqa: E402
 from transformers import AutoConfig  # noqa: E402
 from swift import InferRequest, RequestConfig, TransformersEngine  # noqa: E402
+from adenoma_agent.qwen_adapter import (  # noqa: E402
+    AdapterValidationError, prepare_lora_adapter, verify_loaded_lora,
+)
 
 
 @dataclass
@@ -59,8 +63,11 @@ class CPathAgentQwenBackboneSpec:
         return self.llm_backbone_model_id
 
     def resolved_adapter_path(self) -> Optional[str]:
-        if self.adapter_path and Path(self.adapter_path).exists():
-            return self.adapter_path
+        if self.adapter_path:
+            path = Path(self.adapter_path).expanduser()
+            if not path.is_dir():
+                raise AdapterValidationError("Configured local adapter directory is unavailable: " + str(path))
+            return str(path.resolve())
         return None
 
     def to_metadata(self) -> Dict:
@@ -83,22 +90,32 @@ class CPathAgentQwenBackbone:
         self.spec = spec
         self.model_id = spec.resolved_model_id()
         self.adapter_path = spec.resolved_adapter_path()
+        self.adapter_source_path = self.adapter_path
+        self.adapter_preparation = None
+        self.adapter_validation = None
+        if self.adapter_path:
+            prepared_path, self.adapter_preparation = prepare_lora_adapter(self.adapter_path)
+            self.adapter_path = str(prepared_path)
         if Path(self.model_id).exists():
             self.spec.use_hf = False
             self.spec.download_model = False
         if self.adapter_path and Path(self.adapter_path).exists():
             self.spec.use_hf = False
         self.model_config = self._load_model_config()
-        self.engine = TransformersEngine(
-            self.model_id,
-            adapters=[self.adapter_path] if self.adapter_path else None,
-            max_batch_size=spec.max_batch_size,
-            torch_dtype=spec.torch_dtype,
-            device_map=spec.device_map,
-            use_hf=self.spec.use_hf,
-            download_model=self.spec.download_model,
-            model_kwargs=dict(spec.model_kwargs),
-        )
+        with warnings.catch_warnings():
+            warnings.filterwarnings("error", message="Found missing adapter keys.*")
+            self.engine = TransformersEngine(
+                self.model_id,
+                adapters=[self.adapter_path] if self.adapter_path else None,
+                max_batch_size=spec.max_batch_size,
+                torch_dtype=spec.torch_dtype,
+                device_map=spec.device_map,
+                use_hf=self.spec.use_hf,
+                download_model=self.spec.download_model,
+                model_kwargs=dict(spec.model_kwargs),
+            )
+        if self.adapter_path:
+            self.adapter_validation = verify_loaded_lora(self.engine.model, self.adapter_path)
 
     def _load_model_config(self):
         try:
@@ -148,6 +165,9 @@ class CPathAgentQwenBackbone:
             **self.spec.to_metadata(),
             "serving_model_id": self.model_id,
             "multimodal_ready": self.is_multimodal_ready(),
+            "effective_adapter_path": self.adapter_path,
+            "adapter_preparation": self.adapter_preparation,
+            "adapter_validation": self.adapter_validation,
         }
 
     def generate(self, messages: List[dict], max_new_tokens: int = 512, temperature: float = 0.0) -> str:

@@ -1,0 +1,124 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "morphology_text_extraction_v1"
+    },
+    "targets": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "feature_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "coverage": {
+            "enum": [
+              "covered",
+              "not_covered"
+            ]
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              null,
+              "present",
+              "absent",
+              "uncertain",
+              "not_evaluable"
+            ]
+          },
+          "evaluability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              null,
+              "adequate",
+              "limited",
+              "not_evaluable"
+            ]
+          },
+          "scope": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              null,
+              "roi_local",
+              "roi_overview"
+            ]
+          },
+          "assertion_quote": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evaluability_quote": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scope_quote": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "feature_id",
+          "coverage",
+          "status",
+          "evaluability",
+          "scope",
+          "assertion_quote",
+          "evaluability_quote",
+          "scope_quote",
+          "limitations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "contradictions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "targets",
+    "contradictions",
+    "limitations"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Runtime additionally restricts feature_id to exact request targets."
+}

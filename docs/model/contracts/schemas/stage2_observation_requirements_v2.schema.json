@@ -1,0 +1,63 @@
+{
+  "type": "object",
+  "properties": {
+    "magnification": {
+      "type": "number",
+      "enum": [
+        2.5,
+        5,
+        10,
+        20
+      ]
+    },
+    "required_anatomical_context": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requires_intact_architecture": {
+      "type": "boolean"
+    },
+    "local_roi_assessability": {
+      "enum": [
+        "assessable",
+        "limited",
+        "not_assessable"
+      ]
+    },
+    "missing_conditions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "magnification",
+    "required_anatomical_context",
+    "requires_intact_architecture",
+    "local_roi_assessability",
+    "missing_conditions"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "local_roi_assessability": {
+            "const": "not_assessable"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "missing_conditions": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "stage2_observation_requirements_v2.schema.json"
+}

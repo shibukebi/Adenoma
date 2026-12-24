@@ -1,0 +1,83 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "specimen_site",
+    "downstream_task",
+    "source",
+    "visible_fields",
+    "corroborating_sources"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "observation_background_v1"
+    },
+    "specimen_site": {
+      "const": "colorectal"
+    },
+    "downstream_task": {
+      "const": "colorectal_polyp_subtype_assessment"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "reference"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "explicit_configuration",
+            "case_metadata",
+            "dataset_metadata",
+            "experiment_configuration"
+          ]
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "visible_fields": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 2,
+      "items": {
+        "enum": [
+          "specimen_site",
+          "downstream_task"
+        ]
+      }
+    },
+    "corroborating_sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "reference"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "explicit_configuration",
+              "case_metadata",
+              "dataset_metadata",
+              "experiment_configuration"
+            ]
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "observation_background_v1.schema.json"
+}

@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task",
+    "description"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "morphology_text_input_v1"
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "observation_goal": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "morphological_definition": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "anatomical_context": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "target_features": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "primary_magnification": {
+          "enum": [
+            2.5,
+            5,
+            10,
+            20
+          ]
+        },
+        "requires_intact_architecture": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "context_views": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "role",
+              "magnification"
+            ],
+            "properties": {
+              "role": {
+                "type": "string"
+              },
+              "magnification": {
+                "enum": [
+                  2.5,
+                  5,
+                  10,
+                  20
+                ]
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "observation_goal",
+        "morphological_definition",
+        "anatomical_context",
+        "target_features",
+        "primary_magnification",
+        "requires_intact_architecture",
+        "context_views"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

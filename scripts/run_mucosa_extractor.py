@@ -19,6 +19,9 @@ def parse_args():
     source.add_argument("--wsi", action="append", default=[], help="WSI path; repeat for multiple slides.")
     source.add_argument("--wsi-dir", default="", help="Directory containing WSI files.")
     source.add_argument("--artifact-dir", default="", help="Directory containing manifest.jsonl and predictions.jsonl.")
+    parser.add_argument("--preprocessing-input", choices=("uni_features", "raw_wsi"), default="uni_features")
+    parser.add_argument("--uni-feature-root", default="/mnt/zhengke_usb2/yuexin_data/adenoma_feature/UNI")
+    parser.add_argument("--prismnet-path", default=str(REPO_ROOT / "models/PathPrism/prismnet_linprobe.pt"))
     parser.add_argument("--recursive", action="store_true", help="Recursively discover WSI files under --wsi-dir.")
     parser.add_argument("--output-dir", default="")
     parser.add_argument("--pathprism-url", default="http://127.0.0.1:8400/predict")
@@ -59,6 +62,9 @@ def main():
         stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         output_dir = REPO_ROOT / "artifacts" / "mucosa_extractor_{0}".format(stamp)
     config = MucosaExtractorConfig(
+        preprocessing_input=args.preprocessing_input,
+        uni_feature_root=args.uni_feature_root,
+        prismnet_path=args.prismnet_path,
         pathprism_url=args.pathprism_url,
         batch_size=args.batch_size,
         timeout_seconds=args.timeout_seconds,

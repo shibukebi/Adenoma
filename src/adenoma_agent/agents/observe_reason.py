@@ -569,13 +569,14 @@ class ObserveReasonAgent(object):
             if target.get("target_branch") not in {"serrated", "conventional", "non_serrated"}:
                 target["target_branch"] = step.metadata.get("workflow_branch") or "non_serrated"
                 add_action("chief_target_branch_normalized")
-            if target.get("target_region_semantic") not in {
+            allowed_semantics = {
                 "serrated",
                 "conventional",
                 "normal",
                 "background",
-            }:
-                target["target_region_semantic"] = step.metadata.get("cluster_label") or "normal"
+            }
+            if target.get("target_region_semantic") not in allowed_semantics:
+                target["target_region_semantic"] = target["target_branch"] if target["target_branch"] in ("serrated", "conventional") else "normal"
                 add_action("chief_target_region_semantic_normalized")
             try:
                 preferred = float(target.get("preferred_magnification"))
@@ -680,12 +681,13 @@ class ObserveReasonAgent(object):
                 raise RuntimeError("Chief next_visual_target.target_cluster_id must refer to an existing trace/pending cluster.")
             if target.get("target_branch") not in {"serrated", "conventional", "non_serrated"}:
                 raise RuntimeError("Chief next_visual_target.target_branch is invalid.")
-            if target.get("target_region_semantic") not in {
+            allowed_semantics = {
                 "serrated",
                 "conventional",
                 "normal",
                 "background",
-            }:
+            }
+            if target.get("target_region_semantic") not in allowed_semantics:
                 raise RuntimeError("Chief next_visual_target.target_region_semantic is invalid.")
             if float(target.get("preferred_magnification")) not in {2.5, 5.0, 10.0}:
                 raise RuntimeError("Chief next_visual_target.preferred_magnification must be 2.5, 5.0, or 10.0.")

@@ -1,0 +1,118 @@
+{
+  "denominator": 22,
+  "mil_correct": 14,
+  "agentflow_correct": 9,
+  "paired_categories": {
+    "正确保持": 9,
+    "未能纠错": 8,
+    "错误引入": 5
+  },
+  "successful_fusion_corrections": 0,
+  "net_corrections": -5,
+  "correction_rate": 0.0,
+  "correct_retention_rate": 0.6428571428571429,
+  "mil_fallback": 2,
+  "technical_failures": 0,
+  "recovered_controller_interruptions": 1,
+  "unavailable": 0,
+  "successful_fusion": 20,
+  "per_class": {
+    "SSL": {
+      "total": 2,
+      "mil_correct": 2,
+      "agentflow_correct": 2
+    },
+    "SSLD": {
+      "total": 2,
+      "mil_correct": 0,
+      "agentflow_correct": 0
+    },
+    "HP": {
+      "total": 2,
+      "mil_correct": 1,
+      "agentflow_correct": 1
+    },
+    "TSA": {
+      "total": 2,
+      "mil_correct": 1,
+      "agentflow_correct": 0
+    },
+    "TSAD": {
+      "total": 2,
+      "mil_correct": 1,
+      "agentflow_correct": 1
+    },
+    "USA": {
+      "total": 2,
+      "mil_correct": 1,
+      "agentflow_correct": 1
+    },
+    "TA": {
+      "total": 2,
+      "mil_correct": 2,
+      "agentflow_correct": 0
+    },
+    "TAD": {
+      "total": 2,
+      "mil_correct": 1,
+      "agentflow_correct": 1
+    },
+    "TVA": {
+      "total": 2,
+      "mil_correct": 2,
+      "agentflow_correct": 0
+    },
+    "TVAD": {
+      "total": 2,
+      "mil_correct": 1,
+      "agentflow_correct": 1
+    },
+    "IP": {
+      "total": 2,
+      "mil_correct": 2,
+      "agentflow_correct": 2
+    }
+  },
+  "confusion_matrix": {
+    "SSL": {
+      "SSL": 2
+    },
+    "SSLD": {
+      "TSAD": 1,
+      "SSL": 1
+    },
+    "HP": {
+      "HP": 1,
+      "USA": 1
+    },
+    "TSA": {
+      "TSAD": 2
+    },
+    "TSAD": {
+      "TSAD": 1,
+      "TVAD": 1
+    },
+    "USA": {
+      "USA": 1,
+      "IP": 1
+    },
+    "TA": {
+      "TAD": 2
+    },
+    "TAD": {
+      "SSLD": 1,
+      "TAD": 1
+    },
+    "TVA": {
+      "TSAD": 2
+    },
+    "TVAD": {
+      "TVAD": 1,
+      "TSAD": 1
+    },
+    "IP": {
+      "IP": 2
+    }
+  },
+  "exploratory": true
+}

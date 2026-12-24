@@ -1,0 +1,13 @@
+{
+  "schema_version": "morphology_feature_registry_v1",
+  "axis": "morphology",
+  "hypotheses": {
+    "H_SSL": ["basal_crypt_dilation", "horizontal_crypt_growth", "serration_to_crypt_base", "crypt_architectural_distortion"],
+    "H_HP": ["surface_limited_serration", "straight_crypt_bases"],
+    "H_TSA": ["slit_like_serration", "ectopic_crypt_formation", "eosinophilic_cytoplasm", "pencillate_nuclei"],
+    "H_USA": ["mixed_serrated_villous_architecture", "serrated_villous_colocalization"],
+    "H_TA": ["tubular_architecture", "crowded_adenomatous_glands"],
+    "H_TVA": ["villous_component_present", "tubular_villous_mixing", "villous_component_extent"],
+    "H_INFLAMMATORY": ["reactive_regenerative_change", "adenomatous_architecture_absent", "serrated_architecture_absent"]
+  }
+}

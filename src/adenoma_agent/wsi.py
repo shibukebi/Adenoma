@@ -5,8 +5,6 @@ unreadable WSI.  Small raster images remain supported as an explicit fixture
 format for tests and local contract exercises.
 """
 
-from __future__ import annotations
-
 import ctypes
 import hashlib
 import io
@@ -253,6 +251,9 @@ class _ISyntaxAdapter:
     def read_region(self, top_left: Sequence[int], level: int, size: Sequence[int]) -> Image.Image:
         x, y = [int(value) for value in top_left]
         width, height = [int(value) for value in size]
+        # WSIReader uses level0 positions; pyisyntax expects target-level positions.
+        downsample = self.level_downsamples[int(level)]
+        x, y = int(x // downsample), int(y // downsample)
         array = self.slide.read_region(x, y, width, height, level=int(level))
         return Image.fromarray(array, mode="RGBA" if getattr(array, "shape", (0, 0, 0))[-1:] == (4,) else "RGB")
 

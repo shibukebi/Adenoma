@@ -86,6 +86,7 @@ class PredictRequest(BaseModel):
     prompt: str
     max_new_tokens: int = 512
     stage: Optional[str] = None
+    system_prompt: Optional[str] = None
 
 
 class PredictResponse(BaseModel):
@@ -95,15 +96,26 @@ class PredictResponse(BaseModel):
     cuda_visible_devices: Optional[str] = None
     model_id: str
     adapter_path: Optional[str] = None
+    adapter_source_path: Optional[str] = None
+    adapter_validation: Optional[dict] = None
     round_trip_ms: int
 
 
-def build_messages(image_paths: List[str], prompt: str):
+DEFAULT_REVIEWER_SYSTEM_PROMPT = (
+    "You are the Stage 4 pathology morphology observer. Return exactly one JSON object matching the "
+    "user-supplied ReviewerObservationV1 template. Do not output <think>, Markdown, prose, diagnosis "
+    "names, rankings, or next actions. Report only image-grounded morphology, evaluability, limitations, "
+    "and the requested feature findings."
+)
+
+
+def build_messages(image_paths: List[str], prompt: str, system_prompt: Optional[str] = None):
     content = []
     for image_path in image_paths:
         content.append({"type": "image", "image": image_path})
     content.append({"type": "text", "text": prompt})
-    return [{"role": "user", "content": content}]
+    system = str(system_prompt or "").strip()
+    return ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": content}]
 
 
 def parse_args():
@@ -115,6 +127,7 @@ def parse_args():
     parser.add_argument("--vision-encoder-id", default="built_in_from_checkpoint")
     parser.add_argument("--projector-type", default="checkpoint_native")
     parser.add_argument("--max-batch-size", type=int, default=1)
+    parser.add_argument("--adapter-validation-report", default="", help="Save verified adapter loading metadata before serving.")
     return parser.parse_args()
 
 
@@ -132,6 +145,11 @@ def create_app(args):
         vision_encoder_id=args.vision_encoder_id,
         projector_type=args.projector_type,
     )
+    if getattr(args, "adapter_validation_report", ""):
+        report_path = Path(args.adapter_validation_report)
+        report_path.parent.mkdir(parents=True, exist_ok=True)
+        with report_path.open("x", encoding="utf-8") as handle:
+            json.dump(engine.describe_architecture(), handle, ensure_ascii=False, indent=2)
 
     after = _gpu_snapshot()
     _log_json(
@@ -140,6 +158,8 @@ def create_app(args):
             **after,
             "model_id": args.model_id,
             "adapter_path": args.adapter_path or None,
+            "effective_adapter_path": engine.adapter_path,
+            "adapter_validation": engine.adapter_validation,
             "torch_cuda_is_available": bool(torch.cuda.is_available()),
         },
     )
@@ -161,7 +181,10 @@ def create_app(args):
         request_id = str(uuid.uuid4())
         started = time.time()
         try:
-            messages = build_messages(image_paths, request.prompt)
+            messages = build_messages(
+                image_paths, request.prompt,
+                request.system_prompt or (DEFAULT_REVIEWER_SYSTEM_PROMPT if stage == "reviewer" else None),
+            )
             text = engine.generate(messages, max_new_tokens=int(request.max_new_tokens), temperature=0.0)
         except Exception as exc:
             _log_json(
@@ -178,7 +201,9 @@ def create_app(args):
             gpu_device_id=gpu.get("device_id"),
             cuda_visible_devices=gpu.get("cuda_visible_devices"),
             model_id=args.model_id,
-            adapter_path=args.adapter_path or None,
+            adapter_path=engine.adapter_path,
+            adapter_source_path=engine.adapter_source_path,
+            adapter_validation=engine.adapter_validation,
             round_trip_ms=elapsed_ms,
         )
         _log_json(

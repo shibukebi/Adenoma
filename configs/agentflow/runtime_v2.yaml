@@ -1,0 +1,249 @@
+output_policy: single_pass_global_argmax_v1
+schema_version: agentflow_runtime_v2
+workflow_mode: direct_11class
+pipeline_mode: direct_11class
+stage5_mode: direct
+stage5_chief:
+  mode: score_fusion
+  enabled: true
+  backend: deepseek_api
+  prompt: projects/agentflow/prompts/stage5_score_fusion_v2.md
+  explanation_max_new_tokens: 6000
+  evidence_max_new_tokens: 8000
+non_clinical: true
+runtime_budget:
+  morphology_max_actions: 8
+  max_planning_rounds: 1
+stage5_direct:
+  single_pass: true
+  output_research_prediction: true
+  preserve_validated_decision_gate: true
+evidence_review:
+  mode: automated
+  require_human_review: false
+  accept_contract_valid_observation: true
+  reject_invalid_output: true
+  allow_unmapped_descriptive_evidence: true
+stage5:
+  review_policy:
+    mode: automated
+    require_human_review: false
+  evidence_update:
+    recompute_from_active_ledger: true
+  chief:
+    evidence_assessment_enabled: true
+    explanation_enabled: true
+    explanation_only_after_code_decision: true
+stage3:
+  allow_free_morphology_clues: true
+  strict_registered_feature_match: false
+  assessment_deduplication: true
+task_registry: {}
+mucosa_extractor:
+  implementation: adenoma_agent.mucosa_extractor
+  source_model: uni_prismnet
+  formal_output: five_x_patch_manifest.jsonl
+  role: roi_and_external_model_input_boundary
+dsmil:
+  implementation: adenoma_agent.agentflow.stages.stage1_hypothesis.dsmil.DSMILHypothesisAdapter
+  class_map: configs/agentflow/dsmil_pretrained_10x_fold0.json
+  prediction_jsonl: null
+  uni_feature_cache: null
+  checkpoint: null
+  plugin: null
+  top_k: 3
+  missing_model_policy: model_unavailable
+  heuristic_or_synthetic_fallback: false
+  morphology_scores_are_clinical_probabilities: false
+  required_validation:
+  - case_id
+  - patch_id_and_order
+  - manifest_hash
+  - uni_feature_cache_hash
+  - feature_dimension
+  - class_map
+  - checkpoint_and_provenance
+  - finite_normalized_probabilities
+evidence_engine:
+  implementation: deterministic_hypothesis_relative_v1
+  initial_evidence_score: 0.0
+  ranking_transform: softmax_uncalibrated
+  ranking_is_clinical_probability: false
+  contribution_formula: sign_x_diagnostic_weight_x_confidence_x_quality_x_independence
+  overlap_correlation_iou: 0.5
+  true_contradiction_iou: 0.8
+  minimum_correlated_independence: 0.1
+  relation_quality_threshold: 0.5
+  cluster_saturation: max_contribution_per_hypothesis_feature_cluster_direction
+  correction_policy: recompute_from_active_evidence
+diagnostic_decision:
+  version: two_condition_v1
+  confidence_threshold: 0.85
+  beta: 1.0
+  epsilon: 1.0e-08
+  minimum_task_value: 0.5
+  acquisition_policy_id: null
+  prior_calibration_artifact: null
+  confidence_calibration_artifact: null
+agent_state:
+  schema_version: agent_state_v3
+  morphology_hypothesis_count: 7
+  candidate_policy: fixed_initial_top3
+  max_candidate_hypotheses: 3
+  allow_candidate_expansion: false
+  all_candidates_contradicted_policy: unresolved_stop
+  dsmil_seed_role: calibrated_log_prior_for_fusion_when_validated
+  dsmil_seed_is_evidence_effect: false
+  persistence: append_only_full_state_jsonl
+  state_store_schema_version: agent_state_store_jsonl_v1
+  termination_decisions:
+  - continue
+  - sufficient_evidence_stop
+  - budget_stop
+  - unresolved_stop
+  - failure_stop
+roi_candidates:
+  implementation: adenoma_agent.agentflow.stages.stage3_retrieval.candidates.ManifestROICandidateBuilder
+  source: five_x_patch_manifest.jsonl
+  coordinate_system: level0
+  source_magnification: 5.0
+  min_mucosa_coverage: 0.3
+  missing_uncertainty: 0.5
+  physical_tolerance: 0.1
+  planner_may_invent_coordinates: false
+  morphology_neutral: true
+assessment_backends:
+  conch_zero_shot_all_patches:
+    enabled: true
+    endpoint: http://127.0.0.1:18210/predict
+    hierarchical_endpoint: http://127.0.0.1:18210
+    timeout_seconds: 240
+    batch_size: 32
+    source_magnification: 5.0
+    model_version: CONCH_ViT-B-16_custom_morphology_zero_shot
+    hierarchical_checkpoint: shared/models/CONCH/pytorch_model.bin
+    hierarchical_device: cuda:0
+planner:
+  magnification_contract: single_value_v2
+  morphology_clue_count: 3
+  mode: llm_only
+  backend: deepseek_api
+  endpoint: https://api.deepseek.com/chat/completions
+  api_key_file: configs/agentflow/deepseek_api_key.txt
+  model: deepseek-flash
+  temperature: 0.0
+  json_mode: true
+  thinking_type: enabled
+  reasoning_effort: high
+  prompt: projects/agentflow/prompts/differential_diagnosis_planner_direct_11class.md
+  timeout_seconds: 180
+  max_attempts: 2
+  max_new_tokens: 12000
+  pure_single_step_kernel: false
+  max_actions: 8
+  top_hypothesis_margin: 0.1
+  evidence_score_margin: 0.5
+  minimum_required_evidence_quality: 0.5
+  priority_formula: pairwise_information_gain_x_observability_x_required_feature_coverage_x_spatial_novelty
+  max_conflict_resolution_rounds: 2
+  hypothesis_ranking:
+    prior_weight: 0.3
+    reviewer_evidence_weight: 0.7
+    ambiguity_threshold: 0.25
+  reviewer_priority:
+    morphology_information_gain_weight: 0.45
+    unresolved_required_weight: 0.2
+    roi_quality_weight: 0.15
+    spatial_novelty_weight: 0.1
+    dysplasia_information_value_weight: 0.1
+    reviewer_availability_weight: 0.1
+    redundancy_penalty_weight: 0.15
+    cost_penalty_weight: 0.05
+  action_weights:
+    discriminative_value: 0.35
+    roi_suitability: 0.25
+    spatial_coverage: 0.2
+    normalized_cost: 0.1
+    evidence_redundancy: 0.1
+reviewers:
+  registry: configs/agentflow/reviewer_registry_v1.json
+  backend: pathoreasoner_r1
+  pathoreasoner_r1:
+    python: /data1/yuexin/.conda/envs/patho-r1/bin/python
+    runner_script: scripts/agentflow_pathreasoner_single_runner.py
+    resident_endpoint: http://127.0.0.1:18211
+    model_id: /data1/yuexin/Adenoma/models/Qwen2.5-VL-7B-Instruct
+    adapter_path: /data1/yuexin/Adenoma/models/PathReasoner-R1
+    model_version: pathreasoner-r1-qwen2.5-vl-7b-lora-v1
+    cuda_visible_devices: '4'
+    max_new_tokens: 1200
+    timeout_seconds: 1800
+    prompt_version: reviewer_pathoreasoner_r1_v1
+    hf_endpoint: https://hf-mirror.com
+  max_retries_per_reviewer: 1
+  max_schema_repairs: 1
+  retry_same_roi_when_not_evaluable: false
+  json_schema_validation:
+    draft: 2020-12
+    required_in_production: true
+    optional_dependency: jsonschema>=4.18
+  missing_backend_policy: fail_and_append_invocation_failure
+  shared_backend_allowed: true
+chief:
+  implementation: rule_based_contract_first
+  optional_llm_backend: null
+  dysplasia_label_projection: null
+  knowledge_base: configs/agentflow/knowledge_base_v1.json
+  require_reviewer_evidence: true
+  use_dsmil_seed_as_final_label: false
+  management_recommendation: false
+  free_generation_of_guidelines: false
+disabled_in_v2:
+  mucosal_architecture_classifier: true
+  spatial_evidence_evaluator: true
+  forbidden_outputs:
+  - architecture/patch_evidence.jsonl
+  - architecture/manifest.json
+  - spatial/spatial_evidence.json
+  - spatial/clusters.jsonl
+stage4_observation:
+  target_relation_contract: independent_chief_target_relations_v2
+  prompt: projects/agentflow/prompts/roi_context_mcq_v1.md
+  observation_context:
+    specimen_site: colorectal
+    downstream_task: colorectal_polyp_subtype_assessment
+    source:
+      kind: explicit_configuration
+      reference: configs/agentflow/runtime_v2.yaml#stage4_observation.observation_context
+  response_format: mcq_roi_context_v1
+  context_magnification: 5
+  context_pixels: 256
+  seed: 42
+  mode: independent_patch_classified_chief_v1
+  retrieval_patch_count: 5
+  max_images_per_sample: 2
+  description_max_new_tokens: 1200
+  fragment_classification:
+    backend: deepseek_api
+    model: deepseek-flash
+    endpoint: https://api.deepseek.com/chat/completions
+    api_key_file: configs/agentflow/deepseek_api_key.txt
+    max_new_tokens: 8000
+    timeout_seconds: 180
+  text_structuring:
+    backend: deepseek_api
+    model: deepseek-flash
+    endpoint: https://api.deepseek.com/chat/completions
+    api_key_file: configs/agentflow/deepseek_api_key.txt
+    thinking_type: disabled
+    max_new_tokens: 3000
+    max_attempts: 2
+    timeout_seconds: 180
+
+# Stage 1 raw eleven-class margin, before differential diagnosis.
+stage1_early_exit:
+  enabled: true
+  probability_space: raw_11class
+  metric: top1_minus_top2
+  operator: ">"
+  threshold: 0.80

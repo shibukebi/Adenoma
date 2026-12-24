@@ -32,6 +32,7 @@ SCHEMA_FILES = {
 }
 
 REVIEWERS = {
+    "MorphologyReviewer",
     "QualityMucosaReviewer",
     "SerratedArchitectureReviewer",
     "TSAReviewer",
@@ -141,13 +142,15 @@ class ReviewerContractSemanticTest(unittest.TestCase):
                 self.assertTrue(targets <= reviewer_features)
                 self.assertTrue(incidental <= reviewer_features)
                 self.assertFalse(targets & incidental)
-                if 2.5 in profile["allowed_primary_magnifications"]:
+                if 2.5 in profile["allowed_primary_magnifications"] and reviewer["reviewer"] != "MorphologyReviewer":
                     self.assertIn(profile["task_profile"], OVERVIEW_PROFILES)
                 for scale in profile["allowed_primary_magnifications"]:
                     self.assertIn(scale, {2.5, 5, 10, 20})
                 context_roles = [item["view_role"] for item in profile["allowed_context_views"]]
                 self.assertEqual(len(context_roles), len(set(context_roles)))
-        self.assertEqual(len(profile_names), 14)
+        self.assertEqual(len(profile_names), 18)
+        self.assertIn('subtype_cytology_differential', profile_names)
+        self.assertIn("mandatory_dysplasia_screening", profile_names)
         self.assertEqual(len(profile_names), len(set(profile_names)))
 
     def test_tsa_signature_and_hgd_feature_ownership_are_disjoint(self):
@@ -171,7 +174,7 @@ class ReviewerContractSemanticTest(unittest.TestCase):
         self.assertEqual(dysplasia_profile["allowed_primary_magnifications"], [20])
 
     def test_examples_cover_every_reviewer_and_pair_requests_with_observations(self):
-        self.assertEqual({item["reviewer"] for item in self.requests.values()}, REVIEWERS)
+        self.assertEqual({item["reviewer"] for item in self.requests.values()}, REVIEWERS - {"MorphologyReviewer"})
         self.assertEqual(set(self.requests), set(self.observations))
         for request_id, request in self.requests.items():
             observation = self.observations[request_id]
@@ -497,7 +500,7 @@ class ReviewerContractSemanticTest(unittest.TestCase):
         ]
         for path in paths:
             text = path.read_text(encoding="utf-8")
-            for reviewer in REVIEWERS:
+            for reviewer in REVIEWERS - {"MorphologyReviewer"}:
                 self.assertIn(reviewer, text, msg=str(path))
             for scale in ("2.5x", "5x", "10x", "20x"):
                 self.assertIn(scale, text, msg=str(path))

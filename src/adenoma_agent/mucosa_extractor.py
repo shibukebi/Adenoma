@@ -1,4 +1,5 @@
 import json
+import copy
 import math
 import re
 import shutil
@@ -76,7 +77,13 @@ class MucosaExtractorConfig:
         write_crops=True,
         write_overlays=True,
         resume=False,
+        preprocessing_input="uni_features",
+        uni_feature_root="/mnt/zhengke_usb2/yuexin_data/adenoma_feature/UNI",
+        prismnet_path=None,
     ):
+        self.preprocessing_input = preprocessing_input
+        self.uni_feature_root = str(uni_feature_root)
+        self.prismnet_path = str(prismnet_path or Path(__file__).resolve().parents[2] / "models/PathPrism/prismnet_linprobe.pt")
         self.source_model = source_model
         self.pathprism_url = pathprism_url
         self.batch_size = batch_size
@@ -500,7 +507,7 @@ def _build_context_records(manifest_rows, prediction_rows, config):
                 "level0_bbox": manifest.get("level0_bbox"),
                 "requested_level0_bbox": manifest.get("requested_level0_bbox", manifest.get("level0_bbox")),
                 "clipped_level0_bbox": manifest.get("clipped_level0_bbox", manifest.get("level0_bbox")),
-                "tissue_coverage_ratio": float(manifest.get("tissue_coverage_ratio", 0.0) or 0.0),
+                "tissue_coverage_ratio": None if manifest.get("uni_feature_path") else float(manifest.get("tissue_coverage_ratio", 0.0) or 0.0),
                 "raw_probabilities": raw,
                 "tissue_context": context,
                 "tissue_context_label": tissue_context_label(context),
@@ -962,8 +969,66 @@ def _clean_compact_output(output_dir, keep_tile_index=False):
         shutil.rmtree(str(slides_dir))
 
 
+def _load_uni_feature_inputs(wsi_path, config):
+    """Classify saved 20x embeddings without reading or writing patch images."""
+    import h5py
+    import torch
+
+    wsi_path = Path(wsi_path)
+    slide_id = wsi_path.stem
+    relative = ("hp/adenoma_hp_features_uni_20x/h5_files" if wsi_path.suffix.lower() == ".isyntax"
+                else "yx/adenoma_yx_features_uni/h5_files")
+    feature_path = Path(config.uni_feature_root) / relative / (slide_id + ".h5")
+    checkpoint = torch.load(config.prismnet_path, map_location="cpu")
+    mu, projection = checkpoint["pca_mu"].float(), checkpoint["pca_W"].float()
+    weight = checkpoint["state_dict"]["weight"].float()
+    bias = checkpoint["state_dict"]["bias"].float()
+    labels = ("ADI", "BACK", "DEB", "LYM", "MUC", "MUS", "NORM", "STR", "TUM")
+    rows, predictions = [], []
+    with WSIReader(wsi_path,
+                   base_magnification=float(config.base_magnification) or None,
+                   mpp=float(config.mpp) or None) as reader:
+        reader.require_physical_metadata()
+        extent = int(round(config.classifier_patch_size * reader.base_magnification / config.classifier_magnification))
+        planned = dict(slide_id=slide_id, wsi_path=str(wsi_path),
+                       slide_dimensions_level0=list(reader.dimensions),
+                       level0_crop_bbox=[0, 0, *reader.dimensions],
+                       base_magnification=reader.base_magnification,
+                       base_magnification_source=reader.base_magnification_source,
+                       mpp_x=reader.mpp_x, mpp_y=reader.mpp_y, mpp_source=reader.mpp_source,
+                       wsi_backend=reader.backend_name, classifier_tile_extent_level0=extent,
+                       uni_feature_path=str(feature_path))
+        with h5py.File(feature_path, "r") as features:
+            for start in range(0, len(features["coords"]), max(1, int(config.batch_size))):
+                coords = features["coords"][start:start + config.batch_size]
+                vectors = torch.as_tensor(features["features"][start:start + config.batch_size], dtype=torch.float32)
+                with torch.inference_mode():
+                    probabilities = torch.softmax(torch.nn.functional.linear((vectors - mu) @ projection, weight, bias), dim=-1).numpy()
+                for offset in range(len(coords)):
+                    index = start + offset
+                    x, y = map(int, coords[offset])
+                    uid = "{0}__20x__feature_{1:07d}".format(safe_name(slide_id), index)
+                    bbox = [x, y, x + extent, y + extent]
+                    rows.append(dict(patch_uid=uid, patch_id=None, slide_id=slide_id, crop_id="20x_features",
+                                     simulated_magnification=float(config.classifier_magnification),
+                                     target_patch_size=config.classifier_patch_size,
+                                     base_magnification=reader.base_magnification, level0_bbox=bbox,
+                                     clipped_level0_bbox=[x, y, min(x + extent, reader.dimensions[0]), min(y + extent, reader.dimensions[1])],
+                                     mpp_x=reader.mpp_x, mpp_y=reader.mpp_y, wsi_backend=reader.backend_name,
+                                     uni_feature_path=str(feature_path),
+                                     crop_provenance=dict(input_source="external_uni_features", feature_path=str(feature_path),
+                                                          feature_row=index, coordinate_space="level0", crop_generated=False)))
+                    predictions.append(dict(patch_uid=uid, slide_id=slide_id, crop_id="20x_features", model=config.source_model,
+                                            probabilities={label: float(value) for label, value in zip(labels, probabilities[offset])}))
+    return rows, predictions, planned
+
+
 def run_mucosa_extractor(wsi_paths=None, artifact_dir=None, output_dir=None, config=None):
     config = config or MucosaExtractorConfig()
+    if wsi_paths and config.preprocessing_input == "uni_features":
+        config = copy.copy(config)
+        config.classifier_magnification, config.classifier_patch_size = 20.0, 256
+        config.write_overlays = False
     if bool(wsi_paths) == bool(artifact_dir):
         raise ValueError("Provide exactly one of wsi_paths or artifact_dir")
     if output_dir is None:
@@ -985,6 +1050,17 @@ def run_mucosa_extractor(wsi_paths=None, artifact_dir=None, output_dir=None, con
         input_mode = "artifact"
         request_errors = []
         wsi_errors = []
+    elif config.preprocessing_input == "uni_features":
+        paths = [wsi_paths] if isinstance(wsi_paths, (str, Path)) else wsi_paths
+        normalized_wsi_paths = [str(Path(path).resolve()) for path in paths]
+        manifest_rows, prediction_rows, planned_by_slide = [], [], {}
+        request_errors, wsi_errors = [], []
+        for path in normalized_wsi_paths:
+            rows, predictions, planned = _load_uni_feature_inputs(path, config)
+            manifest_rows.extend(rows)
+            prediction_rows.extend(predictions)
+            planned_by_slide[planned["slide_id"]] = planned
+        input_mode = "external_uni_features"
     else:
         if isinstance(wsi_paths, (str, Path)):
             wsi_paths = [wsi_paths]
@@ -1054,20 +1130,27 @@ def run_mucosa_extractor(wsi_paths=None, artifact_dir=None, output_dir=None, con
             "mode": input_mode,
             "artifact_dir": str(Path(artifact_dir).resolve()) if artifact_dir else "",
             "wsi_paths": normalized_wsi_paths,
+            **({"uni_feature_root": config.uni_feature_root,
+                "uni_feature_files": [p["uni_feature_path"] for p in planned_by_slide.values()],
+                "patch_images_generated": False, "tissue_prefilter_applied": False}
+               if input_mode == "external_uni_features" else {}),
         },
         "model": {
             "encoder": "UNI",
             "classifier": "PathPrism_CRC100K",
             "source_model": config.source_model,
+            **({"encoder_executed": False, "prismnet_path": config.prismnet_path,
+                "feature_input": "external_saved_uni_20x", "classification_device": "cpu"}
+               if input_mode == "external_uni_features" else {}),
             "http_endpoint": config.pathprism_url if input_mode == "raw_wsi" else "",
             "model_input_size_px": [224, 224],
         },
         "config": {
             "source_magnification": "{0:g}x".format(float(config.classifier_magnification)),
             "source_tile_size_px": [int(config.classifier_patch_size), int(config.classifier_patch_size)],
-            "source_stride_px": [int(config.classifier_patch_size), int(config.classifier_patch_size)],
+            "source_stride_px": None if input_mode == "external_uni_features" else [int(config.classifier_patch_size), int(config.classifier_patch_size)],
             "mask_downsample": float(config.mask_downsample),
-            "min_tissue_coverage": float(config.min_tissue_coverage),
+            "min_tissue_coverage": None if input_mode == "external_uni_features" else float(config.min_tissue_coverage),
             "mucosa_threshold": float(config.mucosa_threshold),
             "mucosa_formula": "normal_epi_context + abnormal_epithelial_candidate",
             "mapping_version": "context_mapping_v1.0",

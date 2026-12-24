@@ -23,16 +23,27 @@
     "does_not_decide_final_diagnosis"
   ],
   "properties": {
-    "schema_version": { "const": "reviewer_observation_v1" },
-    "observation_id": { "type": "string", "minLength": 1 },
-    "request_id": { "type": "string", "minLength": 1 },
+    "schema_version": {
+      "const": "reviewer_observation_v1"
+    },
+    "observation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
     "reviewer": {
       "$ref": "reviewer_common_v1.schema.json#/$defs/ReviewerName"
     },
     "task_profile": {
       "$ref": "reviewer_common_v1.schema.json#/$defs/TaskProfile"
     },
-    "primary_roi_id": { "type": "string", "minLength": 1 },
+    "primary_roi_id": {
+      "type": "string",
+      "minLength": 1
+    },
     "primary_magnification": {
       "$ref": "reviewer_common_v1.schema.json#/$defs/Magnification"
     },
@@ -67,9 +78,51 @@
     },
     "limitations": {
       "type": "array",
-      "items": { "type": "string", "minLength": 1 },
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
       "uniqueItems": true
     },
-    "does_not_decide_final_diagnosis": { "const": true }
-  }
+    "does_not_decide_final_diagnosis": {
+      "const": true
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "task_profile": {
+            "const": "dysplasia_presence_screening"
+          }
+        },
+        "required": [
+          "task_profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "target_features": {
+            "const": [
+              "dysplasia_presence"
+            ]
+          },
+          "findings": {
+            "minItems": 1,
+            "maxItems": 1,
+            "items": {
+              "properties": {
+                "feature_id": {
+                  "const": "dysplasia_presence"
+                }
+              }
+            }
+          },
+          "incidental_findings": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  ]
 }
